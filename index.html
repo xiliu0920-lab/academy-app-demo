@@ -52,6 +52,11 @@
     .demo-history-link strong { display: block; color: var(--green-950); font-size: 13px; }
     .demo-history-link span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.45; }
     .demo-history-link b { flex: 0 0 auto; display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; color: #fff; background: var(--green-950); font-size: 16px; }
+    .demo-web-pages { display: grid; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed #e5e7eb; }
+    .demo-web-pages-title { margin: 0; color: var(--ink); font-size: 12px; font-weight: 800; }
+    .demo-web-page-link { min-height: 40px; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid #dce3ea; border-radius: 10px; color: var(--ink); background: #fff; font-size: 12px; line-height: 1.35; text-decoration: none; }
+    .demo-web-page-link:hover { border-color: #9bb8d4; background: #f7fbff; }
+    .demo-web-page-link b { flex: 0 0 auto; color: var(--muted); font-size: 15px; }
     .demo-shell .toast { width: min(100%, 390px); left: auto; right: auto; }
     @media (max-width: 560px) {
       .demo-shell { height: auto; min-height: 100vh; min-height: 100dvh; flex-direction: column; align-items: center; overflow: auto; }
@@ -1917,6 +1922,15 @@
         <span><strong>修改历史记录</strong><span>查看并打开全部历史版本</span></span>
         <b aria-hidden="true">↗</b>
       </a>
+      <div class="demo-web-pages" aria-label="网页 Demo 页面">
+        <div class="demo-web-pages-title">网页 Demo</div>
+        <a class="demo-web-page-link" href="./teacher-mypage-im.html" target="_blank" rel="noopener" aria-label="新标签打开老师 My Page IM聊天 Demo">
+          <span>老师 My Page · IM聊天</span><b aria-hidden="true">↗</b>
+        </a>
+        <a class="demo-web-page-link" href="./academy-im.html" target="_blank" rel="noopener" aria-label="新标签打开 Academy IM聊天记录 Demo">
+          <span>Academy · IM聊天记录</span><b aria-hidden="true">↗</b>
+        </a>
+      </div>
     </aside>
   </div>
 
