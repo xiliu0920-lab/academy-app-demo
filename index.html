@@ -387,32 +387,37 @@
     .calendar-toggle { position: absolute; left: 50%; bottom: -18px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff; color: #7b828c; font-size: 24px; font-weight: 800; box-shadow: 0 5px 14px rgba(15,23,42,.08); transform: translateX(-50%); }
     .schedule-body { padding: 34px 16px 18px; }
     .schedule-list { display: grid; gap: 14px; }
-    .schedule-course-card { padding: 16px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 2px 8px rgba(15,23,42,.03); }
-    .course-card-main { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: stretch; }
-    .course-card-time { padding-right: 13px; border-right: 1px solid #eef0f2; display: flex; flex-direction: column; justify-content: center; }
-    .course-card-time strong { color: #151b22; font-size: 28px; line-height: 1; }
-    .course-card-time span { margin-top: 8px; color: #2c333a; font-size: 15px; line-height: 1.4; }
-    .course-card-copy { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
-    .course-card-title { margin: 0; color: #151b22; font-size: 16px; font-weight: 800; line-height: 1.45; }
+    .schedule-course-card { padding: 18px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 2px 8px rgba(15,23,42,.03); }
+    .course-card-main { display: block; }
+    .course-card-time { padding: 0 0 14px; border-right: 0; border-bottom: 1px solid #eef0f2; display: flex; flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 8px; }
+    .course-detail-arrow { margin-left: auto; padding: 0 2px 0 10px; border: 0; background: transparent; color: #8893a1; font-size: 25px; line-height: 1; cursor: pointer; }
+    .course-card-time strong { color: #151b22; font-size: 24px; line-height: 1; }
+    .course-card-time span { margin: 0; color: #2c333a; font-size: 15px; line-height: 1.4; }
+    .course-card-copy { min-width: 0; padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .course-card-title { margin: 0; color: #151b22; font-size: 18px; font-weight: 800; line-height: 1.45; }
     .course-card-meta { color: #8f969f; font-size: 12px; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .course-type { display: inline-flex; min-height: 20px; padding: 0 5px; align-items: center; border: 1px solid #d1d5db; border-radius: 6px; color: #6b7280; background: #fff; font-size: 11px; vertical-align: middle; }
     .teacher-line { display: flex; align-items: center; gap: 8px; min-height: 28px; color: #a0a5ad; font-size: 13px; }
     .teacher-avatar { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #2f80ed; font-size: 12px; font-weight: 700; flex: 0 0 28px; }
     .course-status { margin-left: auto; color: #16a34a; font-size: 12px; font-weight: 700; }
-    .course-card-actions { display: flex; gap: 8px; margin-top: 14px; padding-top: 13px; border-top: 1px solid #eef0f2; }
+    .course-card-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; padding-top: 13px; border-top: 1px solid #eef0f2; }
     .course-card-actions .secondary, .course-card-actions .primary { flex: 1; min-height: 36px; border-radius: 999px; }
     .report-button { min-height: 32px; padding: 0 12px; border: 1px solid #dce5f2; border-radius: 999px; background: #fff; color: #2f80ed; font-size: 12px; font-weight: 700; }
     .report-button:disabled { color: #a0a5ad; background: #f8fafc; }
     .schedule-empty { padding: 26px 16px; border-radius: 16px; background: #fff; color: #8f969f; text-align: center; font-size: 13px; }
     .history-list { padding-top: 20px; }
-    .history-list .schedule-course-card { padding: 18px; }
-    .history-list .course-card-main { display: block; }
-    .history-list .course-card-time { padding: 0 0 14px; border-right: 0; border-bottom: 1px solid #eef0f2; flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 8px; }
-    .history-list .course-card-time strong { font-size: 24px; }
-    .history-list .course-card-time span { margin: 0; font-size: 15px; }
-    .history-list .course-card-copy { padding-top: 14px; }
-    .history-list .course-card-title { font-size: 18px; }
-    .history-list .course-card-actions { display: flex; justify-content: flex-end; }
+    .history-filter-inner { min-height: 100%; padding: 0 14px 28px; }
+    .history-filter-header { margin-bottom: 14px; }
+    .history-filter-group { margin-bottom: 16px; }
+    .history-filter-group .request-label { margin-top: 16px; }
+    .history-filter-group .request-chip-grid { row-gap: 9px; }
+    .history-filter-select { width: 100%; min-height: 46px; padding: 0 13px; display: flex; align-items: center; justify-content: space-between; border: 1px solid #dce3ea; border-radius: 12px; color: #172027; background: #fff; text-align: left; font-size: 14px; }
+    .history-filter-select::after { content: '⌄'; color: #8c96a0; font-size: 18px; }
+    .history-filter-choice-list { display: grid; gap: 8px; max-height: min(52vh, 420px); overflow: auto; }
+    .history-filter-choice { width: 100%; min-height: 48px; padding: 0 13px; display: flex; align-items: center; justify-content: space-between; border: 1px solid #e7ebf0; border-radius: 12px; color: #172027; background: #fff; text-align: left; font-size: 14px; }
+    .history-filter-choice.active { border-color: #2f80ed; color: #2f80ed; background: #eef5ff; }
+    .history-filter-choice-mark { font-weight: 800; }
+    .history-course-list-head { margin: 0 0 12px; }
     .report-body { display: grid; gap: 12px; }
     .report-summary { padding: 14px; border-radius: 14px; background: #f8fafc; color: #5b6775; font-size: 13px; line-height: 1.6; }
     .report-section { padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
@@ -420,6 +425,37 @@
     .report-section p { margin: 0; color: #5b6775; font-size: 13px; line-height: 1.7; }
     .course-detail-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 14px; }
     .course-detail-actions .request-primary, .course-detail-actions .request-secondary { margin-top: 0; }
+    .course-detail-section { margin-top: 12px; padding: 16px; border: 1px solid #e5eaf0; border-radius: 17px; background: #fff; }
+    .course-detail-section-title { margin: 0 0 13px; color: #172027; font-size: 16px; font-weight: 800; }
+    .course-detail-lesson-title { margin: 0; color: #172027; font-size: 18px; font-weight: 800; line-height: 1.45; }
+    .course-detail-book-path { margin: 6px 0 0; color: #7b8794; font-size: 13px; line-height: 1.45; }
+    .course-detail-time { margin-top: 14px; padding: 12px; border-radius: 12px; background: #f5f7fa; }
+    .course-detail-time span { display: block; color: #7b8794; font-size: 12px; }
+    .course-detail-time strong { display: block; margin-top: 5px; color: #172027; font-size: 15px; }
+    .course-detail-teacher { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+    .course-detail-teacher .teacher-avatar { width: 40px; height: 40px; flex-basis: 40px; font-size: 15px; }
+    .course-detail-teacher-copy { min-width: 0; }
+    .course-detail-teacher-copy strong, .course-detail-teacher-copy span { display: block; }
+    .course-detail-teacher-copy strong { color: #172027; font-size: 14px; }
+    .course-detail-teacher-copy span { margin-top: 3px; color: #7b8794; font-size: 12px; }
+    .course-detail-actions { display: grid; gap: 9px; margin-top: 0; }
+    .course-detail-actions .request-primary, .course-detail-actions .request-secondary { margin-top: 0; }
+    .schedule-classroom-wait { min-height: min(62vh, 620px); padding: 42px 22px 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: #fff; border-radius: 18px; }
+    .schedule-classroom-wait-icon { width: 124px; height: 124px; margin-bottom: 28px; display: grid; place-items: center; border: 2px dashed #cbd8e8; border-radius: 50%; background: #f7faff; color: #2f80ed; font-size: 54px; }
+    .schedule-classroom-wait h3 { max-width: 270px; margin: 0; color: #172027; font-size: 20px; line-height: 1.55; }
+    .merithub-shell { min-height: 500px; margin: 0 -6px; padding: 16px; display: flex; flex-direction: column; color: #fff; background: #101927; border-radius: 18px; direction: ltr; text-align: left; }
+    .merithub-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .merithub-brand { font-size: 13px; font-weight: 800; letter-spacing: .04em; }
+    .merithub-landscape { position: relative; flex: 1; min-height: 240px; margin-top: 16px; overflow: hidden; border-radius: 14px; color: #173452; background: linear-gradient(145deg,#f7fbff,#dcecff); aspect-ratio: 16 / 9; }
+    .merithub-landscape::before { content: "MeritHub Web · 横屏课堂"; position: absolute; top: 14px; left: 16px; color: #2f80ed; font-size: 11px; font-weight: 900; }
+    .merithub-slide { height: 100%; min-height: 240px; padding: 56px 24px 24px; display: flex; flex-direction: column; justify-content: center; }
+    .merithub-slide h3 { margin: 0; font-size: 23px; line-height: 1.3; }
+    .merithub-slide p { margin: 9px 0 0; color: #547087; font-size: 13px; line-height: 1.6; }
+    .merithub-teacher { position: absolute; right: 10px; bottom: 10px; width: 90px; height: 70px; padding: 8px; display: flex; flex-direction: column; justify-content: flex-end; border: 2px solid #fff; border-radius: 12px; color: #fff; background: linear-gradient(160deg,#2f80ed,#123c60); box-shadow: 0 6px 18px rgba(18,60,96,.24); }
+    .merithub-teacher strong { font-size: 10px; }
+    .merithub-teacher span { margin-top: 3px; color: #dcecff; font-size: 8px; }
+    .merithub-controls { margin-top: 14px; display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+    .merithub-controls span { min-height: 42px; display: grid; place-items: center; border-radius: 10px; color: #dce6ef; background: #1c2a3b; font-size: 10px; }
 
     .login-page { position: absolute; top: 44px; right: 0; bottom: 0; left: 0; z-index: 30; display: none; overflow: auto; background: #fff; }
     .login-page.open { display: block; }
@@ -783,15 +819,13 @@
     .request-card-copy strong { display: block; color: #172027; font-size: 16px; font-weight: 800; }
     .request-card-copy span { display: block; margin-top: 4px; color: #8c96a0; font-size: 11px; line-height: 1.4; }
     .request-chevron { color: #a5adb5; font-size: 22px; }
-    .request-list-head { margin: 22px 2px 10px; display: flex; align-items: center; justify-content: space-between; }
-    .request-list-head strong { font-size: 17px; }
-    .request-count { min-width: 24px; height: 24px; display: inline-grid; place-items: center; border-radius: 50%; color: #6b7280; background: #edf0f3; font-size: 11px; }
+    .request-list-head { min-height: 42px; margin: 0 2px 12px; display: flex; align-items: center; justify-content: space-between; }
+    .request-list-head strong { font-size: 19px; }
+    .request-count { min-width: 0; height: auto; display: inline; border-radius: 0; color: inherit; background: transparent; font-size: inherit; font-weight: inherit; }
     .request-list { display: grid; gap: 11px; }
     .request-card { position: relative; width: 100%; overflow: hidden; padding: 15px 16px 15px 14px; display: flex; align-items: center; gap: 12px; border: 1px solid #e7ebf0; border-radius: 18px; color: #172027; background: #fff; text-align: left; box-shadow: 0 5px 15px rgba(15,23,42,.04); }
     .request-card::after { content: ""; position: absolute; top: 8px; right: 0; bottom: 8px; width: 4px; border-radius: 4px 0 0 4px; background: #f6b400; }
     .request-card[data-status="accepted"]::after { background: #22b8b5; }
-    .request-card[data-status="ongoing"]::after { background: #2f80ed; }
-    .request-card[data-status="completed"]::after { background: #16a34a; }
     .request-card[data-status="closed"]::after { background: #a1a8b2; }
     .request-book-icon { width: 48px; height: 48px; display: grid; place-items: center; flex: 0 0 48px; border-radius: 14px; color: #2f80ed; background: #eef5ff; font-size: 22px; }
     .request-card-title { margin: 0; font-size: 15px; font-weight: 800; }
@@ -799,8 +833,6 @@
     .request-card-meta { margin-top: 4px; color: #8c96a0; font-size: 11px; line-height: 1.4; }
     .request-status { margin-top: 7px; min-height: 24px; padding: 0 9px; display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; color: #9a7200; background: #fff2bd; font-size: 10px; font-weight: 800; }
     .request-status.accepted { color: #087d79; background: #dff8f7; }
-    .request-status.ongoing { color: #1d63b9; background: #e8f2ff; }
-    .request-status.completed { color: #12813e; background: #e3f8ea; }
     .request-status.closed { color: #68717c; background: #edf0f3; }
     .request-empty { padding: 48px 18px; border: 1px dashed #dce3ea; border-radius: 18px; color: #8c96a0; background: #fff; text-align: center; font-size: 13px; line-height: 1.6; }
     .request-subpage { background: #fff; }
@@ -808,6 +840,7 @@
     .request-subpage-header { position: sticky; top: 0; z-index: 2; min-height: 58px; margin: 0 -14px 14px; padding: 0 14px; display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; border-bottom: 1px solid #edf1f4; background: rgba(255,255,255,.97); }
     .request-back { width: 38px; height: 38px; border: 0; border-radius: 12px; color: #172027; background: #f7f8fa; font-size: 25px; line-height: 1; }
     .request-subpage-title { margin: 0; color: #172027; font-size: 18px; font-weight: 800; text-align: center; }
+    .accepted-request-detail-mode .request-subpage-title { visibility: hidden; }
     .request-hero { padding: 22px 14px 18px; text-align: center; }
     .request-hero-icon { width: 72px; height: 72px; margin: 0 auto 14px; display: grid; place-items: center; border-radius: 50%; color: #a77800; background: #fff1b8; font-size: 31px; font-weight: 900; }
     .request-hero-icon.success { color: #12813e; background: #dff7e8; }
@@ -819,6 +852,16 @@
     .request-detail-row:last-child { border-bottom: 0; }
     .request-detail-row span { color: #8c96a0; }
     .request-detail-row strong { color: #172027; text-align: right; }
+    .request-times-disclosure { color: #2f80ed; font-size: 12px; font-weight: 700; text-align: right; }
+    .request-times-disclosure summary { padding: 3px 8px; border: 1px solid #d7e8fc; border-radius: 8px; color: #2f80ed; background: #eff6ff; cursor: pointer; list-style: none; }
+    .request-times-disclosure summary::-webkit-details-marker { display: none; }
+    .request-times-disclosure summary::after { content: '⌄'; margin-inline-start: 5px; }
+    .request-times-disclosure[open] summary::after { content: '⌃'; }
+    .request-times-list { margin: 7px 0 0; padding: 0; color: #172027; font-size: 12px; font-weight: 500; line-height: 1.8; list-style: none; }
+    .request-count-with-times { display: grid; grid-template-columns: max-content max-content; align-items: start; justify-content: start; gap: 8px; width: max-content; max-width: 66%; }
+    .request-detail-row:has(.request-count-with-times) { align-items: flex-start; }
+    .request-count-with-times > span { align-self: start; }
+    .request-count-with-times .request-times-disclosure { font-weight: 600; }
     .request-compact-panel { padding: 11px 13px 12px; }
     .request-compact-panel .request-panel-title { margin-bottom: 8px; }
     .request-compact-lines { display: grid; gap: 5px; color: #172027; font-size: 12px; line-height: 1.35; }
@@ -842,6 +885,7 @@
     .request-primary, .request-secondary, .request-danger-button { width: 100%; min-height: 46px; margin-top: 12px; border-radius: 13px; font-size: 14px; font-weight: 800; }
     .request-primary { border: 0; color: #fff; background: #2f80ed; }
     .request-secondary { border: 1px solid #dce3ea; color: #344054; background: #fff; }
+    .request-cancel-bottom { position: static; inset: auto; transform: none; }
     .request-danger-button { border: 1px solid #f6cbc6; color: #c63126; background: #fff7f6; }
     .request-action-list { display: grid; gap: 10px; }
     .request-action { width: 100%; min-height: 54px; padding: 0 13px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid #e7ebf0; border-radius: 14px; color: #172027; background: #fff; text-align: left; font-size: 14px; font-weight: 700; }
@@ -861,10 +905,12 @@
     .chat-composer-icon:active { background: #f1f3f5; }
     .chat-composer-input { width: 100%; min-width: 0; height: 42px; padding: 0 12px; border: 0; border-radius: 7px; outline: 0; color: #172027; background: #f1f2f5; font-size: 13px; }
     .chat-composer-input::placeholder { color: #9da4aa; }
-    .chat-tools { display: none; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 16px 18px 19px; direction: ltr; border-top: 1px solid #f0f1f3; background: #fff; }
+    .chat-tools { display: none; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 16px 18px 19px; direction: ltr; border-top: 1px solid #f0f1f3; background: #fff; }
     .chat-tools.open { display: grid; }
     .chat-tools-button { min-height: 82px; padding: 9px 5px; display: grid; place-items: center; gap: 6px; border: 0; border-radius: 14px; color: #777d82; background: #f3f4f7; font-size: 11px; }
     .chat-tools-icon { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 10px; color: #737b82; background: #fff; font-size: 24px; line-height: 1; }
+    .chat-hold-to-talk { width: 100%; min-width: 0; height: 42px; border: 0; border-radius: 7px; color: #344054; background: #f1f2f5; font-size: 13px; font-weight: 700; }
+    .chat-hold-to-talk[hidden] { display: none; }
     .request-readonly-banner { margin: 14px 0 8px; padding: 12px 14px; display: grid; gap: 4px; border: 1px solid #f0caca; border-radius: 14px; color: #9d3f3f; background: #fff4f4; font-size: 12px; line-height: 1.5; }
     .request-readonly-banner strong { font-size: 14px; }
     .request-readonly-chat { min-height: 150px; }
@@ -899,24 +945,21 @@
     .request-card-copy strong { font-size: 17px; }
     .request-card-copy span { font-size: 12px; }
     .request-chevron { margin-inline-start: auto; color: #999; font-size: 27px; transform: rotate(180deg); }
-    .request-list-head { margin: 24px 4px 12px; justify-content: flex-start; gap: 10px; }
+    .request-list-head { margin: 0 4px 12px; justify-content: space-between; gap: 10px; }
     .request-list-head strong { order: 0; font-size: 19px; }
-    .request-count { order: 1; }
+    .request-count { order: initial; }
     .request-list { gap: 12px; }
     .request-card { min-height: 96px; padding: 14px 17px; gap: 13px; border-radius: 20px; box-shadow: none; }
     .request-card::after { top: 8px; right: 0; bottom: 8px; width: 5px; background: #f6b400; }
     .request-card[data-status="accepted"]::after { background: #2f80ed; }
-    .request-card[data-status="ongoing"]::after { background: #2f80ed; }
-    .request-card[data-status="completed"]::after { background: #126b4f; }
     .request-book-icon { order: 0; width: 52px; height: 52px; flex-basis: 52px; color: #2f80ed; background: #e9f3ff; }
     .request-card-title { font-size: 17px; }
     .request-card-title-row { display: flex; align-items: center; gap: 8px; }
     .request-order-number { width: 26px; height: 26px; flex-basis: 26px; border-radius: 9px; font-size: 13px; }
-    .request-card-copy .request-unread-badge { width: 22px; min-width: 22px; height: 22px; margin: 0; padding: 0; flex: 0 0 22px; display: grid; place-items: center; border: 2px solid #fff; border-radius: 50%; color: #fff; background: #ef4444; box-shadow: 0 2px 6px rgba(239,68,68,.24); font-size: 10px; font-weight: 900; }
+    .request-card-copy .request-unread-badge { width: max-content; min-width: 22px; height: 22px; margin: 0; padding: 0 4px; flex: 0 0 auto; display: grid; place-items: center; box-sizing: border-box; border: 2px solid #fff; border-radius: 999px; color: #fff; background: #ef4444; box-shadow: 0 2px 6px rgba(239,68,68,.24); font-size: 10px; font-weight: 900; white-space: nowrap; }
     .request-card-meta { font-size: 12px; }
     .request-status { margin-top: 8px; min-height: 27px; padding: 0 12px; color: #9b7500; background: #fff0bd; font-size: 11px; }
-    .request-status.accepted, .request-status.ongoing { color: #1d63b9; background: #dcecff; }
-    .request-status.completed { color: #126b4f; background: #ddf3e9; }
+    .request-status.accepted { color: #1d63b9; background: #dcecff; }
     .request-subpage { direction: rtl; }
     .request-subpage-inner { padding: 0 18px 28px; }
     .request-subpage-header { min-height: 68px; margin: 0 -18px 8px; padding: 0 18px; direction: rtl; background: #fff; }
@@ -930,6 +973,45 @@
     .request-hero h3 { font-size: 28px; line-height: 1.25; }
     .request-hero p { max-width: 300px; font-size: 14px; line-height: 1.7; }
     .request-panel { margin-top: 14px; padding: 16px; border-radius: 18px; box-shadow: 0 3px 12px rgba(15,23,42,.05); }
+    .request-searching-panel { padding: 12px 16px 16px; }
+    .request-searching-panel .request-hero { padding: 20px 8px 16px; }
+    .request-searching-panel .request-hero-icon { margin-bottom: 18px; }
+    .request-searching-panel .request-timeline { padding-top: 16px; border-top: 1px solid #edf1f4; }
+    .request-accepted-panel { margin-top: 10px; padding: 12px 14px; border: 1px solid #e7ebf0; border-radius: 17px; background: #fff; }
+    .request-accepted-panel .request-panel-title { margin: 0 0 8px; }
+    .request-accepted-fields { display: grid; }
+    .request-accepted-field { min-height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #edf1f4; font-size: 12px; }
+    .request-accepted-field span { color: #8c96a0; }
+    .request-accepted-field strong { color: #172027; text-align: left; }
+    .accepted-teacher-card { margin-top: 10px; padding: 15px; border: 1px solid #e7ebf0; border-radius: 17px; background: #fff; }
+    .accepted-teacher-identity { display: flex; align-items: center; gap: 12px; }
+    .accepted-teacher-avatar { width: 54px; height: 54px; flex: 0 0 54px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #2f80ed; font-size: 21px; font-weight: 800; }
+    .accepted-teacher-copy { min-width: 0; display: grid; gap: 4px; }
+    .accepted-teacher-copy strong { color: #172027; font-size: 16px; }
+    .accepted-teacher-subtitle { width: fit-content; color: #8c96a0; font-size: 12px; font-weight: 500; }
+    .accepted-teacher-intro { margin: 12px 0 0; color: #667085; font-size: 12px; line-height: 1.7; }
+    .accepted-booking-content { margin-top: 10px; padding-top: 11px; border-top: 1px solid #edf1f4; }
+    .accepted-booking-content .request-panel-title { margin: 0 0 8px; }
+    .accepted-result-state { margin-top: 10px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-radius: 15px; color: #176d53; background: #e7f7ef; font-size: 13px; }
+    .accepted-result-state.partial { color: #8b6400; background: #fff4d6; }
+    .accepted-result-state.failed { color: #a13a3a; background: #fff0ef; }
+    .accepted-booking-summary { margin-top: 10px; padding: 13px 14px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; border-radius: 16px; background: #f6f8fa; }
+    .accepted-booking-summary > div { display: grid; gap: 5px; }
+    .accepted-booking-summary span { color: #8c96a0; font-size: 11px; }
+    .accepted-booking-summary strong { color: #172027; font-size: 19px; }
+    .accepted-lesson-list { margin-top: 9px; display: grid; gap: 8px; }
+    .accepted-lesson-card { padding: 11px 12px; border: 1px solid #e7ebf0; border-radius: 14px; background: #fff; }
+    .accepted-lesson-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .accepted-lesson-head strong { color: #172027; font-size: 12px; }
+    .accepted-lesson-status { padding: 5px 8px; border-radius: 999px; color: #176d53; background: #e7f7ef; font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .accepted-lesson-status.failed { color: #a13a3a; background: #fff0ef; }
+    .accepted-failure-reason { margin: 8px 0 0; color: #a13a3a; font-size: 11px; line-height: 1.45; }
+    .accepted-actions { margin: 12px 0 8px; padding: 13px 14px 15px; border: 1px solid #e7ebf0; border-radius: 17px; background: #fff; }
+    .accepted-actions .request-panel-title { margin: 0 0 8px; }
+    .accepted-action-button { width: 100%; min-height: 43px; margin-top: 8px; padding: 0 12px; border: 1px solid #dce3ea; border-radius: 12px; color: #344054; background: #fff; font-size: 13px; font-weight: 800; text-align: center; }
+    .accepted-action-button.primary { border-color: #2f80ed; color: #fff; background: #2f80ed; }
+    .accepted-action-button.danger { color: #b54747; }
+    .request-paid-details .request-detail-row strong { max-width: 66%; white-space: normal; word-break: break-word; }
     .request-panel-title { text-align: right; font-size: 16px; }
     .request-timeline-item { padding: 0 34px 21px 0; text-align: right; }
     .request-timeline-item::before { right: 8px; left: auto; }
@@ -959,17 +1041,16 @@
     .chat-teacher-copy span { color: #98908b; font-size: 11px; }
     .chat-head-action { border: 0; color: #7d858d; background: transparent; font-size: 23px; }
     .chat-head-back { width: 34px; height: 34px; display: grid; place-items: center; border: 0; color: #172027; background: transparent; font-size: 29px; transform: rotate(180deg); }
-    .chat-teacher-profile:active { opacity: .72; }
     .teacher-profile-page { padding: 18px 0 30px; }
+    .teacher-feedback-teacher-head { min-height: 68px; margin: -18px -18px 18px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; border-block: 1px solid #edf1f4; background: #fff; direction: rtl; }
+    .teacher-feedback-teacher-head .request-cancel-teacher-copy { text-align: right; }
     .teacher-profile-hero { padding: 8px 0 20px; text-align: center; }
     .teacher-profile-avatar { width: 78px; height: 78px; margin: 0 auto 12px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #2f80ed; font-size: 30px; font-weight: 900; }
     .teacher-profile-hero h3 { margin: 0; color: #172027; font-size: 23px; line-height: 1.3; }
     .teacher-profile-hero p { margin: 5px 0 0; color: #8c96a0; font-size: 13px; }
-    .teacher-profile-action-list { display: grid; gap: 10px; }
-    .teacher-profile-action { width: 100%; min-height: 56px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; border: 1px solid #e4e9ee; border-radius: 15px; color: #172027; background: #fff; text-align: right; font-size: 15px; font-weight: 800; }
-    .teacher-profile-action span:last-child { color: #9aa3ac; font-size: 21px; font-weight: 400; }
-    .teacher-profile-cancel { width: auto; min-height: 34px; margin: 21px auto 0; padding: 0 15px; display: block; border: 0; color: #dc5c5c; background: transparent; font-size: 13px; font-weight: 700; }
-    .teacher-profile-note { margin: 15px 0 0; color: #98a2b3; font-size: 11px; line-height: 1.55; text-align: center; }
+    .teacher-feedback-category-list { display: grid; gap: 10px; margin-top: 18px; }
+    .teacher-feedback-category { width: 100%; min-height: 58px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; border: 1px solid #e4e9ee; border-radius: 15px; color: #172027; background: #fff; text-align: right; font-size: 15px; font-weight: 800; }
+    .teacher-feedback-category span:last-child { color: #9aa3ac; font-size: 21px; font-weight: 400; }
     .teacher-course-list { display: grid; gap: 10px; }
     .teacher-course-card { padding: 14px; border: 1px solid #e4e9ee; border-radius: 16px; background: #fff; box-shadow: 0 3px 12px rgba(15,23,42,.04); }
     .teacher-course-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -985,6 +1066,7 @@
     .teacher-chat-mode .request-subpage-inner { height: 100%; min-height: 0; padding-top: 0; padding-bottom: 0; overflow: hidden; }
     .teacher-chat-mode #faheemRequestSubpageBody { height: 100%; min-height: 0; display: flex; flex-direction: column; }
     .teacher-chat-mode .chat-thread { min-height: 0; flex: 1 1 auto; overflow-y: auto; }
+    .teacher-chat-mode .request-readonly-chat { min-height: 0; flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
     .teacher-chat-mode .chat-composer,
     .teacher-chat-mode .chat-tools { flex: 0 0 auto; }
     .teacher-chat-mode .chat-tools.open { position: absolute; right: 0; bottom: 58px; left: 0; z-index: 3; }
@@ -1007,8 +1089,12 @@
     .action-sheet-mode #faheemRequestSubpageBody { width: 100%; padding: 25px 24px 18px; border-radius: 26px 26px 0 0; background: #fbf8f7; }
     .action-sheet-handle { width: 58px; height: 5px; margin: -8px auto 16px; border-radius: 999px; background: #ddd7d4; }
     .action-sheet-cancel { width: 100%; min-height: 48px; margin-top: 12px; border: 1px solid #ddd; border-radius: 999px; color: #666; background: #fff; font-size: 15px; font-weight: 700; }
-    .support-chat { margin: -8px -18px 0; padding: 10px 14px 24px; min-height: 690px; background: #fff; direction: rtl; }
+    .support-chat { margin: -8px -18px 0; padding: 10px 14px 24px; min-height: 0; background: #fff; direction: rtl; }
     .support-head { margin: 0 -14px 18px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #eee; }
+    .request-cancel-teacher-avatar { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #2f80ed; font-size: 17px; font-weight: 800; }
+    .request-cancel-teacher-copy { min-width: 0; }
+    .request-cancel-teacher-copy strong { display: block; color: #4b5563; font-size: 15px; }
+    .request-cancel-teacher-copy span { display: block; margin-top: 3px; color: #9aa0a6; font-size: 11px; }
     .support-logo { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; color: #fff; background: #2f80ed; font-weight: 900; }
     .support-head strong { display: block; font-size: 16px; }
     .support-head span { display: block; margin-top: 2px; color: #aaa; font-size: 11px; }
@@ -1016,6 +1102,18 @@
     .support-message.user { margin-right: auto; color: #fff; background: #2f80ed; }
     .support-form-card { margin-top: 12px; padding: 14px; border: 1px solid #eee; border-radius: 17px; background: #fff; }
     .support-form-card .request-choice { min-height: 54px; border-radius: 11px; }
+    .request-cancel-reason-list { display: grid; gap: 10px; margin-top: 14px; }
+    .request-cancel-reason-intro { margin-top: 18px; }
+    .request-cancel-reason-intro h3 { margin: 0; color: #20252b; font-size: 20px; font-weight: 800; }
+    .request-cancel-reason-intro p { margin: 5px 0 0; color: #9aa0a6; font-size: 13px; line-height: 1.5; }
+    .request-cancel-reason-card { width: 100%; min-height: 80px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; border: 1px solid #edf0f2; border-radius: 16px; color: #20252b; background: #fff; direction: ltr; text-align: left; box-shadow: 0 3px 12px rgba(20, 35, 50, .04); }
+    .request-cancel-reason-card.active { border-color: #2f80ed; background: #f5f9ff; }
+    .request-cancel-reason-mark { width: 24px; height: 24px; flex: 0 0 24px; display: grid; place-items: center; border: 1px solid #d8dde3; border-radius: 50%; color: transparent; background: #fff; font-size: 14px; font-weight: 800; }
+    .request-cancel-reason-card.active .request-cancel-reason-mark { border-color: #2f80ed; color: #fff; background: #2f80ed; }
+    .request-cancel-reason-copy { flex: 1; font-size: 16px; font-weight: 700; text-align: left; }
+    .request-cancel-note-label { display: block; margin: 10px 0 7px; color: #374151; font-size: 13px; font-weight: 700; }
+    #requestCancelNoteInput { width: 100%; min-height: 112px; padding: 12px; border: 1px solid #dfe4ea; border-radius: 12px; color: #20252b; background: #fff; font: inherit; resize: vertical; }
+    .request-cancel-note-copy { margin: 8px 0 0; color: #6b7280; font-size: 13px; line-height: 1.6; }
     .support-quick-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .support-quick-actions .request-choice { width: auto; min-height: 38px; border-radius: 999px; }
     .request-info-page { margin: -8px -18px 0; padding: 5px 18px 24px; background: #fbf8f7; }
@@ -1142,6 +1240,16 @@
 
     .backdrop { position: fixed; inset: 0; z-index: 10; display: none; align-items: flex-end; justify-content: center; background: rgba(9, 44, 36, .5); }
     .backdrop.open { display: flex; }
+    .request-cancel-confirm-backdrop { position: absolute; inset: 0; z-index: 30; align-items: center; padding: 18px; background: rgba(20, 27, 37, .48); }
+    .teacher-feedback-backdrop { z-index: 31; }
+    .request-cancel-confirm-sheet { width: min(100%, 340px); max-height: none; padding: 20px 18px 18px; border-radius: 18px; }
+    .teacher-feedback-sheet { width: min(100%, 360px); max-height: 88%; padding: 20px 18px 18px; border-radius: 18px; }
+    .teacher-feedback-field { display: block; margin: 0 0 18px; }
+    .teacher-feedback-field span { display: block; margin-bottom: 8px; color: #344054; font-size: 13px; font-weight: 700; }
+    .teacher-feedback-field textarea { width: 100%; min-height: 130px; padding: 12px; border: 1px solid #dfe4ea; border-radius: 12px; color: #20252b; background: #fff; font: inherit; resize: vertical; }
+    .teacher-feedback-sheet .primary:disabled { opacity: .45; cursor: not-allowed; }
+    .request-cancel-confirm-copy { margin: 8px 0 0; color: #4b5563; font-size: 14px; line-height: 1.65; }
+    .request-cancel-confirm-copy + .request-cancel-confirm-copy { margin-top: 10px; }
     .sheet { width: min(100%, 390px); max-height: 88vh; overflow: auto; padding: 18px 12px calc(22px + env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; background: var(--white); box-shadow: 0 -18px 50px rgba(0,0,0,.16); }
     .sheet-header { display: flex; align-items: start; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
     .sheet-header h2 { margin: 0 0 5px; color: var(--green-950); font-size: 19px; }
@@ -1584,18 +1692,12 @@
       </div>
     </section>
 
-    <section class="faheem-request-page" id="faheemRequestPage" aria-labelledby="faheemRequestTitle" aria-hidden="true">
+    <section class="faheem-request-page" id="faheemRequestPage" aria-label="请求" aria-hidden="true">
       <div class="request-page-inner">
-        <header class="request-page-header">
-          <div class="request-title-wrap">
-            <div class="request-title-row">
-              <h2 class="request-title" id="faheemRequestTitle">我的请求</h2>
-            </div>
-            <p class="request-subtitle">申请、匹配、上课与售后都在这里跟进</p>
-          </div>
+        <div class="request-list-head">
+          <strong>请求（<span class="request-count" id="faheemRequestCount">0</span>）</strong>
           <button class="request-icon-button" type="button" id="faheemRequestFilterButton" aria-label="筛选请求">☷</button>
-        </header>
-        <div class="request-list-head"><strong>请求</strong><span class="request-count" id="faheemRequestCount">0</span></div>
+        </div>
         <div class="request-list" id="faheemRequestList"></div>
       </div>
     </section>
@@ -1609,6 +1711,21 @@
         </header>
         <div id="faheemRequestSubpageBody"></div>
       </div>
+      <div class="backdrop request-cancel-confirm-backdrop" id="requestCancelConfirmModal" role="dialog" aria-modal="true" aria-labelledby="requestCancelConfirmTitle" aria-hidden="true">
+        <section class="sheet request-cancel-confirm-sheet">
+          <div class="sheet-header"><div><h2 id="requestCancelConfirmTitle">是否结束与当前老师的请求</h2></div><button class="close-button" type="button" aria-label="取消并关闭弹窗" data-request-action="cancel-confirm-dismiss">×</button></div>
+          <p class="request-cancel-confirm-copy" id="requestCancelImpactCopy" hidden></p>
+          <label id="requestCancelNoteField" hidden><span class="request-cancel-note-label">补充说明</span><textarea id="requestCancelNoteInput" aria-label="补充说明"></textarea></label>
+          <div class="sheet-footer"><button class="secondary" type="button" data-request-action="cancel-confirm-dismiss">取消</button><button class="primary" type="button" data-request-action="cancel-confirm-proceed">确认</button></div>
+        </section>
+      </div>
+      <div class="backdrop request-cancel-confirm-backdrop teacher-feedback-backdrop" id="teacherFeedbackInputModal" role="dialog" aria-modal="true" aria-labelledby="teacherFeedbackInputTitle" aria-hidden="true">
+        <section class="sheet teacher-feedback-sheet">
+          <div class="sheet-header"><h2 id="teacherFeedbackInputTitle">反馈问题</h2><button class="close-button" type="button" aria-label="关闭弹窗" data-feedback-action="close">×</button></div>
+          <label class="teacher-feedback-field"><span>反馈问题内容</span><textarea id="teacherFeedbackInput" aria-label="反馈问题内容"></textarea></label>
+          <div class="sheet-footer"><button class="secondary" type="button" data-feedback-action="close">取消</button><button class="primary" type="button" id="teacherFeedbackSubmitButton" data-feedback-action="submit" disabled>提交</button></div>
+        </section>
+      </div>
     </section>
 
     <section class="schedule-page" id="schedulePage" aria-labelledby="scheduleTitle" aria-hidden="true">
@@ -1621,9 +1738,6 @@
           <div class="schedule-month-row">
             <div class="schedule-month" id="scheduleTitle">2026年09月</div>
             <div class="schedule-month-actions">
-              <button class="schedule-month-btn" type="button" id="schedulePrevMonthButton" aria-label="上个月">‹</button>
-              <button class="schedule-today-btn" type="button" id="scheduleTodayButton">今日</button>
-              <button class="schedule-month-btn" type="button" id="scheduleNextMonthButton" aria-label="下个月">›</button>
               <button class="schedule-book-btn" type="button" id="scheduleBookButton">去约课</button>
             </div>
           </div>
@@ -1636,9 +1750,33 @@
         </div>
       </div>
       <div class="schedule-body history-list" id="scheduleHistoryView" hidden>
+        <div class="request-list-head history-course-list-head">
+          <strong>历史课程（<span class="request-count" id="historyCourseCount">0</span>）</strong>
+          <button class="request-icon-button" type="button" id="scheduleHistoryFilterButton" aria-label="筛选历史课程">☷</button>
+        </div>
         <div class="schedule-list" id="historyCourseList"></div>
       </div>
     </section>
+
+    <section class="static-page" id="scheduleHistoryFilterPage" aria-labelledby="scheduleHistoryFilterTitle" aria-hidden="true">
+      <div class="static-page-inner history-filter-inner">
+        <header class="request-subpage-header history-filter-header">
+          <button class="request-back" type="button" id="scheduleHistoryFilterBackButton" aria-label="返回历史课程">‹</button>
+          <h2 class="request-subpage-title" id="scheduleHistoryFilterTitle">筛选课程</h2>
+          <span aria-hidden="true"></span>
+        </header>
+        <div id="scheduleHistoryFilterBody"></div>
+        <button class="request-primary" type="button" id="scheduleHistoryFilterApplyButton">查看结果</button>
+        <button class="request-secondary" type="button" id="scheduleHistoryFilterResetButton">重置筛选</button>
+      </div>
+    </section>
+    <div class="backdrop" id="scheduleHistoryFilterChoiceModal" role="dialog" aria-modal="true" aria-labelledby="scheduleHistoryFilterChoiceTitle" aria-hidden="true">
+      <section class="sheet history-filter-choice-sheet">
+        <div class="sheet-header"><div><h2 id="scheduleHistoryFilterChoiceTitle">选择老师</h2></div><button class="close-button" type="button" aria-label="关闭" data-history-filter-modal-close>×</button></div>
+        <div class="history-filter-choice-list" id="scheduleHistoryFilterChoiceList"></div>
+        <div class="sheet-footer"><button class="primary" type="button" data-history-filter-modal-close>完成</button></div>
+      </section>
+    </div>
 
     <section class="static-page" id="reportPage" aria-labelledby="reportTitle" aria-hidden="true">
       <div class="static-page-inner">
@@ -1663,6 +1801,16 @@
           </div>
         </div>
         <div class="static-panel" id="courseDetailBody"></div>
+      </div>
+    </section>
+
+    <section class="static-page" id="scheduleClassroomPage" aria-labelledby="scheduleClassroomTitle" aria-hidden="true">
+      <div class="static-page-inner">
+        <div class="static-page-top">
+          <button class="static-page-back" type="button" id="closeScheduleClassroomPageButton" aria-label="返回">‹</button>
+          <div style="flex:1; min-width:0;"><h2 class="static-page-title" id="scheduleClassroomTitle">MeritHub 课堂</h2></div>
+        </div>
+        <div id="scheduleClassroomBody"></div>
       </div>
     </section>
 
@@ -1733,19 +1881,19 @@
         <div class="demo-options" data-demo-group="faheemFindPageShortcuts"></div>
       </div>
       <div class="demo-group">
-        <div class="demo-group-title">体验课提交结果模拟</div>
-        <div class="demo-subsection-label">点击 P5.6“确认并发送请求”后使用</div>
-        <div class="demo-options" data-demo-group="trialSubmitOutcome"></div>
+        <div class="demo-group-title">Faheem 我的请求</div>
+        <div class="demo-subsection-label">请求页面编号（P6.x，按流程顺序）</div>
+        <div class="demo-options" data-demo-group="faheemRequestPages"></div>
       </div>
       <div class="demo-group">
         <div class="demo-group-title">我的日程</div>
+        <div class="demo-subsection-label">页面入口（P7.x，按流程顺序）</div>
+        <div class="demo-options" data-demo-group="schedulePageFlow"></div>
         <div class="demo-subsection-label">课程详情入口</div>
         <div class="demo-options" data-demo-group="schedulePageShortcuts"></div>
       </div>
       <div class="demo-group">
         <div class="demo-group-title">流程前置状态</div>
-        <div class="demo-subsection-label">① 学校类型／年级</div>
-        <div class="demo-options" data-demo-group="faheemFindProfile"></div>
         <div class="demo-subsection-label">② 课程类型</div>
         <div class="demo-options" data-demo-group="bookingMode"></div>
         <div class="demo-subsection-label">③ 点数／课时状态</div>
@@ -1757,27 +1905,12 @@
         <div class="demo-options" data-demo-group="loginState"></div>
       </div>
       <div class="demo-group">
-        <div class="demo-group-title">Faheem 我的请求</div>
-        <div class="demo-subsection-label">请求状态</div>
-        <div class="demo-options" data-demo-group="faheemRequests"></div>
-        <div class="demo-subsection-label">页面入口</div>
-        <div class="demo-options" data-demo-group="faheemRequestPages"></div>
-      </div>
-      <div class="demo-group">
-        <div class="demo-group-title">今日 Faheem 页面补充</div>
-        <div class="demo-options" data-demo-group="faheemSupplements"></div>
-      </div>
-      <div class="demo-group">
-        <div class="demo-group-title">Academy 付费课全流程</div>
-        <div class="demo-options" data-demo-group="paidFlow"></div>
-      </div>
-      <div class="demo-group">
         <div class="demo-group-title">付费课教材类型</div>
         <div class="demo-options" data-demo-group="paidTutorialType"></div>
       </div>
       <div class="demo-group">
-        <div class="demo-group-title">课程评价入口分支</div>
-        <div class="demo-options" data-demo-group="courseRatingWindow"></div>
+        <div class="demo-group-title">本期暂不包含</div>
+        <div class="demo-options" data-demo-group="notIncludedRequestPages"></div>
       </div>
       <div class="demo-meta" id="demoStateMeta"></div>
       <a class="demo-history-link" href="./academy-demo-history.html" target="_blank" rel="noopener" aria-label="打开 Academy Demo 修改历史记录">
@@ -1823,21 +1956,25 @@
     let trialSelectedDateIndex = 0;
     let trialSelectedTime = '14:30';
     let scheduleView = 'pending';
+    let scheduleHistoryFilters = { subject: '', teacher: '', grade: '', status: '' };
+    let scheduleHistoryFilterDraft = { ...scheduleHistoryFilters };
+    let scheduleHistoryFilterModalField = 'teacher';
     let scheduleCalendarExpanded = false;
     let scheduleSelectedDate = '2026-09-03';
     let scheduleBaseMonth = new Date(2026, 8, 1);
     let activeReportCourseId = null;
     let activeCourseDetailId = null;
     let activeFaheemRequestId = 2;
-    let faheemRequestDisplay = localStorage.getItem('academy-faheem-request-display-v3') || 'all';
-    if (!['all', 'searching', 'accepted', 'ongoing', 'closed', 'completed'].includes(faheemRequestDisplay)) faheemRequestDisplay = 'closed';
+    let faheemRequestDisplay = 'all';
     let faheemRequestSubpageMode = 'detail';
-    let teacherProfileReturnMode = 'chat';
+    let faheemAcceptedResultState = 'partial';
+    let teacherCoursesReturnMode = 'detail';
     let faheemRequestFilterStatus = 'all';
     let faheemRequestFilterQuery = '';
     let faheemRequestSort = 'newest';
-    let faheemRequestCancelStep = 1;
     let faheemRequestCancelReason = '暂时不需要老师';
+    let faheemRequestCancelNote = '';
+    let faheemRequestCancelConfirmStage = 'reason';
     let faheemChatIntroSeen = new Set(JSON.parse(localStorage.getItem('academy-faheem-chat-intro-seen-v1') || '[]'));
     let faheemFindView = localStorage.getItem('academy-faheem-find-view-v1') || 'home';
     if (faheemFindView === 'success') faheemFindView = 'home';
@@ -1892,10 +2029,7 @@
     let trialSupportSelectedPackage = 'standard';
     let faheemTeacherChangeMode = false;
     let paidFlowStage = localStorage.getItem('academy-paid-flow-stage-v1') || 'setup';
-    let trialSubmitOutcome = localStorage.getItem('academy-trial-submit-outcome-v1') || 'searching';
     let paidFlowRating = 5;
-    let courseRatingDemoWindow = localStorage.getItem('academy-course-rating-window-v1') || 'actual';
-    let faheemRecordingDemoState = localStorage.getItem('academy-faheem-recording-demo-state-v1') || 'empty';
     let academyProfileRating = 0;
     let toastTimer;
     const app = document.querySelector('.app');
@@ -1911,6 +2045,7 @@
     const trialSubjectPage = document.getElementById('trialSubjectPage');
     const trialTimePage = document.getElementById('trialTimePage');
     const schedulePage = document.getElementById('schedulePage');
+    const scheduleHistoryFilterPage = document.getElementById('scheduleHistoryFilterPage');
     const reportPage = document.getElementById('reportPage');
     const courseDetailPage = document.getElementById('courseDetailPage');
     const faheemFindPage = document.getElementById('faheemFindPage');
@@ -1923,14 +2058,28 @@
     const coursePackageList = document.getElementById('coursePackageList');
     const usageList = document.getElementById('usageList');
     const logoutModal = document.getElementById('logoutModal');
+    const requestCancelConfirmModal = document.getElementById('requestCancelConfirmModal');
+    const teacherFeedbackInputModal = document.getElementById('teacherFeedbackInputModal');
+    let teacherFeedbackType = '';
+    let teacherFeedbackReturnMode = 'detail';
+    let teacherFeedbackRecords = JSON.parse(localStorage.getItem('academy-faheem-feedback-records-v1') || '[]');
     const trialSupportPage = document.getElementById('trialSupportPage');
     const trialQuizContent = document.getElementById('trialQuizContent');
     const trialSubjectGrid = document.getElementById('trialSubjectGrid');
     const trialDateStrip = document.getElementById('trialDateStrip');
     const trialSlotGrid = document.getElementById('trialSlotGrid');
     const scheduleDateGrid = document.getElementById('scheduleDateGrid');
+    const scheduleClassroomPage = document.getElementById('scheduleClassroomPage');
+    const scheduleClassroomBody = document.getElementById('scheduleClassroomBody');
+    let scheduleClassroomCourseId = null;
+    let scheduleClassroomPollTimer = null;
+    let scheduleTeacherEntered = JSON.parse(localStorage.getItem('academy-schedule-teacher-entered-v1') || '{}');
     const pendingCourseList = document.getElementById('pendingCourseList');
     const historyCourseList = document.getElementById('historyCourseList');
+    const historyCourseCount = document.getElementById('historyCourseCount');
+    const scheduleHistoryFilterBody = document.getElementById('scheduleHistoryFilterBody');
+    const scheduleHistoryFilterChoiceModal = document.getElementById('scheduleHistoryFilterChoiceModal');
+    const scheduleHistoryFilterChoiceList = document.getElementById('scheduleHistoryFilterChoiceList');
     const reportBody = document.getElementById('reportBody');
     const courseDetailBody = document.getElementById('courseDetailBody');
     const toast = document.getElementById('toast');
@@ -1939,16 +2088,12 @@
       loginState: document.querySelector('[data-demo-group="loginState"]'),
       bookingMode: document.querySelector('[data-demo-group="bookingMode"]'),
       faheemFind: document.querySelector('[data-demo-group="faheemFindPageShortcuts"]'),
+      schedulePageFlow: document.querySelector('[data-demo-group="schedulePageFlow"]'),
       schedulePageShortcuts: document.querySelector('[data-demo-group="schedulePageShortcuts"]'),
-      faheemFindProfile: document.querySelector('[data-demo-group="faheemFindProfile"]'),
       faheemFindCourseState: document.querySelector('[data-demo-group="faheemFindCourseState"]'),
-      trialSubmitOutcome: document.querySelector('[data-demo-group="trialSubmitOutcome"]'),
-      faheemRequests: document.querySelector('[data-demo-group="faheemRequests"]'),
       faheemRequestPages: document.querySelector('[data-demo-group="faheemRequestPages"]'),
-      faheemSupplements: document.querySelector('[data-demo-group="faheemSupplements"]'),
-      paidFlow: document.querySelector('[data-demo-group="paidFlow"]'),
       paidTutorialType: document.querySelector('[data-demo-group="paidTutorialType"]'),
-      courseRatingWindow: document.querySelector('[data-demo-group="courseRatingWindow"]')
+      notIncludedRequestPages: document.querySelector('[data-demo-group="notIncludedRequestPages"]')
     };
 
     const packages = [
@@ -1972,9 +2117,9 @@
       { id: 5, name: '加点', time: '2026-09-01 04:00:23', change: 8, balance: 8 }
     ];
     const scheduleCourses = [
-      { id: 1, list: 'pending', student: '莎拉', courseType: '付费课', subject: '英语', stage: '小学', grade: '小学五年级', teacher: 'Rochelle Tracy', title: '第四单元 电子邮件 第一课 超标准的邮件格式', time: '2026-09-03 13:30', status: '可进入课堂' },
+      { id: 1, list: 'pending', student: '莎拉', courseType: '付费课', subject: '英语', stage: '小学', grade: '小学五年级', teacher: 'Rochelle Tracy', title: '第三课 我要好好休息', textbookLevel1: '随校课', textbookLevel2: '2年级', textbookLevel3: '第三课 我要好好休息', time: '2026-09-03 11:30', endTime: '11:55', status: '待上课' },
       { id: 2, list: 'pending', student: '奥马尔', courseType: '体验课', subject: '英语', stage: '高中', grade: '高中一年级', teacher: '', title: 'Academy 英语体验课', time: '2026-09-04 13:30', status: '待上课' },
-      { id: 6, list: 'pending', student: '莎拉', courseType: '付费课 · 周期课', subject: '英语', stage: '小学', grade: '小学五年级', teacher: 'Rochelle Tracy', title: '周期课 · 每周二固定课程', time: '2026-10-27 19:00', status: '可进入课堂', recurringKey: 'recurring-sarah-english', recurringLabel: '每周二 · 周期课' },
+      { id: 6, list: 'pending', student: '莎拉', courseType: '付费课 · 周期课', subject: '英语', stage: '小学', grade: '小学五年级', teacher: 'Rochelle Tracy', title: '周期课 · 每周二固定课程', time: '2026-10-27 19:00', status: '待上课', recurringKey: 'recurring-sarah-english', recurringLabel: '每周二 · 周期课' },
       { id: 7, list: 'pending', student: '莎拉', courseType: '付费课 · 周期课', subject: '英语', stage: '小学', grade: '小学五年级', teacher: 'Rochelle Tracy', title: '周期课 · 每周二固定课程', time: '2026-11-03 19:00', status: '待上课', recurringKey: 'recurring-sarah-english', recurringLabel: '每周二 · 周期课' },
       { id: 8, list: 'pending', student: '莎拉', courseType: '付费课 · 周期课', subject: '英语', stage: '小学', grade: '小学五年级', teacher: 'Rochelle Tracy', title: '周期课 · 每周二固定课程', time: '2026-11-10 19:00', status: '待上课', recurringKey: 'recurring-sarah-english', recurringLabel: '每周二 · 周期课' },
       { id: 9, list: 'pending', student: '莎拉', courseType: '付费课 · 周期课', subject: '英语', stage: '小学', grade: '小学五年级', teacher: 'Rochelle Tracy', title: '周期课 · 每周二固定课程', time: '2026-11-17 19:00', status: '待上课', recurringKey: 'recurring-sarah-english', recurringLabel: '每周二 · 周期课' },
@@ -1983,33 +2128,37 @@
       { id: 12, list: 'pending', student: '莎拉', courseType: '付费课 · 单次课', subject: '社会科学', stage: '小学', grade: '小学五年级', teacher: 'Abeer Ali', title: '单次付费课 · 社会科学', time: '2026-10-23 17:00', status: '待上课', recurringLabel: '单次课程' },
       { id: 3, list: 'history', student: '莎拉', courseType: '付费课', subject: '英语', stage: '小学', grade: '小学五年级', teacher: 'Rochelle Tracy', title: '第四单元 电子邮件 第一课 超标准的邮件格式', time: '2026-09-03 13:30', status: '已完成', replayAvailable: true, reportStatus: 'submitted', reportTitle: '付费课报告', reportSummary: '老师已完成本节付费课报告，记录了课堂表现、知识点掌握情况和课后建议。', reportSections: [{ title: '课堂表现', body: '学生能够按老师引导完成邮件格式练习，课堂互动积极，能主动复述重点句型。' }, { title: '学习建议', body: '建议继续巩固邮件开头、结尾和正文分段表达，下节课可增加独立写作练习。' }] },
       { id: 4, list: 'history', student: '奥马尔', courseType: '付费课', subject: '英语', stage: '高中', grade: '高中一年级', teacher: 'Mae Anabeth', title: '第三单元 商务电话 第六课 应对各种场合商务电话', time: '2026-09-02 13:30', status: '已完成', reportStatus: 'pending' },
-      { id: 5, list: 'history', student: '莱扬', courseType: '体验课', subject: '阿拉伯语', stage: '初中', grade: '初中八年级', teacher: 'Mae Anabeth', title: 'Academy 阿拉伯语体验课', time: '2026-09-01 13:30', status: '已完成', reportStatus: 'submitted', reportTitle: '体验课报告', reportSummary: '老师已完成体验课报告，记录了学生当前能力、课堂反馈和后续学习建议。', reportSections: [{ title: '能力观察', body: '学生能理解基础课堂指令，发音和词汇量需要继续系统练习。' }, { title: '后续建议', body: '建议从基础表达和高频词汇开始，结合学校学习进度安排后续课程。' }] }
+      { id: 5, list: 'history', student: '莱扬', courseType: '体验课', subject: '阿拉伯语', stage: '初中', grade: '初中八年级', teacher: 'Mae Anabeth', title: 'Academy 阿拉伯语体验课', time: '2026-09-01 13:30', status: '已完成', reportStatus: 'submitted', reportTitle: '体验课报告', reportSummary: '老师已完成体验课报告，记录了学生当前能力、课堂反馈和后续学习建议。', reportSections: [{ title: '能力观察', body: '学生能理解基础课堂指令，发音和词汇量需要继续系统练习。' }, { title: '后续建议', body: '建议从基础表达和高频词汇开始，结合学校学习进度安排后续课程。' }] },
+      { id: 13, list: 'history', student: '莎拉', courseType: '付费课', subject: '英语', stage: '小学', grade: '小学五年级', teacher: 'Rochelle Tracy', title: '第五单元 阅读理解', time: '2026-08-31 13:30', status: '已取消', reportStatus: 'pending' },
+      { id: 14, list: 'history', student: '奥马尔', courseType: '体验课', subject: '英语', stage: '高中', grade: '高中一年级', teacher: 'Mae Anabeth', title: 'Academy 英语体验课', time: '2026-08-30 13:30', status: '学生缺席', reportStatus: 'pending' },
+      { id: 15, list: 'history', student: '莱扬', courseType: '体验课', subject: '阿拉伯语', stage: '初中', grade: '初中八年级', teacher: '', title: 'Academy 阿拉伯语体验课', time: '2026-08-29 13:30', status: '老师缺席', reportStatus: 'pending' }
     ];
     const faheemRequests = [
-      { id: 1, status: 'searching', subject: '社会学', student: '莎拉', stage: '小学五年级', schoolType: '私立学校', textbook: '商务情景会话 Business English', teacher: '', start: '待老师接受后确定', completedAt: '2026-10-21 12:00', submitted: '2026-10-20 15:23' },
-      { id: 2, status: 'accepted', subject: '英语', student: '莎拉', stage: '小学五年级', schoolType: '私立学校', textbook: '商务情景会话 Business English', teacher: 'Rochelle Tracy', start: '2026-10-22 19:00', submitted: '2026-10-20 15:23', unread: faheemChatIntroSeen.has(2) ? 0 : 2 },
-      { id: 3, status: 'ongoing', subject: '数学', student: '奥马尔', stage: '高中一年级', schoolType: '私立学校', textbook: '数学基础课程 Mathematics Basics', teacher: 'Mae Anabeth', start: '2026-10-21 18:30', submitted: '2026-10-18 09:40' },
-      { id: 4, status: 'completed', subject: '阿拉伯语', student: '莱扬', stage: '初中八年级', schoolType: '私立学校', textbook: '阿拉伯语基础课程 Arabic Basics', teacher: 'Abeer Ali', start: '2026-10-19 17:00', completedAt: '2026-10-19 18:00', submitted: '2026-10-17 11:10' },
-      { id: 5, status: 'closed', subject: '科学', student: '莎拉', stage: '小学五年级', teacher: 'Rochelle Tracy', start: '已取消', submitted: '2026-10-16 10:20' },
+      { id: 1, status: 'searching', subject: '社会学', student: '莎拉', stage: '小学五年级', schoolType: '私立学校', courseType: '体验课', textbook: '商务情景会话 Business English', teacher: '', start: '2026-10-21 18:30', completedAt: '2026-10-21 12:00', submitted: '2026-10-20 15:23' },
+      { id: 2, status: 'accepted', subject: '英语', student: '莎拉', stage: '小学五年级', schoolType: '私立学校', courseType: '付费课', textbook: '商务情景会话 Business English', teacher: 'Rochelle Tracy', teacherIntro: '你好，我是 Rochelle Tracy。我热爱通过温和的引导和有趣探索，帮助学生们发现英语的乐趣。我非常期待与大家上课，希望你们能愉快地参与进来。', start: '2026-11-03 18:00', submitted: '2026-10-20 15:23', unread: faheemChatIntroSeen.has(2) ? 0 : 2 },
+      { id: 3, status: 'accepted', subject: '数学', student: '奥马尔', stage: '高中一年级', schoolType: '私立学校', textbook: '数学基础课程 Mathematics Basics', teacher: 'Mae Anabeth', start: '2026-10-21 18:30', submitted: '2026-10-18 09:40' },
+      { id: 4, status: 'accepted', subject: '阿拉伯语', student: '莱扬', stage: '初中八年级', schoolType: '私立学校', textbook: '阿拉伯语基础课程 Arabic Basics', teacher: 'Abeer Ali', start: '2026-10-19 17:00', completedAt: '2026-10-19 18:00', submitted: '2026-10-17 11:10' },
+      { id: 5, status: 'closed', subject: '科学', student: '莎拉', stage: '小学五年级', schoolType: '私立学校', courseType: '付费课', textbook: '商务情景会话 Business English', teacher: 'Rochelle Tracy', teacherIntro: '你好，我是 Rochelle Tracy。我热爱通过温和的引导和有趣探索，帮助学生们发现英语的乐趣。我非常期待与大家上课，希望你们能愉快地参与进来。', start: '已取消', submitted: '2026-10-16 10:20' },
+      { id: 6, status: 'closed', closeReason: 'teacher-unassigned', subject: '阿拉伯语', student: '莱扬', stage: '初中八年级', schoolType: '私立学校', courseType: '体验课', textbook: 'Academy 阿拉伯语体验课', teacher: '', start: '2026-08-29 13:30', submitted: '2026-08-27 10:20' },
     ];
     const faheemRequestStatusMeta = {
-      searching: { label: '正在寻找老师', title: '正在为你匹配老师' },
-      accepted: { label: '老师已接受', title: '已为你找到老师' },
-      ongoing: { label: '进行中', title: '课程正在进行' },
-      completed: { label: '已完成', title: '请求已完成' },
-      closed: { label: '已取消／已关闭', title: '请求已结束' },
+      searching: { label: '寻找老师', title: '正在为你匹配老师' },
+      accepted: { label: '已接受', title: '已为你找到老师' },
+      closed: { label: '已关闭', title: '请求已关闭' },
     };
-    const faheemRequestStatusOrder = { searching: 1, accepted: 2, ongoing: 3, completed: 4, closed: 5 };
     const faheemRequestDemoSamples = {
-      searching: { id: 1, status: 'searching', subject: '社会学', student: '莎拉', stage: '小学五年级', teacher: '', start: '待老师接受后确定', completedAt: '2026-10-21 12:00', submitted: '2026-10-20 15:23', unread: 0 },
-      accepted: { id: 2, status: 'accepted', subject: '英语', student: '莎拉', stage: '小学五年级', schoolType: '私立学校', textbook: '商务情景会话 Business English', teacher: 'Rochelle Tracy', start: '2026-10-22 19:00', submitted: '2026-10-20 15:23', unread: faheemChatIntroSeen.has(2) ? 0 : 2 },
-      ongoing: { id: 3, status: 'ongoing', subject: '数学', student: '奥马尔', stage: '高中一年级', schoolType: '私立学校', textbook: '数学基础课程 Mathematics Basics', teacher: 'Mae Anabeth', start: '2026-10-21 18:30', submitted: '2026-10-18 09:40', unread: 0 },
-      completed: { id: 4, status: 'completed', subject: '阿拉伯语', student: '莱扬', stage: '初中八年级', schoolType: '私立学校', textbook: '阿拉伯语基础课程 Arabic Basics', teacher: 'Abeer Ali', start: '2026-10-19 17:00', completedAt: '2026-10-19 18:00', submitted: '2026-10-17 11:10', unread: 0 },
-      closed: { id: 5, status: 'closed', subject: '科学', student: '莎拉', stage: '小学五年级', teacher: 'Rochelle Tracy', start: '已取消', submitted: '2026-10-16 10:20', unread: 0 },
+      searching: { id: 1, status: 'searching', subject: '社会学', student: '莎拉', stage: '小学五年级', schoolType: '私立学校', courseType: '体验课', textbook: '商务情景会话 Business English', teacher: '', start: '2026-10-21 18:30', completedAt: '2026-10-21 12:00', submitted: '2026-10-20 15:23', unread: 0 },
+      accepted: { id: 2, status: 'accepted', subject: '英语', student: '莎拉', stage: '小学五年级', schoolType: '私立学校', courseType: '付费课', textbook: '商务情景会话 Business English', teacher: 'Rochelle Tracy', teacherIntro: '你好，我是 Rochelle Tracy。我热爱通过温和的引导和有趣探索，帮助学生们发现英语的乐趣。我非常期待与大家上课，希望你们能愉快地参与进来。', start: '2026-11-03 18:00', submitted: '2026-10-20 15:23', unread: faheemChatIntroSeen.has(2) ? 0 : 2 },
+      closed: { id: 5, status: 'closed', subject: '科学', student: '莎拉', stage: '小学五年级', teacher: 'Rochelle Tracy', teacherIntro: '你好，我是 Rochelle Tracy。我热爱通过温和的引导和有趣探索，帮助学生们发现英语的乐趣。我非常期待与大家上课，希望你们能愉快地参与进来。', start: '已取消', submitted: '2026-10-16 10:20', unread: 0 },
+      'closed-unassigned': { id: 6, status: 'closed', closeReason: 'teacher-unassigned', subject: '阿拉伯语', student: '莱扬', stage: '初中八年级', schoolType: '私立学校', courseType: '体验课', textbook: 'Academy 阿拉伯语体验课', teacher: '', start: '2026-08-29 13:30', submitted: '2026-08-27 10:20', unread: 0 },
     };
 
     function currentStudent() { return students.find(student => student.id === selectedStudentId) || students[0]; }
     function initials(name) { return (name || '学生').trim().slice(0, 1).toUpperCase(); }
+    function chatStudentInitial(item) {
+      const studentName = (item?.student || '').trim();
+      return initials(studentName || 'student');
+    }
     function stageLabel(stage) { return stage === '小学' ? '小学' : stage === '初中' ? '初中' : '高中'; }
     function persist() { localStorage.setItem('academy-app-v2-students', JSON.stringify(students)); localStorage.setItem('academy-app-v2-current-student', String(selectedStudentId)); }
     function persistAccountName() { localStorage.setItem('academy-app-v2-account-name', accountName); }
@@ -2049,6 +2198,8 @@
       trialTimePage.classList.toggle('open', pageStack[pageStack.length - 1] === 'trial-time');
       trialSupportPage.classList.toggle('open', pageStack[pageStack.length - 1] === 'trial-support');
       schedulePage.classList.toggle('open', pageStack[pageStack.length - 1] === 'schedule');
+      scheduleHistoryFilterPage.classList.toggle('open', currentPage === 'schedule-history-filter');
+      scheduleClassroomPage.classList.toggle('open', currentPage === 'schedule-classroom');
       reportPage.classList.toggle('open', pageStack[pageStack.length - 1] === 'report');
       courseDetailPage.classList.toggle('open', pageStack[pageStack.length - 1] === 'course-detail');
       faheemFindPage.classList.toggle('open', currentPage === 'faheem-find');
@@ -2066,6 +2217,8 @@
       trialTimePage.setAttribute('aria-hidden', pageStack[pageStack.length - 1] === 'trial-time' ? 'false' : 'true');
       trialSupportPage.setAttribute('aria-hidden', pageStack[pageStack.length - 1] === 'trial-support' ? 'false' : 'true');
       schedulePage.setAttribute('aria-hidden', pageStack[pageStack.length - 1] === 'schedule' ? 'false' : 'true');
+      scheduleHistoryFilterPage.setAttribute('aria-hidden', currentPage === 'schedule-history-filter' ? 'false' : 'true');
+      scheduleClassroomPage.setAttribute('aria-hidden', currentPage === 'schedule-classroom' ? 'false' : 'true');
       reportPage.setAttribute('aria-hidden', pageStack[pageStack.length - 1] === 'report' ? 'false' : 'true');
       courseDetailPage.setAttribute('aria-hidden', pageStack[pageStack.length - 1] === 'course-detail' ? 'false' : 'true');
       faheemFindPage.setAttribute('aria-hidden', currentPage === 'faheem-find' ? 'false' : 'true');
@@ -2126,6 +2279,7 @@
       scheduleBaseMonth = new Date(2026, 8, 1);
       renderSchedulePage();
       syncPages();
+      renderDemoControls();
     }
     function openReportPage(courseId) {
       activeReportCourseId = Number(courseId);
@@ -2143,11 +2297,75 @@
       pageStack = ['schedule', 'course-detail'];
       renderCourseDetailPage();
       syncPages();
+      renderDemoControls();
     }
     function closeCourseDetailPage() {
       if (pageStack[pageStack.length - 1] === 'course-detail') pageStack.pop();
       renderSchedulePage();
       syncPages();
+    }
+    function isScheduleTeacherEntered(courseId = scheduleClassroomCourseId) {
+      scheduleTeacherEntered = JSON.parse(localStorage.getItem('academy-schedule-teacher-entered-v1') || '{}');
+      return !!scheduleTeacherEntered[String(courseId)];
+    }
+    function setScheduleTeacherEntered(courseId, entered) {
+      scheduleTeacherEntered[String(courseId)] = !!entered;
+      localStorage.setItem('academy-schedule-teacher-entered-v1', JSON.stringify(scheduleTeacherEntered));
+    }
+    function stopScheduleClassroomPolling() {
+      if (scheduleClassroomPollTimer) clearInterval(scheduleClassroomPollTimer);
+      scheduleClassroomPollTimer = null;
+    }
+    function renderScheduleClassroomState() {
+      const course = scheduleCourses.find(item => Number(item.id) === Number(scheduleClassroomCourseId));
+      if (!course) return;
+      if (isScheduleTeacherEntered(course.id)) {
+        stopScheduleClassroomPolling();
+        scheduleClassroomBody.innerHTML = renderPaidClassroom(course);
+        return;
+      }
+      scheduleClassroomBody.innerHTML = `
+        <div class="schedule-classroom-wait" role="status" aria-live="polite">
+          <div class="schedule-classroom-wait-icon" aria-hidden="true">◷</div>
+          <h3>课程即将开始，请耐心等待，不要离开。</h3>
+        </div>`;
+      stopScheduleClassroomPolling();
+      scheduleClassroomPollTimer = setInterval(() => {
+        if (pageStack.at(-1) !== 'schedule-classroom') return stopScheduleClassroomPolling();
+        if (isScheduleTeacherEntered(course.id)) renderScheduleClassroomState();
+      }, 1000);
+    }
+    function openScheduleClassroomPage(courseId) {
+      const course = scheduleCourses.find(item => Number(item.id) === Number(courseId));
+      if (!course) return;
+      scheduleClassroomCourseId = course.id;
+      pageStack = ['schedule', 'schedule-classroom'];
+      renderScheduleClassroomState();
+      syncPages();
+      renderDemoControls();
+    }
+    function closeScheduleClassroomPage() {
+      stopScheduleClassroomPolling();
+      if (pageStack.at(-1) === 'schedule-classroom') pageStack.pop();
+      renderSchedulePage();
+      syncPages();
+      renderDemoControls();
+    }
+    function openScheduleDemoPage(pageKey) {
+      const course = scheduleCourses.find(item => item.list === 'pending') || scheduleCourses[0];
+      if (pageKey === 'pending') openSchedulePage();
+      else if (pageKey === 'history') {
+        openSchedulePage();
+        scheduleView = 'history';
+        renderSchedulePage();
+      } else if (pageKey === 'detail' && course) {
+        openSchedulePage();
+        openCourseDetailPage(course.id);
+      } else if (pageKey === 'classroom' && course) {
+        setScheduleTeacherEntered(course.id, false);
+        openScheduleClassroomPage(course.id);
+        renderDemoControls();
+      }
     }
     function setLoginState(loggedIn) {
       isLoggedIn = loggedIn;
@@ -2206,7 +2424,7 @@
         myNav: !pageStack.length || ['student', 'student-form', 'course', 'usage', 'permission', 'account-name', 'policy', 'rating', 'delete-account'].includes(current),
         findCourseNav: (['faheem-find', 'trial-quiz', 'trial-subject', 'trial-time', 'trial-support'].includes(current)) && !(current === 'faheem-find' && faheemFindView === 'textbook' && faheemFindTextbookMode === 'course-detail'),
         scheduleNav: ['faheem-requests', 'faheem-request-subpage'].includes(current),
-        scheduleCalendarNav: ['schedule', 'report', 'course-detail'].includes(current) || (current === 'faheem-find' && faheemFindView === 'textbook' && faheemFindTextbookMode === 'course-detail')
+        scheduleCalendarNav: ['schedule', 'schedule-history-filter', 'report', 'course-detail', 'schedule-classroom'].includes(current) || (current === 'faheem-find' && faheemFindView === 'textbook' && faheemFindTextbookMode === 'course-detail')
       };
       Object.entries(activeMap).forEach(([id, active]) => {
         const item = document.getElementById(id);
@@ -2221,44 +2439,45 @@
       return String(value ?? '').replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char]);
     }
     const preferredNameStorageKey = 'academy-teacher-preferred-names-v1';
-    function preferredNameContextKey() { return JSON.stringify([faheemFindGrade, faheemFindSubject]); }
     function readPreferredNameStore() {
       try {
         const raw = localStorage.getItem(preferredNameStorageKey);
-        if (raw === null) return { byContext: {}, history: ['Mona', 'Sara'] };
+        if (raw === null) return { byContext: {}, history: ['Mona', 'Sara'], lastRequestName: '' };
         const stored = JSON.parse(raw || '{}');
         const byContext = stored && typeof stored.byContext === 'object' && !Array.isArray(stored.byContext) ? stored.byContext : {};
         const history = Array.isArray(stored?.history) ? stored.history.filter(name => typeof name === 'string' && name.trim()) : [];
         Object.values(byContext).forEach(name => { if (typeof name === 'string' && name.trim() && !history.includes(name)) history.push(name); });
-        return { byContext, history };
-      } catch { return { byContext: {}, history: [] }; }
+        return { byContext, history, lastRequestName: typeof stored?.lastRequestName === 'string' ? stored.lastRequestName : '' };
+      } catch { return { byContext: {}, history: [], lastRequestName: '' }; }
     }
     function ensurePreferredNameForCurrentContext() {
-      const key = preferredNameContextKey();
-      if (faheemPreferredNameContext !== key) {
-        faheemPreferredName = readPreferredNameStore().byContext[key] || '';
-        faheemPreferredNameContext = key;
-      }
+      faheemPreferredNameContext = 'account';
     }
     function savePreferredNameForCurrentContext() {
       ensurePreferredNameForCurrentContext();
       const store = readPreferredNameStore();
       const name = faheemPreferredName.trim();
       if (name) {
-        store.byContext[faheemPreferredNameContext] = name;
         if (!store.history.includes(name)) store.history.push(name);
-      } else delete store.byContext[faheemPreferredNameContext];
+      }
+      store.lastRequestName = name;
       localStorage.setItem(preferredNameStorageKey, JSON.stringify(store));
-      return name || 'student';
+      return name;
     }
     function renderPaidPreferredNameField() {
       ensurePreferredNameForCurrentContext();
       const store = readPreferredNameStore();
-      const hasCurrentName = Boolean(store.byContext[faheemPreferredNameContext]);
-      const suggestions = !hasCurrentName && store.history.length
+      const suggestions = store.history.length
         ? `<div class="paid-preferred-name-options" aria-label="已保存的姓名">${store.history.map(name => `<button class="paid-preferred-name-option ${name === faheemPreferredName ? 'active' : ''}" type="button" data-find-action="preferred-name-suggestion" data-find-value="${escapeHtml(name)}" aria-pressed="${name === faheemPreferredName}">${escapeHtml(name)}</button>`).join('')}</div>`
         : '';
       return `<label class="find-field-label" for="paidPreferredName">你希望上课时老师如何称呼你（选填）</label><input class="trial-preferred-name-input" id="paidPreferredName" type="text" placeholder="请输入名字" value="${escapeHtml(faheemPreferredName)}">${suggestions}`;
+    }
+    function renderTrialPreferredNameField() {
+      const store = readPreferredNameStore();
+      const suggestions = store.history.length
+        ? `<div class="paid-preferred-name-options" aria-label="已保存的姓名">${store.history.map(name => `<button class="paid-preferred-name-option ${name === faheemPreferredName ? 'active' : ''}" type="button" data-find-action="preferred-name-suggestion" data-find-value="${escapeHtml(name)}" aria-pressed="${name === faheemPreferredName}">${escapeHtml(name)}</button>`).join('')}</div>`
+        : '';
+      return `<label class="find-field-label" for="trialPreferredName">你希望上课时老师如何称呼你（选填）</label><input class="trial-preferred-name-input" id="trialPreferredName" type="text" placeholder="请输入名字" value="${escapeHtml(faheemPreferredName)}">${suggestions}`;
     }
     const faheemFindSubjects = [['英语','Aa'],['阿拉伯语','✎'],['数学','∑']];
     const faheemTextbookOptions = [
@@ -2484,7 +2703,7 @@
       const balanceText = isPaidLearner ? `${paidPkg?.remaining || 0}点数` : `${trialPkg?.remaining || 0}点数`;
       const gradeText = currentGrade ? `⌄ ${currentGrade}` : '⌄ 请选择年级';
       return `<div class="find-student-select"><button class="find-student-pill ${currentGrade ? '' : 'pending'}" type="button" data-find-action="grade">${escapeHtml(gradeText)}</button></div>
-        <section class="find-hero"><div class="find-hero-art" aria-hidden="true"></div><div class="find-hero-copy"><span>你好，${escapeHtml(student?.name || 'student')}！</span><h3>今天想学什么？</h3></div></section>
+        <section class="find-hero"><div class="find-hero-art" aria-hidden="true"></div><div class="find-hero-copy"><h3>今天想学什么？</h3></div></section>
         <div class="find-credit-strip"><span class="find-credit-chip yellow">${identityText}</span><span class="find-credit-chip">${balanceText}</span></div>
         <div class="find-subject-grid">${faheemFindSubjects.map(([name, icon]) => `<button class="find-subject-card ${name === faheemFindSubject ? 'active' : ''}" type="button" data-find-action="subject" data-find-value="${name}"><span class="find-subject-icon">${icon}</span><span>${name}</span></button>`).join('')}</div>`;
     }
@@ -2754,7 +2973,7 @@
       if (!isPaid) {
         const dateTime = trialBookingDateTimeLabel();
         ensurePreferredNameForCurrentContext();
-        return `<div class="trial-confirm-flow"><div class="find-flow-head"><div class="find-flow-kicker">预约体验课程。第2步/共2步</div>${findStepBars()}</div><h3 class="trial-booking-question">请核对你的约课信息</h3><div class="find-summary-list"><div class="find-summary-row"><span>学校类型</span><strong>${escapeHtml(faheemFindCurriculum)}</strong></div><div class="find-summary-row"><span>年级</span><strong>${escapeHtml(faheemFindGrade)}</strong></div><div class="find-summary-row"><span>科目</span><strong>${escapeHtml(faheemFindSubject)}</strong></div><div class="find-summary-row"><span>上课时间</span><strong>${escapeHtml(dateTime)}</strong></div></div><section class="trial-textbook-card"><h4>根据您的情况，我们为您推荐体验以下教材</h4><button class="trial-textbook-choice ${faheemTrialOwnTextbook ? '' : 'active'}" type="button" data-find-action="trial-textbook-choice" data-find-value="recommended" aria-pressed="${!faheemTrialOwnTextbook}"><span class="trial-textbook-choice-icon">A</span><span class="trial-textbook-choice-copy"><strong>${escapeHtml(faheemFindTextbook)}</strong><small>${escapeHtml(faheemFindTextbookRecommendation)}</small></span></button><button class="trial-textbook-choice ${faheemTrialOwnTextbook ? 'active' : ''}" type="button" data-find-action="trial-textbook-choice" data-find-value="self" aria-pressed="${faheemTrialOwnTextbook}"><span class="trial-textbook-choice-icon">C</span><span class="trial-textbook-choice-copy"><strong>我自己提供教材</strong><small>上课时使用学生自己提供的教材。</small></span></button></section><label class="find-field-label" for="trialPreferredName">你希望上课时老师如何称呼你（选填）</label><input class="trial-preferred-name-input" id="trialPreferredName" type="text" placeholder="请输入名字" value="${escapeHtml(faheemPreferredName)}"><label class="find-field-label" for="trialTeacherNote">给老师的备注（选填）</label><textarea class="find-note-input" id="trialTeacherNote" maxlength="200" placeholder="例如：需要复习第三单元">${escapeHtml(faheemFindTeacherNote)}</textarea><div class="trial-note-counter"><span id="trialTeacherNoteCount">${faheemFindTeacherNote.length}</span>/200</div><div class="trial-confirm-footer"><button class="find-primary" type="button" data-find-action="submit">确认并发送请求</button></div></div>`;
+        return `<div class="trial-confirm-flow"><div class="find-flow-head"><div class="find-flow-kicker">预约体验课程。第2步/共2步</div>${findStepBars()}</div><h3 class="trial-booking-question">请核对你的约课信息</h3><div class="find-summary-list"><div class="find-summary-row"><span>学校类型</span><strong>${escapeHtml(faheemFindCurriculum)}</strong></div><div class="find-summary-row"><span>年级</span><strong>${escapeHtml(faheemFindGrade)}</strong></div><div class="find-summary-row"><span>科目</span><strong>${escapeHtml(faheemFindSubject)}</strong></div><div class="find-summary-row"><span>上课时间</span><strong>${escapeHtml(dateTime)}</strong></div></div><section class="trial-textbook-card"><h4>根据您的情况，我们为您推荐体验以下教材</h4><button class="trial-textbook-choice ${faheemTrialOwnTextbook ? '' : 'active'}" type="button" data-find-action="trial-textbook-choice" data-find-value="recommended" aria-pressed="${!faheemTrialOwnTextbook}"><span class="trial-textbook-choice-icon">A</span><span class="trial-textbook-choice-copy"><strong>${escapeHtml(faheemFindTextbook)}</strong><small>${escapeHtml(faheemFindTextbookRecommendation)}</small></span></button><button class="trial-textbook-choice ${faheemTrialOwnTextbook ? 'active' : ''}" type="button" data-find-action="trial-textbook-choice" data-find-value="self" aria-pressed="${faheemTrialOwnTextbook}"><span class="trial-textbook-choice-icon">C</span><span class="trial-textbook-choice-copy"><strong>我自己提供教材</strong><small>上课时使用学生自己提供的教材。</small></span></button></section>${renderTrialPreferredNameField()}<label class="find-field-label" for="trialTeacherNote">给老师的备注（选填）</label><textarea class="find-note-input" id="trialTeacherNote" maxlength="200" placeholder="例如：需要复习第三单元">${escapeHtml(faheemFindTeacherNote)}</textarea><div class="trial-note-counter"><span id="trialTeacherNoteCount">${faheemFindTeacherNote.length}</span>/200</div><div class="trial-confirm-footer"><button class="find-primary" type="button" data-find-action="submit">确认并发送请求</button></div></div>`;
       }
       const typeLabel = faheemFindRecurring ? `每周固定课程 · ${faheemFindWeeks}` : '单次预约课程';
       const timeLabel = `${faheemFindDate} ${faheemFindTime}`;
@@ -2834,10 +3053,10 @@
     function startFaheemFindBooking() {
       faheemFindType = 'scheduled';
       faheemFindStep = 1;
+      faheemFindTeacherNote = '';
+      faheemPreferredName = '';
+      faheemPreferredNameContext = 'account';
       if (bookingMode === 'trial') {
-        faheemFindTeacherNote = '';
-        faheemPreferredName = '';
-        faheemPreferredNameContext = '';
         faheemTrialOwnTextbook = false;
         faheemTrialDateKey = faheemTrialBookingDates()[0]?.key || '';
         faheemFindTime = '';
@@ -2906,6 +3125,7 @@
         return;
       }
       const source = activeFaheemRequest();
+      const lastRequestName = readPreferredNameStore().lastRequestName;
       const teacherName = faheemTeacherBookingTeacher || source?.teacher || '当前老师';
       const nextId = Math.max(...faheemRequests.map(item => Number(item.id) || 0)) + 1;
       const timeSummary = teacherBookingRows().map(teacherBookingRowLabel).join('、');
@@ -2924,6 +3144,7 @@
         unread: 0,
         source: 'teacher-booking'
       };
+      if (lastRequestName) request.teacherPreferredName = lastRequestName;
       faheemRequests.push(request);
       activeFaheemRequestId = nextId;
       faheemTeacherBookingRequestId = nextId;
@@ -2933,28 +3154,6 @@
       renderFaheemRequestPage();
       openFaheemRequestSubpage('detail', nextId);
       renderDemoControls();
-    }
-    function openFaheemSupplement(kind) {
-      if (kind === 'recurring-schedule' || kind === 'single-schedule') {
-        scheduleView = 'pending';
-        scheduleSelectedDate = kind === 'recurring-schedule' ? '2026-10-27' : '2026-10-23';
-        setScheduleMonthFromDate(new Date(`${scheduleSelectedDate}T00:00:00`));
-        pageStack = ['schedule'];
-        renderSchedulePage();
-        syncPages();
-        renderDemoControls();
-        return;
-      }
-      if (kind === 'teacher-not-started') {
-        setPaidFlowStage('preclass');
-        return;
-      }
-      if (['recording-empty', 'recording-single', 'recording-multiple'].includes(kind)) {
-        setFaheemRecordingDemoState(kind === 'recording-single' ? 'single' : kind === 'recording-multiple' ? 'multiple' : 'empty');
-        activeFaheemRequestId = 2;
-        openFaheemRequestSubpage('recordings', 2);
-        return;
-      }
     }
     function activeFaheemRequest() {
       return faheemRequests.find(item => item.id === activeFaheemRequestId) || faheemRequests[0];
@@ -2972,14 +3171,6 @@
     }
     function persistFaheemChatIntroSeen() {
       localStorage.setItem('academy-faheem-chat-intro-seen-v1', JSON.stringify([...faheemChatIntroSeen]));
-    }
-    function persistFaheemRecordingDemoState() {
-      localStorage.setItem('academy-faheem-recording-demo-state-v1', faheemRecordingDemoState);
-    }
-    function setFaheemRecordingDemoState(state) {
-      faheemRecordingDemoState = ['empty', 'single', 'multiple'].includes(state) ? state : 'empty';
-      persistFaheemRecordingDemoState();
-      renderDemoControls();
     }
     function updateFaheemUnreadBadges() {
       const unreadRequests = faheemRequests.filter(item => (item.unread || 0) > 0);
@@ -3001,7 +3192,6 @@
       if (pageStack[pageStack.length - 1] !== 'faheem-requests') openFaheemRequestPage();
     }
     function persistPaidFlowStage() { localStorage.setItem('academy-paid-flow-stage-v1', paidFlowStage); }
-    function persistCourseRatingDemoWindow() { localStorage.setItem('academy-course-rating-window-v1', courseRatingDemoWindow); }
     function paidFlowRequest() { return faheemRequests.find(item => item.id === 1); }
     function paidFlowStartTime() {
       return `${faheemFindDate} ${faheemFindTime}`;
@@ -3017,14 +3207,14 @@
       if (item.crmUserNote && !item.teacherNoteImSent) item.teacherNoteImSent = true;
       if ((item.textbookImages?.length || item.textbookFiles?.length) && !item.textbookAssetsSentToTeacher) item.textbookAssetsSentToTeacher = true;
     }
-    function submitTrialBookingRequest(outcome = trialSubmitOutcome) {
+    function submitTrialBookingRequest() {
       const now = new Date();
       const submittedAt = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
       const startAt = trialBookingDateTimeLabel();
       const teacherPreferredName = savePreferredNameForCurrentContext();
       const id = Math.max(0, ...faheemRequests.map(item => Number(item.id) || 0)) + 1;
       const studentName = currentStudent()?.name || 'student';
-      const status = faheemTrialOwnTextbook ? 'accepted' : (['searching', 'accepted', 'closed'].includes(outcome) ? outcome : 'searching');
+      const status = faheemTrialOwnTextbook ? 'accepted' : 'searching';
       const assignedTeacher = status === 'accepted' ? 'Rochelle Tracy' : '';
       const request = {
         id,
@@ -3046,10 +3236,8 @@
         teacherAssignmentRule: faheemTrialOwnTextbook ? '自选教材提交后按现有规则直接分配老师' : '课前2分钟分配老师'
       };
       markBookingNoteSentToTeacher(request);
-      if (status === 'closed') request.closeReason = '当前没有可以分配的老师';
       faheemRequests.push(request);
-      if (status !== 'closed') {
-        scheduleCourses.push({
+      scheduleCourses.push({
           id: Date.now(),
           list: 'pending',
           student: studentName,
@@ -3062,10 +3250,9 @@
           textbookMode: faheemTrialOwnTextbook ? 'self-selected' : 'recommended',
           title: `Academy ${faheemFindSubject}体验课`,
           time: startAt.replaceAll('/', '-'),
-          status: '待上课',
+          status: '待开始',
           requestId: id
-        });
-      }
+      });
       activeFaheemRequestId = id;
       faheemRequestDisplay = request.status;
       faheemRequestFilterStatus = request.status;
@@ -3081,12 +3268,19 @@
       item.student = currentStudent()?.name || '莎拉';
       item.stage = faheemFindGrade;
       item.schoolType = faheemFindCurriculum;
+      item.courseType = '付费课';
       item.teacher = '';
       item.start = bookingMode === 'paid' ? paidFlowStartTime() : trialBookingDateTimeLabel();
+      const paidLessonRows = bookingMode === 'paid' ? bookingV2LessonRows() : [];
+      item.lessonTimes = paidLessonRows.length
+        ? paidLessonRows.map(row => `${formatBookingV2Date(row.date)} ${row.time}`)
+        : [item.start];
+      item.courseCount = item.lessonTimes.length;
+      item.teacherPreference = faheemFindGender;
       item.recurring = faheemFindRecurring;
       item.recurringWeeks = faheemFindRecurring ? faheemFindWeeks : '';
       item.recurringDay = faheemFindRecurring ? [...new Set(bookingV2Patterns().map(pattern => pattern.weekday))].join('、') : '';
-      item.tutorialType = bookingMode === 'paid' ? faheemFindTutorialType : '';
+      item.tutorialType = bookingMode === 'paid' && faheemFindTutorialSelectedThisBooking ? paidTutorialLabel(faheemFindTutorialType) : '';
       item.textbook = faheemFindTextbook;
       item.crmUserNote = faheemFindTeacherNote.trim();
       if (teacherPreferredName !== null) item.teacherPreferredName = teacherPreferredName;
@@ -3135,17 +3329,17 @@
         markBookingNoteSentToTeacher(item);
         openFaheemRequestSubpage('preclass', item.id);
       } else if (stage === 'classroom') {
-        item.status = 'ongoing'; item.teacher = 'Shaimaa Ibrahim';
+        item.status = 'accepted'; item.teacher = 'Shaimaa Ibrahim';
         markBookingNoteSentToTeacher(item);
         openFaheemRequestSubpage('classroom', item.id);
       } else if (stage === 'reward') {
-        item.status = 'completed'; item.teacher = 'Shaimaa Ibrahim';
+        item.status = 'accepted'; item.teacher = 'Shaimaa Ibrahim';
         openFaheemRequestSubpage('reward', item.id);
       } else if (stage === 'rating') {
-        item.status = 'completed'; item.teacher = 'Shaimaa Ibrahim';
+        item.status = 'accepted'; item.teacher = 'Shaimaa Ibrahim';
         openFaheemRequestSubpage('rating', item.id);
       } else if (stage === 'completed') {
-        item.status = 'completed'; item.teacher = 'Shaimaa Ibrahim'; item.unread = 0;
+        item.status = 'accepted'; item.teacher = 'Shaimaa Ibrahim'; item.unread = 0;
         openFaheemRequestSubpage('course-complete', item.id);
       }
       renderFaheemRequestPage();
@@ -3155,7 +3349,7 @@
       const query = faheemRequestFilterQuery.trim().toLowerCase();
       const visible = faheemRequests.filter(item => {
         const matchesState = faheemRequestDisplay === 'all' || item.status === faheemRequestDisplay;
-        const haystack = `${item.subject} ${item.student} ${item.stage} ${item.teacher}`.toLowerCase();
+        const haystack = `${item.subject} ${item.teacher}`.toLowerCase();
         return matchesState && (!query || haystack.includes(query));
       });
       visible.sort((a, b) => {
@@ -3166,12 +3360,16 @@
       faheemRequestCount.textContent = String(visible.length);
       faheemRequestList.innerHTML = visible.length ? visible.map(item => {
         const meta = faheemRequestStatusMeta[item.status];
+        const grade = item.grade || item.stage || '';
+        const cardMeta = [grade ? `年级：${grade}` : '', item.teacher ? `老师：${item.teacher}` : ''].filter(Boolean).join(' · ');
+        const unreadImCount = Math.max(0, Number(item.unread) || 0);
+        const unreadImText = unreadImCount > 99 ? '99+' : String(unreadImCount);
         return `
           <button class="request-card" type="button" data-faheem-request-id="${item.id}" data-status="${item.status}">
             <span class="request-book-icon" aria-hidden="true">▤</span>
             <span class="request-card-copy">
-              <span class="request-card-title-row"><span class="request-order-number" aria-label="请求编号 ${faheemRequestStatusOrder[item.status]}">${faheemRequestStatusOrder[item.status]}</span><strong class="request-card-title">${escapeHtml(item.subject)}</strong>${item.unread ? `<span class="request-unread-badge" aria-label="${item.unread} 条未读消息">${item.unread}</span>` : ''}</span>
-              <span class="request-card-meta">${escapeHtml(item.student)} · ${escapeHtml(item.stage)}${item.teacher ? ` · ${escapeHtml(item.teacher)}` : ''}</span>
+              <span class="request-card-title-row"><strong class="request-card-title">${escapeHtml(item.subject)}</strong>${unreadImCount > 0 ? `<span class="request-unread-badge" aria-label="${unreadImText} 条未读 IM 消息">${unreadImText}</span>` : ''}</span>
+              <span class="request-card-meta">${escapeHtml(cardMeta)}</span>
               <span class="request-status ${item.status}">${meta.label}</span>
             </span>
             <span class="request-chevron" aria-hidden="true">›</span>
@@ -3189,39 +3387,51 @@
       const item = faheemRequests.find(request => request.id === Number(requestId));
       if (!item) return;
       activeFaheemRequestId = item.id;
-      if (['accepted', 'ongoing'].includes(item.status)) {
-        item.unread = 0;
-        openFaheemRequestSubpage('chat', item.id);
-        updateFaheemUnreadBadges();
-        return;
-      }
-      if (item.status === 'completed') { openFaheemRequestSubpage('course-complete', item.id); return; }
-      if (item.status === 'closed') { openFaheemRequestSubpage('closed-chat', item.id); return; }
       openFaheemRequestSubpage('detail', item.id);
+      renderDemoControls();
     }
     function openFaheemRequestSubpage(mode, requestId = activeFaheemRequestId) {
       activeFaheemRequestId = Number(requestId) || activeFaheemRequestId;
       faheemRequestSubpageMode = mode;
-      if (mode === 'cancel') faheemRequestCancelStep = 1;
+      if (mode === 'cancel') {
+        faheemRequestCancelReason = '暂时不需要老师';
+        faheemRequestCancelNote = '';
+      }
       pageStack = ['faheem-requests', 'faheem-request-subpage'];
       renderFaheemRequestSubpage();
       syncPages();
     }
     function openFaheemRequestDemoPage(pageKey) {
+      if (pageKey === 'all-requests') {
+        faheemRequestDisplay = 'all';
+        faheemRequestFilterStatus = 'all';
+        persistFaheemRequestDisplay();
+        openFaheemRequestPage();
+        renderDemoControls();
+        return;
+      }
+      if (pageKey === 'change-teacher') {
+        const request = faheemRequests.find(item => item.id === 2) || faheemRequests.find(item => item.status === 'accepted');
+        if (request) {
+          activeFaheemRequestId = request.id;
+          startTeacherChangeBooking(request);
+          renderDemoControls();
+        }
+        return;
+      }
+      const acceptedScenarioState = { 'accepted-all': 'all', accepted: 'partial' };
+      if (Object.hasOwn(acceptedScenarioState, pageKey)) faheemAcceptedResultState = acceptedScenarioState[pageKey];
       const pages = {
-        'searching-status': { requestId: 1, mode: 'detail' },
-        'accepted-status': { requestId: 2, mode: 'detail' },
+        searching: { requestId: 1, mode: 'detail' },
+        'accepted-all': { requestId: 2, mode: 'detail' },
+        accepted: { requestId: 2, mode: 'detail' },
         'accepted-chat': { requestId: 2, mode: 'chat', returnMode: 'chat' },
-        'accepted-teacher-profile': { requestId: 2, mode: 'teacher-profile', returnMode: 'chat' },
-        'ongoing-status': { requestId: 3, mode: 'detail' },
-        'ongoing-chat': { requestId: 3, mode: 'chat', returnMode: 'chat' },
-        'ongoing-teacher-profile': { requestId: 3, mode: 'teacher-profile', returnMode: 'chat' },
-        'closed-status': { requestId: 5, mode: 'detail' },
-        'closed-history-chat': { requestId: 5, mode: 'closed-chat' },
-        'closed-teacher-profile': { requestId: 5, mode: 'teacher-profile', returnMode: 'closed-chat' },
-        'completed-status': { requestId: 4, mode: 'course-complete' },
-        'completed-chat': { requestId: 4, mode: 'chat', returnMode: 'chat' },
-        'completed-teacher-profile': { requestId: 4, mode: 'teacher-profile', returnMode: 'chat' }
+        closed: { requestId: 5, mode: 'detail' },
+        'closed-unassigned': { requestId: 6, mode: 'detail' },
+        'closed-chat': { requestId: 5, mode: 'closed-chat' },
+        cancel: { requestId: 2, mode: 'cancel' },
+        feedback: { requestId: 2, mode: 'teacher-feedback', returnMode: 'detail' },
+        'course-records': { requestId: 2, mode: 'teacher-courses' },
       };
       const target = pages[pageKey];
       if (!target) return;
@@ -3232,7 +3442,7 @@
         faheemRequestFilterStatus = request.status;
         persistFaheemRequestDisplay();
       }
-      teacherProfileReturnMode = target.returnMode || 'chat';
+      if (target.mode === 'teacher-feedback') teacherFeedbackReturnMode = target.returnMode || 'detail';
       if (target.mode === 'chat') {
         faheemChatIntroSeen.add(target.requestId);
         persistFaheemChatIntroSeen();
@@ -3245,17 +3455,18 @@
       renderDemoControls();
     }
     function closeFaheemRequestSubpage() {
-      if (['teacher-courses', 'teacher-feedback'].includes(faheemRequestSubpageMode)) {
-        openFaheemRequestSubpage('teacher-profile', activeFaheemRequestId);
+      if (faheemRequestSubpageMode === 'teacher-feedback') {
+        openFaheemRequestSubpage(teacherFeedbackReturnMode || 'detail', activeFaheemRequestId);
         return;
       }
-      if (faheemRequestSubpageMode === 'teacher-profile') {
-        openFaheemRequestSubpage(teacherProfileReturnMode, activeFaheemRequestId);
+      if (faheemRequestSubpageMode === 'teacher-courses') {
+        openFaheemRequestSubpage(teacherCoursesReturnMode || 'detail', activeFaheemRequestId);
         return;
       }
       pageStack = ['faheem-requests'];
       renderFaheemRequestPage();
       syncPages();
+      renderDemoControls();
     }
     function requestCompactDetails(item) {
       const schoolType = item.schoolType || '私立学校';
@@ -3269,73 +3480,152 @@
         </div>`;
     }
     function requestDetailRows(item) {
-      if (item.status === 'searching') {
-        return `
-          <div class="request-panel">
-            <h3 class="request-panel-title">请求详情</h3>
-            <div class="request-detail-row"><span class="request-detail-label"><i class="request-detail-icon">校</i>学校类型</span><strong>${escapeHtml(item.schoolType || '私立学校')}</strong></div>
-            <div class="request-detail-row"><span class="request-detail-label"><i class="request-detail-icon">级</i>年级</span><strong>${escapeHtml(item.stage)}</strong></div>
-            <div class="request-detail-row"><span class="request-detail-label"><i class="request-detail-icon">书</i>学科</span><strong>${escapeHtml(item.subject)}</strong></div>
-            <div class="request-detail-row"><span class="request-detail-label"><i class="request-detail-icon">日</i>上课时间</span><strong>${escapeHtml(item.start)}</strong></div>
-            <div class="request-detail-row"><span class="request-detail-label"><i class="request-detail-icon">教</i>教材名称</span><strong>${escapeHtml(item.textbook || '商务情景会话 Business English')}</strong></div>
-          </div>`;
+      const isPaid = item.courseType === '付费课' || item.courseType?.startsWith('付费课');
+      const details = [
+        ['学校类型', item.schoolType || '私立学校'],
+        ['年级', item.stage || item.grade || '待确认'],
+        ['学科', item.subject || '待确认']
+      ];
+      const lessonTimes = Array.isArray(item.lessonTimes) && item.lessonTimes.length
+        ? item.lessonTimes.filter(Boolean)
+        : [item.start].filter(Boolean);
+      const lessonCount = Math.max(1, Number(item.courseCount) || lessonTimes.length || 1);
+      const timeMarkup = value => `<bdi dir="ltr">${escapeHtml(value)}</bdi>`;
+      if (isPaid) {
+        if (lessonCount === 1) {
+          const time = lessonTimes[0] || '待老师接受后确定';
+          details.push(['上课时间', timeMarkup(time), true]);
+        } else {
+          const timeList = lessonTimes.map(time => `<li>${timeMarkup(time)}</li>`).join('');
+          details.push(['课程节数', `<span>${lessonCount} 节</span><details class="request-times-disclosure"><summary aria-label="查看全部约课时间">查看</summary><ul class="request-times-list">${timeList}</ul></details>`, true, 'request-count-with-times']);
+        }
+        details.push(['老师偏好', item.teacherPreference || '不限制']);
+        details.push(['教材名称', item.tutorialType || item.textbook || '待确认']);
+      } else {
+        const time = lessonTimes[0] || '待老师接受后确定';
+        details.push(['上课时间', timeMarkup(time), true]);
+        details.push(['教材名称', item.textbook || '待确认']);
       }
-      if (item.status === 'accepted' || item.status === 'ongoing') {
-        return requestCompactDetails(item);
-      }
-      if (item.status === 'completed') {
-        return requestCompactDetails(item);
-      }
-      return requestCompactDetails(item);
+      return `
+        <div class="request-panel ${isPaid ? 'request-paid-details' : ''}">
+          <h3 class="request-panel-title">请求详情</h3>
+          ${details.map(([label, value, isHtml = false, valueClass = '']) => `<div class="request-detail-row"><span>${escapeHtml(label)}</span><strong${valueClass ? ` class="${valueClass}"` : ''}>${isHtml ? value : escapeHtml(value)}</strong></div>`).join('')}
+        </div>`;
+    }
+    function acceptedLessonResults(state) {
+      const lessons = [
+        { time: '11月3日 周二 18:00', status: 'success' },
+        { time: '11月3日 周二 18:30', status: 'success' },
+        { time: '11月3日 周二 19:00', status: 'success' }
+      ];
+      if (state === 'partial') lessons[2] = { ...lessons[2], status: 'failed' };
+      return lessons;
+    }
+    function renderAcceptedRequestDetails(item) {
+      const fields = [
+        ['学校类型', item.schoolType || '待确认'],
+        ['年级', item.stage || item.grade || '待确认'],
+        ['学科', item.subject || '待确认']
+      ];
+      const showBookingResults = faheemAcceptedResultState !== 'all';
+      const resultLabel = '部分匹配';
+      const resultClass = 'partial';
+      return `<section class="request-accepted-panel"><h3 class="request-panel-title">请求详情</h3><div class="request-accepted-fields">${fields.map(([label, value]) => `<div class="request-accepted-field"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`).join('')}</div>${showBookingResults ? `<div class="accepted-result-state ${resultClass}"><span>预约状态</span><strong>${resultLabel}</strong></div>${renderAcceptedBookingInfo()}` : ''}</section>`;
+    }
+    function renderAcceptedBookingInfo() {
+      const lessons = acceptedLessonResults(faheemAcceptedResultState);
+      const successCount = lessons.filter(lesson => lesson.status === 'success').length;
+      return `<div class="accepted-booking-content">
+        <h4 class="request-panel-title">约课信息</h4>
+        <div class="accepted-booking-summary"><div><span>总预约课数</span><strong>${lessons.length} 节</strong></div><div><span>成功课数</span><strong>${successCount} 节</strong></div></div>
+        <div class="accepted-lesson-list">${lessons.map(lesson => `<article class="accepted-lesson-card"><div class="accepted-lesson-head"><strong><bdi dir="ltr">${escapeHtml(lesson.time)}</bdi></strong><span class="accepted-lesson-status ${lesson.status === 'failed' ? 'failed' : ''}">${lesson.status === 'failed' ? '预约失败' : '预约成功'}</span></div>${lesson.status === 'failed' ? '<p class="accepted-failure-reason">失败原因：系统返回的预约失败原因</p>' : ''}</article>`).join('')}</div>
+      </div>`;
+    }
+    function renderAcceptedActions() {
+      return `<section class="accepted-actions"><h3 class="request-panel-title">操作区</h3>
+        <button class="accepted-action-button primary" type="button" data-request-action="contact-teacher">联系老师</button>
+        <button class="accepted-action-button" type="button" data-request-action="view-courses">查看课程</button>
+        <button class="accepted-action-button" type="button" data-request-action="continue-booking-teacher">继续约此老师课</button>
+        <button class="accepted-action-button danger" type="button" data-request-action="cancel-partnership">取消与此老师合作</button>
+        <button class="accepted-action-button" type="button" data-request-action="teacher-feedback">反馈问题</button>
+      </section>`;
+    }
+    function renderAcceptedTeacherInfo(item) {
+      const teacherName = item.teacher || '老师';
+      const requestContext = `${item.stage || item.grade || '待确认'} · ${item.subject || '待确认'}`;
+      return `<section class="accepted-teacher-card" aria-label="老师信息"><div class="accepted-teacher-identity"><div class="accepted-teacher-avatar" aria-hidden="true">${escapeHtml(teacherName.slice(0, 1))}</div><div class="accepted-teacher-copy"><strong>${escapeHtml(teacherName)}</strong><span class="accepted-teacher-subtitle">${escapeHtml(requestContext)}</span></div></div><p class="accepted-teacher-intro">${escapeHtml(item.teacherIntro || '')}</p></section>`;
+    }
+    function renderClosedTeacherInfo(item) {
+      const teacherName = item.teacher || '老师';
+      const requestContext = `${item.stage || item.grade || '待确认'} · ${item.subject || '待确认'}`;
+      return `<section class="accepted-teacher-card" aria-label="老师信息"><div class="accepted-teacher-identity"><div class="accepted-teacher-avatar" aria-hidden="true">${escapeHtml(teacherName.slice(0, 1))}</div><div class="accepted-teacher-copy"><strong>${escapeHtml(teacherName)}</strong><span class="accepted-teacher-subtitle">${escapeHtml(requestContext)}</span></div></div>${item.teacherIntro ? `<p class="accepted-teacher-intro">${escapeHtml(item.teacherIntro)}</p>` : ''}</section>`;
+    }
+    function renderClosedRequestDetails(item) {
+      const fields = [
+        ['学校类型', item.schoolType || '私立学校'],
+        ['年级', item.stage || item.grade || '待确认'],
+        ['学科', item.subject || '待确认']
+      ];
+      return `<section class="request-accepted-panel"><h3 class="request-panel-title">请求详情</h3><div class="request-accepted-fields">${fields.map(([label, value]) => `<div class="request-accepted-field"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`).join('')}</div></section>`;
+    }
+    function renderClosedActions() {
+      return `<section class="accepted-actions"><h3 class="request-panel-title">操作区</h3>
+        <button class="accepted-action-button" type="button" data-request-action="view-courses">查看课程</button>
+        <button class="accepted-action-button" type="button" data-request-action="closed-chat">查看历史聊天记录</button>
+      </section>`;
+    }
+    function renderAcceptedRequest(item) {
+      return `${renderAcceptedTeacherInfo(item)}${renderAcceptedRequestDetails(item)}${renderAcceptedActions()}`;
+    }
+    function renderClosedRequest(item) {
+      if (item?.closeReason === 'teacher-unassigned') return renderClosedRequestDetails(item);
+      return `${renderClosedTeacherInfo(item)}${renderClosedRequestDetails(item)}${renderClosedActions()}`;
     }
     function renderFaheemRequestDetail(item) {
       const meta = faheemRequestStatusMeta[item.status];
       const isSearching = item.status === 'searching';
       const isClosed = item.status === 'closed';
-      const isCompleted = item.status === 'completed';
-      const heroIcon = isClosed ? '×' : isCompleted ? '✓' : 'A';
-      const heroClass = isCompleted ? 'success' : '';
-      const heroTitle = isSearching ? '寻找老师' : isClosed ? '请求已经结束' : meta.title;
-      const heroText = isSearching ? '正在为您选择合适的老师' : isClosed ? (item.closeReason || '这项请求已经关闭，可查看历史聊天记录。') : `${item.teacher} 已接受请求，可进入会话继续沟通。`;
+      const heroIcon = isClosed ? '×' : 'A';
+      const heroClass = '';
+      const heroTitle = isSearching ? '寻找老师' : isClosed ? '已关闭' : meta.title;
+      const heroText = isSearching ? '正在为您选择合适的老师' : `${item.teacher} 已接受请求，可正常聊天并查看课程记录。`;
       const progress = isSearching ? `
-        <div class="request-panel">
-          <h3 class="request-panel-title">进度</h3>
-          <div class="request-timeline">
-            <div class="request-timeline-item done"><span class="request-timeline-dot">✓</span><strong>请求已发送</strong><span>${escapeHtml(item.submitted)} · 已送达相关老师</span></div>
-            <div class="request-timeline-item current"><span class="request-timeline-dot">•</span><strong>匹配合适的老师</strong><span>接受后会通过 APP 消息提醒你</span></div>
-            <div class="request-timeline-item"><span class="request-timeline-dot">•</span><strong>课程开始</strong><span>${escapeHtml(item.start)}</span></div>
+        <div class="request-panel request-searching-panel">
+          <div class="request-hero">
+            <div class="request-hero-icon ${heroClass}">${heroIcon}</div>
+            <h3>${heroTitle}</h3>
+            <p>${escapeHtml(heroText)}</p>
+          </div>
+          <div class="request-timeline" aria-label="请求进度">
+            <div class="request-timeline-item done"><span class="request-timeline-dot">✓</span><strong>请求已发送</strong></div>
+            <div class="request-timeline-item current"><span class="request-timeline-dot">•</span><strong>匹配老师中</strong></div>
+            <div class="request-timeline-item"><span class="request-timeline-dot">•</span><strong>课程开始</strong><span><bdi dir="ltr">${escapeHtml(item.start || '待老师接受后确定')}</bdi></span></div>
           </div>
         </div>` : '';
       return `
-        <div class="request-hero ${isSearching ? '' : 'request-hero-compact'}">
-          <div class="request-hero-icon ${heroClass}">${heroIcon}</div>
-          <h3>${heroTitle}</h3>
-          <p>${escapeHtml(heroText)}</p>
-        </div>
+        ${isClosed ? `<div class="request-hero request-hero-compact"><div class="request-hero-icon ${heroClass}">${heroIcon}</div><h3>${heroTitle}</h3></div>` : ''}
         ${progress}
-        ${requestDetailRows(item)}
-        <div class="request-reminder"><span class="request-reminder-mark">A</span><span>请记住：老师是学习辅助，课前准备和持续练习同样重要。</span></div>
-        ${isSearching ? '<button class="request-secondary" type="button" data-request-action="cancel">取消请求</button><button class="request-secondary" type="button" data-request-action="teacher-feedback">反馈问题</button>' : ''}
-        ${isCompleted ? renderCompletedStatusActions(item) : ''}
-        ${['accepted','ongoing'].includes(item.status) ? `<button class="request-primary" type="button" data-request-action="join">进入教室</button><button class="request-secondary" type="button" data-request-action="chat">联系老师</button>${bookingMode === 'paid' ? '<button class="request-secondary" type="button" data-request-action="teacher-booking">继续约课</button>' : ''}<button class="request-secondary" type="button" data-request-action="cancel">取消请求</button><button class="request-secondary" type="button" data-request-action="teacher-feedback">反馈问题</button>` : ''}
-        ${item.status === 'closed' ? '<button class="request-secondary" type="button" data-request-action="closed-chat">查看历史聊天记录</button>' : ''}
+        ${isSearching ? requestDetailRows(item) : ''}
+        ${isSearching ? '<button class="request-secondary request-cancel-bottom" type="button" data-request-action="cancel">取消请求</button>' : ''}
+        ${item.status === 'accepted' ? renderAcceptedRequest(item) : ''}
+        ${item.status === 'closed' ? renderClosedRequest(item) : ''}
         `;
     }
     function renderFaheemRequestFilter() {
-      const filters = [['all','全部'],['searching','正在寻找老师'],['accepted','已接受'],['ongoing','进行中'],['closed','已取消／已关闭'],['completed','已完成']];
+      const filters = [['all','全部状态'],['searching','寻找老师'],['accepted','已接受'],['closed','已关闭']];
+      const sortOptions = [['newest','最新'],['subject','学科'],['status','状态']];
       return `
-        <label class="request-label" for="faheemRequestSearchInput">搜索请求</label>
-        <input class="request-filter-input" id="faheemRequestSearchInput" value="${escapeHtml(faheemRequestFilterQuery)}" placeholder="搜索学生、科目或老师">
+        <input class="request-filter-input" id="faheemRequestSearchInput" value="${escapeHtml(faheemRequestFilterQuery)}" placeholder="搜索学科或老师">
         <span class="request-label">请求状态</span>
         <div class="request-chip-grid">${filters.map(([key,label]) => `<button class="request-filter-chip ${faheemRequestFilterStatus === key ? 'active' : ''}" type="button" data-request-filter-status="${key}">${label}</button>`).join('')}</div>
-        <label class="request-label" for="faheemRequestSortSelect">排序方式</label>
-        <select class="request-select" id="faheemRequestSortSelect"><option value="newest" ${faheemRequestSort === 'newest' ? 'selected' : ''}>最新请求优先</option><option value="subject" ${faheemRequestSort === 'subject' ? 'selected' : ''}>按科目排序</option><option value="status" ${faheemRequestSort === 'status' ? 'selected' : ''}>按状态排序</option></select>
+        <span class="request-label">排序方式</span>
+        <div class="request-chip-grid">${sortOptions.map(([key,label]) => `<button class="request-filter-chip ${faheemRequestSort === key ? 'active' : ''}" type="button" data-request-sort="${key}">${label}</button>`).join('')}</div>
         <button class="request-primary" type="button" data-request-action="apply-filter">查看结果</button>
         <button class="request-secondary" type="button" data-request-action="reset-filter">重置筛选</button>`;
     }
-    function renderTeacherChatHead(item, readOnly = false) {
-      const moreActions = readOnly ? '' : '<button class="chat-head-action" type="button" data-request-action="actions" aria-label="更多操作">⋮</button>';
-      return `<div class="chat-teacher-head"><button class="chat-head-back" type="button" data-request-action="detail" aria-label="返回请求详情">‹</button><button class="chat-teacher-profile" type="button" data-request-action="teacher-profile" aria-label="查看老师详情"><span class="chat-teacher-avatar">${escapeHtml((item.teacher || '师').slice(0,1))}</span><span class="chat-teacher-copy"><strong>${escapeHtml(item.teacher || '老师')}</strong><span>${escapeHtml(item.subject)}</span></span></button>${moreActions}</div>`;
+    function renderTeacherChatHead(item) {
+      const requestContext = [item.stage || item.grade, item.subject].filter(Boolean).join(' · ');
+      return `<div class="chat-teacher-head"><button class="chat-head-back" type="button" data-request-action="detail" aria-label="返回请求详情">‹</button><div class="chat-teacher-profile" aria-label="${escapeHtml(item.teacher || '老师')}，${escapeHtml(requestContext)}"><span class="chat-teacher-avatar">${escapeHtml((item.teacher || '师').slice(0,1))}</span><span class="chat-teacher-copy"><strong>${escapeHtml(item.teacher || '老师')}</strong><span>${escapeHtml(requestContext)}</span></span></div></div>`;
     }
     function renderFaheemRequestChatIntro(item) {
       return `${renderTeacherChatHead(item)}<div class="issue-page chat-intro-page">
@@ -3344,62 +3634,67 @@
       </div>`;
     }
     function renderFaheemRequestChat(item) {
-      const isOngoing = item.status === 'ongoing';
-      const isCompleted = item.status === 'completed';
       return `
         ${renderTeacherChatHead(item)}
         <div class="chat-thread">
           <span class="chat-date">今天</span>
           <span class="chat-date">15:43</span>
           <div class="chat-message-row teacher">
-            <span class="chat-message-avatar teacher">${escapeHtml(initials(item.teacher || '老师'))}</span>
+            <span class="chat-message-avatar teacher" aria-label="${escapeHtml(item.teacher || '老师')}头像">${escapeHtml(initials(item.teacher || '老师'))}</span>
             <div class="chat-message-content">
               <span class="chat-message-name">${escapeHtml(item.teacher || '老师')}</span>
               <div class="chat-bubble teacher">你好，我是 ${escapeHtml(item.teacher)}，我会按照约定时间为你上${escapeHtml(item.subject)}课。</div>
             </div>
           </div>
-          ${item.teacherNoteImSent && item.crmUserNote ? `<div class="chat-message-row user"><span class="chat-message-avatar user">${escapeHtml(initials(item.student || '学生'))}</span><div class="chat-message-content"><span class="chat-message-time">课程备注</span><div class="chat-bubble user">${escapeHtml(item.crmUserNote)}</div></div></div>` : ''}
-          ${item.textbookAssetsSentToTeacher && (item.textbookImages?.length || item.textbookFiles?.length) ? `<div class="chat-message-row user"><span class="chat-message-avatar user">${escapeHtml(initials(item.student || '学生'))}</span><div class="chat-message-content"><span class="chat-message-time">教材资料已发送</span><div class="chat-bubble user">${[...(item.textbookImages || []).map(name => `图片：${name}`), ...(item.textbookFiles || []).map(name => `文件：${name}`)].map(name => `<div>${escapeHtml(name)}</div>`).join('')}</div></div></div>` : ''}
+          ${item.teacherNoteImSent && item.crmUserNote ? `<div class="chat-message-row user"><span class="chat-message-avatar user" aria-label="${escapeHtml(item.student || 'student')}头像">${escapeHtml(chatStudentInitial(item))}</span><div class="chat-message-content"><span class="chat-message-time">课程备注</span><div class="chat-bubble user">${escapeHtml(item.crmUserNote)}</div></div></div>` : ''}
+          ${item.textbookAssetsSentToTeacher && (item.textbookImages?.length || item.textbookFiles?.length) ? `<div class="chat-message-row user"><span class="chat-message-avatar user" aria-label="${escapeHtml(item.student || 'student')}头像">${escapeHtml(chatStudentInitial(item))}</span><div class="chat-message-content"><span class="chat-message-time">教材资料已发送</span><div class="chat-bubble user">${[...(item.textbookImages || []).map(name => `图片：${name}`), ...(item.textbookFiles || []).map(name => `文件：${name}`)].map(name => `<div>${escapeHtml(name)}</div>`).join('')}</div></div></div>` : ''}
           <span class="chat-date">15:55</span>
           <div class="chat-message-row user">
-            <span class="chat-message-avatar user">${escapeHtml(initials(item.student || '学生'))}</span>
+            <span class="chat-message-avatar user" aria-label="${escapeHtml(item.student || 'student')}头像">${escapeHtml(chatStudentInitial(item))}</span>
             <div class="chat-message-content">
               <span class="chat-message-time">已读</span>
               <div class="chat-bubble user">好的，谢谢老师。需要提前准备什么吗？</div>
             </div>
           </div>
           <div class="chat-message-row teacher">
-            <span class="chat-message-avatar teacher">${escapeHtml(initials(item.teacher || '老师'))}</span>
+            <span class="chat-message-avatar teacher" aria-label="${escapeHtml(item.teacher || '老师')}头像">${escapeHtml(initials(item.teacher || '老师'))}</span>
             <div class="chat-message-content">
               <span class="chat-message-name">${escapeHtml(item.teacher || '老师')}</span>
-              <div class="chat-bubble teacher">${isOngoing ? '我已经进入课堂，有问题可以直接在这里沟通。' : isCompleted ? '课程结束后也可以在这里继续沟通学习问题。' : '请准备课本和练习本，上课前 5 分钟可以从请求页进入课堂。'}</div>
+              <div class="chat-bubble teacher">请准备课本和练习本，上课前 5 分钟可以从请求页进入课堂；课程结束后也可以继续在这里沟通学习问题。</div>
             </div>
           </div>
         </div>
-        ${isCompleted ? '<div class="request-readonly-banner"><strong>当前没有未完成课程</strong><span>本页面仅保留聊天功能。</span></div>' : ''}
         <div class="chat-composer" aria-label="老师会话输入区">
-          <button class="chat-composer-icon" type="button" data-request-action="voice" aria-label="语音输入">◉</button>
-          <input class="chat-composer-input" type="text" placeholder="发消息或按住说话" aria-label="输入消息">
+          <button class="chat-composer-icon" type="button" data-request-action="toggle-chat-input-mode" aria-label="切换到语音输入">◉</button>
+          <input class="chat-composer-input" type="text" placeholder="发消息" aria-label="输入消息">
+          <button class="chat-hold-to-talk" type="button" data-request-action="hold-to-talk" hidden>按住说话</button>
           <button class="chat-composer-icon" type="button" data-request-action="emoji" aria-label="表情">☺</button>
           <button class="chat-composer-icon" type="button" data-request-action="toggle-chat-tools" aria-label="更多输入功能" aria-expanded="false">＋</button>
         </div>
         <div class="chat-tools" id="faheemChatTools" aria-label="聊天扩展功能">
           <button class="chat-tools-button" type="button" data-request-action="chat-image"><span class="chat-tools-icon">▧</span><span>图片</span></button>
           <button class="chat-tools-button" type="button" data-request-action="chat-file"><span class="chat-tools-icon">▤</span><span>文件</span></button>
-          <button class="chat-tools-button" type="button" data-request-action="chat-voice"><span class="chat-tools-icon">◉</span><span>语音输入</span></button>
         </div>`;
     }
+    function renderClosedChatHead(item) {
+      const requestContext = [item.stage || item.grade, item.subject].filter(Boolean).join(' · ');
+      return `<div class="chat-teacher-head"><button class="chat-head-back" type="button" data-request-action="detail" aria-label="返回已关闭请求">‹</button><div class="chat-teacher-profile" aria-label="${escapeHtml(item.teacher || '老师')}，${escapeHtml(requestContext)}"><span class="chat-teacher-avatar">${escapeHtml((item.teacher || '师').slice(0,1))}</span><span class="chat-teacher-copy"><strong>${escapeHtml(item.teacher || '老师')}</strong><span>${escapeHtml(requestContext)}</span></span></div></div>`;
+    }
     function renderFaheemClosedChat(item, justCancelled = false) {
-      return `${renderTeacherChatHead(item, true)}
-        <div class="request-readonly-banner"><strong>请求已取消／已关闭</strong><span>以下为历史聊天记录，仅可查看，不能继续聊天。</span></div>
+      const readonlyTitle = justCancelled ? '请求已取消' : '请求已关闭';
+      const readonlyDescription = justCancelled
+        ? '以下为历史聊天记录，仅可查看，不能继续聊天。'
+        : '暂不支持聊天';
+      return `${renderClosedChatHead(item)}
+        <div class="request-readonly-banner"><strong>${readonlyTitle}</strong><span>${readonlyDescription}</span></div>
         <div class="chat-thread request-readonly-chat">
           <span class="chat-date">请求结束前</span>
-          ${justCancelled ? '<span class="chat-date">刚刚</span><span class="chat-system">学生已取消请求，当前会话已关闭</span>' : '<span class="chat-system">学生已取消请求，当前会话已关闭</span>'}
+          ${justCancelled ? '<span class="chat-date">刚刚</span><span class="chat-system">学生已取消请求，当前会话已关闭</span>' : ''}
           <div class="chat-bubble teacher">你好，我们之前沟通过这节课的安排。</div>
           <div class="chat-bubble user">好的，了解了。</div>
-          <span class="chat-date">请求状态：已取消／已关闭</span>
+          ${justCancelled ? '<span class="chat-date">请求状态：已取消／已关闭</span>' : ''}
         </div>
-        <div class="request-readonly-note">已取消／已关闭 · 不能继续聊天</div>${justCancelled ? '<button class="request-primary" type="button" data-request-action="finish-cancel">返回我的请求</button>' : ''}`;
+        ${justCancelled ? '<div class="request-readonly-note">已取消／已关闭 · 不能继续聊天</div><button class="request-primary" type="button" data-request-action="finish-cancel">返回我的请求</button>' : ''}`;
     }
     function renderPaidMatchSuccess(item) {
       return `<div class="paid-flow-handoff">
@@ -3419,10 +3714,9 @@
       </div>`;
     }
     function renderPaidClassroom(item) {
-      return `<div class="classroom-shell">
-        <div class="classroom-top"><span class="classroom-live">课程进行中</span><span class="classroom-time">42:18 / 60:00</span></div>
-        <div class="classroom-board"><div class="board-content"><h3>社会中的公共服务</h3><p>观察图片并说出社区里常见的公共服务。老师正在讲解本节重点。</p></div><div class="teacher-video"><strong>${escapeHtml(item.teacher)}</strong><span>老师 · 在线</span></div></div>
-        <p class="classroom-note">课堂完整控制界面依据现有授课画面补齐，用于串联 Academy demo 全流程。</p>
+      return `<div class="merithub-shell">
+        <div class="merithub-top"><span class="merithub-brand">MeritHub · ${escapeHtml(item.subject)} · 横屏课堂</span><span class="classroom-time">42:18 / 60:00</span></div>
+        <div class="merithub-landscape"><div class="merithub-slide"><h3>社会中的公共服务</h3><p>观察图片并说出社区里常见的公共服务。老师正在讲解本节重点。</p></div><div class="merithub-teacher"><strong>${escapeHtml(item.teacher)}</strong><span>老师 · 在线</span></div></div>
         <div class="classroom-controls"><button class="classroom-control" type="button"><b>◉</b><span>麦克风</span></button><button class="classroom-control" type="button"><b>▣</b><span>摄像头</span></button><button class="classroom-control" type="button"><b>✋</b><span>举手</span></button><button class="classroom-control finish" type="button" data-request-action="finish-class"><b>✓</b><span>完成课程</span></button></div>
       </div>`;
     }
@@ -3439,8 +3733,6 @@
       return courseEnd.getTime() + 72 * 60 * 60 * 1000;
     }
     function canRateCourse(item) {
-      if (courseRatingDemoWindow === 'available') return true;
-      if (courseRatingDemoWindow === 'expired') return false;
       const deadline = courseRatingDeadline(item);
       return deadline !== null && Date.now() <= deadline;
     }
@@ -3458,9 +3750,9 @@
       return `<div class="paid-flow-label">Academy 付费课全流程 · 课程录制</div><div class="recording-card"><div class="recording-preview">▶</div><div class="recording-copy"><strong>${escapeHtml(item.subject)} · 课程回放</strong><span>${escapeHtml(item.teacher)} · 58 分钟</span></div></div><div class="request-panel"><div class="request-detail-row"><span>生成状态</span><strong>已生成</strong></div><div class="request-detail-row"><span>保留期限</span><strong>长期可查看</strong></div></div><button class="request-primary" type="button" data-request-action="course-complete">返回课后结果</button>`;
     }
     function renderFaheemRequestActions(item) {
-      const actionableStatuses = ['accepted', 'ongoing', 'completed'];
+      const actionableStatuses = ['accepted'];
       if (!actionableStatuses.includes(item?.status)) return '<div class="request-empty">当前状态没有可用操作</div>';
-      const canJoin = ['accepted', 'ongoing'].includes(item.status);
+      const canJoin = item.status === 'accepted';
       const canTeacherBook = bookingMode === 'paid';
       return `<div class="action-sheet-handle"></div><div class="request-action-list">
         ${canJoin ? '<button class="request-action" type="button" data-request-action="join"><span>加入在线课堂</span><span>›</span></button>' : ''}
@@ -3472,42 +3764,80 @@
       <button class="action-sheet-cancel" type="button" data-request-action="chat">取消</button>`;
     }
     function renderFaheemCancelFlow(item) {
-      if (faheemRequestCancelStep === 5) return renderFaheemClosedChat(item, true);
-      const configs = {
-        1: { title: '先确认请求状态', choices: [[faheemRequestStatusMeta[item.status].label, item.status]] },
-        2: { title: '选择需要处理的预约', choices: [[`${item.student} · ${item.subject} · ${item.teacher || '匹配中'}`, String(item.id)]] },
-        3: { title: '选择服务类型', choices: [['投诉与咨询','consult'],['修改请求','edit'],['取消请求','cancel']] },
-        4: { title: '请选择取消原因', choices: [['暂时不需要老师','暂时不需要老师'],['时间安排有变化','时间安排有变化'],['想更换科目或老师','想更换科目或老师'],['其他原因','其他原因']] }
-      };
-      const config = configs[faheemRequestCancelStep];
-      const priorMessages = [
-        '你好，我是 Academy 智能客服。请选择你需要的服务。',
-        '请告诉我当前请求状态。',
-        '请选择需要处理的预约。',
-        '好的，你希望如何处理这个请求？'
-      ];
+      const reasons = ['暂时不需要老师', '时间安排有变化', '想更换科目或老师', '其他原因'];
       return `<div class="support-chat">
-        <div class="support-head"><span class="support-logo">A</span><span><strong>Academy 平台</strong><span>服务团队也可以帮助你</span></span></div>
-        <div class="support-message">${priorMessages[Math.min(faheemRequestCancelStep - 1, priorMessages.length - 1)]}</div>
-        ${faheemRequestCancelStep > 1 ? '<div class="support-message user">投诉、咨询或修改请求</div>' : ''}
-        <div class="support-form-card"><div class="request-cancel-step">第 ${faheemRequestCancelStep}/4 步</div><h3 class="request-panel-title">${config.title}</h3><div class="${faheemRequestCancelStep === 3 ? 'support-quick-actions' : 'request-choice-list'}">${config.choices.map(([label,value], index) => `<button class="request-choice ${index === 0 ? 'active' : ''}" type="button" data-cancel-choice="${escapeHtml(value)}"><span>${escapeHtml(label)}</span><span>${index === 0 ? '✓' : '⌄'}</span></button>`).join('')}</div></div>
-        <button class="request-primary" type="button" data-request-action="next-cancel">${faheemRequestCancelStep === 4 ? '确认取消请求' : '提交'}</button>
+        <div class="support-head"><div class="request-cancel-teacher-avatar" aria-hidden="true">${escapeHtml((item.teacher || '老师').slice(0, 1))}</div><span class="request-cancel-teacher-copy"><strong>${escapeHtml(item.teacher || '待分配老师')}</strong><span>${escapeHtml(item.stage || '年级待确认')} · ${escapeHtml(item.subject || '学科待确认')}</span></span></div>
+        <div class="request-cancel-reason-intro"><h3>取消原因</h3><p>请告诉我们取消原因</p></div>
+        <section class="request-cancel-reason-list" aria-label="请选择取消原因">${reasons.map(reason => `<button class="request-cancel-reason-card ${reason === faheemRequestCancelReason ? 'active' : ''}" type="button" data-cancel-choice="${escapeHtml(reason)}" aria-pressed="${reason === faheemRequestCancelReason}"><span class="request-cancel-reason-mark">${reason === faheemRequestCancelReason ? '✓' : ''}</span><span class="request-cancel-reason-copy">${escapeHtml(reason)}</span></button>`).join('')}</section>
+        <button class="request-primary" type="button" data-request-action="confirm-cancel-request">确认取消</button>
       </div>`;
+    }
+    function unfinishedCoursesForRequest(request) {
+      return scheduleCourses.filter(course => course.list === 'pending'
+        && course.teacher === request?.teacher
+        && course.student === request?.student
+        && !['已完成', '已取消'].includes(course.status));
+    }
+    function openRequestCancelConfirm() {
+      faheemRequestCancelConfirmStage = 'impact';
+      document.getElementById('requestCancelConfirmTitle').textContent = '是否结束与当前老师的请求';
+      document.getElementById('requestCancelNoteField').hidden = true;
+      const impactCopy = document.getElementById('requestCancelImpactCopy');
+      const hasUnfinishedCourses = unfinishedCoursesForRequest(activeFaheemRequest()).length > 0;
+      impactCopy.textContent = hasUnfinishedCourses
+        ? '结束与当前老师的请求后，已预约未完成的全部课程将被取消。'
+        : '确认要结束与当前老师的请求？';
+      impactCopy.hidden = false;
+      document.querySelector('[data-request-action="cancel-confirm-proceed"]').textContent = '确认';
+      openModal(requestCancelConfirmModal);
+      requestCancelConfirmModal.setAttribute('aria-hidden', 'false');
+    }
+    function openRequestCancelSupplement() {
+      faheemRequestCancelConfirmStage = 'supplement';
+      document.getElementById('requestCancelConfirmTitle').textContent = '补充说明';
+      document.getElementById('requestCancelImpactCopy').hidden = true;
+      document.getElementById('requestCancelNoteField').hidden = false;
+      document.getElementById('requestCancelNoteInput').value = faheemRequestCancelNote;
+      document.querySelector('[data-request-action="cancel-confirm-proceed"]').textContent = '确定';
+      openModal(requestCancelConfirmModal);
+      requestCancelConfirmModal.setAttribute('aria-hidden', 'false');
+    }
+    function closeRequestCancelConfirm() {
+      closeModal(requestCancelConfirmModal);
+      requestCancelConfirmModal.setAttribute('aria-hidden', 'true');
+    }
+    function finishFaheemRequestCancellation() {
+      const request = activeFaheemRequest();
+      if (!request) return;
+      const currentTeacher = request.teacher;
+      const currentStudentName = request.student;
+      faheemRequests.forEach(item => {
+        if (item.student === currentStudentName && (item.id === request.id || (currentTeacher && item.teacher === currentTeacher && item.status === 'accepted'))) {
+          item.status = 'closed';
+          item.start = '已取消';
+          item.closeReason = faheemRequestCancelReason;
+        }
+      });
+      scheduleCourses.forEach(course => {
+        if (course.list === 'pending' && course.student === currentStudentName && course.teacher === currentTeacher && !['已完成', '已取消'].includes(course.status)) {
+          course.status = '已取消';
+          course.list = 'history';
+        }
+      });
+      faheemRequestDisplay = 'closed';
+      faheemRequestFilterStatus = 'closed';
+      persistFaheemRequestDisplay();
+      closeRequestCancelConfirm();
+      openFaheemRequestSubpage('detail', request.id);
+      renderFaheemRequestPage();
+      renderDemoControls();
     }
     function renderFaheemRequestReport(item) {
       if (item.status === 'closed') return `<div class="request-hero"><div class="request-hero-icon">!</div><h3>请求结束后无法反馈课程问题</h3><p>如仍需要帮助，请联系 Academy 客服。</p></div><button class="request-primary" type="button" data-request-action="support">联系客服</button>`;
       return `<div class="issue-page"><div class="request-hero"><div class="request-hero-icon">A</div><h3>课程中遇到问题？</h3><p>可以在老师会话内直接反馈问题。</p></div><div class="issue-list"><strong>老师未按时进入课堂</strong><strong>上课时间或课程时长不符</strong><strong>老师没有回复消息</strong></div><p class="issue-note">如果在任何时间遇到问题，请打开老师会话，点击顶部的更多按钮，再选择“反馈课程问题”。</p><div class="request-action-list"><button class="request-action" type="button" data-request-action="detail"><span>请求详情</span><span>›</span></button><button class="request-action" type="button" data-request-action="submit-report"><span>反馈课程问题</span><span>›</span></button><button class="request-action" type="button" data-request-action="recordings"><span>课程录制记录</span><span>›</span></button></div><button class="request-primary" type="button" data-request-action="chat">继续老师会话</button></div>`;
     }
     function renderFaheemRequestRecordings(item) {
-      if (faheemRecordingDemoState === 'empty') return `<div class="request-hero"><div class="request-hero-icon">▶</div><h3>课程录制记录</h3><p>超过 10 分钟的课程录制会显示在这里。</p></div><div class="request-empty">暂无可查看的录制<br>${escapeHtml(item.subject)} · ${escapeHtml(item.teacher || '匹配中')}</div>`;
-      const records = faheemRecordingDemoState === 'multiple'
-        ? [
-          { date: '2026-10-19 · 17:00', duration: '58 分钟' },
-          { date: '2026-10-12 · 17:00', duration: '61 分钟' },
-          { date: '2026-10-05 · 17:00', duration: '55 分钟' }
-        ]
-        : [{ date: '2026-10-19 · 17:00', duration: '58 分钟' }];
-      return `<div class="request-hero"><div class="request-hero-icon">▶</div><h3>课程录制记录</h3><p>超过 10 分钟的课程录制会显示在这里。</p></div><div class="recording-list">${records.map(record => `<button class="recording-list-item" type="button" data-request-action="play-recording"><span class="recording-list-thumb">▶</span><span class="recording-list-copy"><strong>${escapeHtml(item.subject)} · 课程回放</strong><span>${escapeHtml(item.teacher || '老师')} · ${record.date} · ${record.duration}</span></span><span class="recording-list-arrow">›</span></button>`).join('')}</div>`;
+      return `<div class="request-hero"><div class="request-hero-icon">▶</div><h3>课程录制记录</h3><p>超过 10 分钟的课程录制会显示在这里。</p></div><div class="request-empty">暂无可查看的录制<br>${escapeHtml(item.subject)} · ${escapeHtml(item.teacher || '匹配中')}</div>`;
     }
     function renderFaheemCourseRecordingEmpty(item) {
       return `<div class="recording-empty-page"><div class="recording-empty-icon">▶</div><h3>课程录制</h3><p>${escapeHtml(item.subject)} · ${escapeHtml(item.teacher || '老师待开始')}</p><div class="recording-empty-card"><strong>暂无课程录制</strong><span>课程开始并完成录制后，回放会显示在这里。</span></div><button class="request-secondary" type="button" data-request-action="detail">返回请求详情</button></div>`;
@@ -3522,33 +3852,37 @@
         { status: 'upcoming', label: '待开始', time: '2026-10-24 · 19:00', textbook: `${subject} · 第四章：拓展内容`, recording: false, teacher }
       ];
     }
-    function renderTeacherProfile(item) {
-      const teacherName = item?.teacher || '老师';
-      const canManage = ['accepted', 'ongoing', 'searching'].includes(item?.status);
-      const canTeacherBook = bookingMode === 'paid' && ['accepted', 'ongoing'].includes(item?.status);
-      return `<div class="teacher-profile-page">
-        <div class="teacher-profile-hero"><div class="teacher-profile-avatar">${escapeHtml(teacherName.slice(0, 1))}</div><h3>${escapeHtml(teacherName)}</h3><p>${escapeHtml(item?.subject || 'Academy 课程')} · 当前老师</p></div>
-        <div class="teacher-profile-action-list">
-          <button class="teacher-profile-action" type="button" data-request-action="teacher-courses"><span>课程记录</span><span>›</span></button>
-          ${canTeacherBook ? '<button class="teacher-profile-action" type="button" data-request-action="teacher-booking"><span>预约课程</span><span>›</span></button>' : ''}
-          <button class="teacher-profile-action" type="button" data-request-action="teacher-feedback"><span>反馈问题</span><span>›</span></button>
-        </div>
-        ${canManage ? '<button class="teacher-profile-cancel" type="button" data-request-action="cancel">取消请求</button>' : ''}
-        <p class="teacher-profile-note">点击课程记录可查看与本老师相关的全部课程。</p>
-      </div>`;
-    }
     function renderTeacherCourses(item) {
       const records = teacherCourseRecords(item);
       return `<div class="teacher-profile-page"><div class="teacher-profile-hero"><div class="teacher-profile-avatar">${escapeHtml((item?.teacher || '师').slice(0, 1))}</div><h3>${escapeHtml(item?.teacher || '老师')}的课程记录</h3><p>${escapeHtml(item?.subject || 'Academy 课程')} · 全部课程</p></div><div class="teacher-course-list">${records.map(record => `<article class="teacher-course-card"><div class="teacher-course-card-head"><strong>${escapeHtml(record.time)}</strong><span class="teacher-course-status ${record.status}">${record.label}</span></div><p>${escapeHtml(record.textbook)}</p>${record.recording ? '<button class="request-secondary" type="button" data-request-action="recordings">查看课程录像</button>' : ''}</article>`).join('')}</div></div>`;
     }
     function renderTeacherFeedback(item) {
-      return `<div class="teacher-profile-page"><div class="teacher-profile-hero"><div class="teacher-profile-avatar">?</div><h3>反馈问题</h3><p>${escapeHtml(item?.teacher || '老师')} · ${escapeHtml(item?.subject || 'Academy 课程')}</p></div><p class="teacher-feedback-copy">请选择你要反馈的问题类型，提交后服务团队会尽快处理。</p><div class="teacher-profile-action-list"><button class="teacher-profile-action" type="button" data-request-action="booking-report"><span>反馈预约问题</span><span>›</span></button><button class="teacher-profile-action" type="button" data-request-action="report"><span>反馈课程问题</span><span>›</span></button><button class="teacher-profile-action" type="button" data-request-action="support"><span>其他问题</span><span>›</span></button></div></div>`;
+      const categories = ['反馈预约问题', '反馈老师问题', '反馈其他问题'];
+      const teacherName = item?.teacher || '待分配老师';
+      const studentGrade = item?.stage || item?.grade || '年级待确认';
+      const subject = item?.subject || '学科待确认';
+      return `<div class="teacher-profile-page"><div class="teacher-feedback-teacher-head"><div class="request-cancel-teacher-avatar" aria-hidden="true">${escapeHtml(teacherName.slice(0, 1))}</div><span class="request-cancel-teacher-copy"><strong>${escapeHtml(teacherName)}</strong><span>${escapeHtml(studentGrade)} · ${escapeHtml(subject)}</span></span></div><div class="teacher-feedback-category-list">${categories.map(category => `<button class="teacher-feedback-category" type="button" data-feedback-type="${escapeHtml(category)}"><span>${escapeHtml(category)}</span><span>›</span></button>`).join('')}</div></div>`;
+    }
+    function openTeacherFeedbackInput(type) {
+      teacherFeedbackType = type;
+      document.getElementById('teacherFeedbackInputTitle').textContent = type;
+      document.getElementById('teacherFeedbackInput').value = '';
+      document.getElementById('teacherFeedbackSubmitButton').disabled = true;
+      teacherFeedbackInputModal.setAttribute('aria-hidden', 'false');
+      openModal(teacherFeedbackInputModal);
+    }
+    function closeTeacherFeedbackInput() {
+      closeModal(teacherFeedbackInputModal);
+      teacherFeedbackInputModal.setAttribute('aria-hidden', 'true');
+      teacherFeedbackType = '';
     }
     function renderFaheemRequestSubpage() {
       const item = activeFaheemRequest();
+      document.querySelector('.bottom-nav').classList.remove('trial-booking-hidden', 'trial-confirm-hidden', 'paid-booking-date-hidden', 'paid-booking-mode-hidden');
       const detailTitle = item.status === 'searching' ? '寻找老师' : item.subject;
-      const titles = { detail: detailTitle, filter: '筛选请求', 'chat-intro': item.teacher || '老师会话', chat: item.teacher || '老师会话', 'closed-chat': '历史聊天记录', actions: '请求操作', cancel: '取消预约', report: '反馈课程问题', recordings: '课程录制记录', 'recording-empty': '课程录制', 'match-success': '老师匹配成功', preclass: '进入在线课堂', classroom: '在线课堂', reward: '课程完成', rating: '评价课程', 'course-complete': '课后结果', 'course-report': '课程报告', 'course-recording': '课程录制', 'teacher-profile': '老师详情', 'teacher-courses': '课程记录', 'teacher-feedback': '反馈问题' };
+      const titles = { detail: detailTitle, filter: '筛选请求', 'chat-intro': item.teacher || '老师会话', chat: item.teacher || '老师会话', 'closed-chat': '历史聊天记录', actions: '请求操作', cancel: '取消请求', report: '反馈课程问题', recordings: '课程录制记录', 'recording-empty': '课程录制', 'match-success': '老师匹配成功', preclass: '进入在线课堂', classroom: '在线课堂', reward: '课程完成', rating: '评价课程', 'course-complete': '课后结果', 'course-report': '课程报告', 'course-recording': '课程录制', 'teacher-courses': '课程记录', 'teacher-feedback': '反馈问题' };
       document.getElementById('faheemRequestSubpageTitle').textContent = titles[faheemRequestSubpageMode] || '我的请求';
+      faheemRequestSubpage.classList.toggle('accepted-request-detail-mode', faheemRequestSubpageMode === 'detail' && item.status === 'accepted');
       faheemRequestSubpage.classList.toggle('action-sheet-mode', faheemRequestSubpageMode === 'actions');
       faheemRequestSubpage.classList.toggle('teacher-chat-mode', ['chat-intro', 'chat', 'closed-chat'].includes(faheemRequestSubpageMode));
       faheemRequestSubpage.classList.toggle('flow-immersive-mode', faheemRequestSubpageMode === 'classroom');
@@ -3571,7 +3905,6 @@
         'course-complete': () => renderPaidCourseComplete(item),
         'course-report': () => renderPaidCourseReport(item),
         'course-recording': () => renderPaidCourseRecording(item),
-        'teacher-profile': () => renderTeacherProfile(item),
         'teacher-courses': () => renderTeacherCourses(item),
         'teacher-feedback': () => renderTeacherFeedback(item)
       };
@@ -3934,24 +4267,16 @@
         : `<div class="teacher-line"><span>老师待分配</span><span class="course-status">${course.status}</span></div>`;
       const actions = course.list === 'pending' ? `
         <div class="course-card-actions">
-          <button class="secondary" type="button" data-open-detail="${course.id}">查看详情</button>
           <button class="primary" type="button" data-course-action="enter" data-course-id="${course.id}">进入课堂</button>
         </div>
-      ` : `
-        <div class="course-card-actions">
-          <button class="secondary" type="button" data-open-detail="${course.id}">查看详情</button>
-          ${course.reportStatus === 'submitted'
-            ? `<button class="report-button" type="button" data-open-report="${course.id}">查看报告</button>`
-            : `<button class="report-button" type="button" disabled>报告待完成</button>`}
-        </div>
-      `;
+      ` : '';
       return `
         <article class="schedule-course-card">
           <div class="course-card-main">
-            <div class="course-card-time"><strong>${dateInfo.time}</strong><span>${dateInfo.date}</span></div>
+            <div class="course-card-time"><strong>${dateInfo.time}</strong><span>${dateInfo.date}</span><button class="course-detail-arrow" type="button" data-open-detail="${course.id}" aria-label="查看课程详情">›</button></div>
             <div class="course-card-copy">
               <h3 class="course-card-title">${course.title}</h3>
-              <div class="course-card-meta"><span class="course-type">${course.courseType}</span> ${course.subject} · ${course.stage} · ${course.grade}${course.recurringLabel ? ` · ${course.recurringLabel}` : ''}</div>
+          <div class="course-card-meta">${course.subject} · ${course.stage} · ${course.grade}${course.recurringLabel ? ` · ${course.recurringLabel}` : ''}</div>
               ${teacherLine}
             </div>
           </div>
@@ -4004,42 +4329,109 @@
         courseDetailBody.innerHTML = '<div class="schedule-empty">暂无课程详情</div>';
         return;
       }
-      document.getElementById('courseDetailTitle').textContent = course.title;
-      document.getElementById('courseDetailSubtitle').textContent = `${course.courseType} · ${course.subject}`;
+      const dateInfo = formatCourseDate(course.time);
+      const courseTime = course.endTime ? `${dateInfo.time}–${course.endTime}` : dateInfo.time;
+      const lessonTitle = course.textbookLevel3 || course.title;
+      const bookPath = [course.textbookLevel1, course.textbookLevel2].filter(Boolean).join(' / ');
+      const teacherName = course.teacher || '老师待分配';
+      const detailActions = [
+        course.courseType.includes('付费') ? `<button class="request-secondary" type="button" data-course-action="edit-textbook" data-course-id="${course.id}">修改教材</button>` : '',
+        `<button class="request-secondary" type="button" data-course-action="upload-textbook" data-course-id="${course.id}">上传教材</button>`,
+        course.list === 'pending' ? `<button class="request-primary" type="button" data-course-action="enter" data-course-id="${course.id}">进入教室</button>` : '',
+        course.list === 'pending' ? `<button class="request-secondary" type="button" data-course-action="cancel" data-course-id="${course.id}">取消课程</button>` : '',
+        course.reportStatus === 'submitted' ? `<button class="request-secondary" type="button" data-open-report="${course.id}">查看报告</button>` : '',
+        course.replayAvailable ? `<button class="request-secondary" type="button" data-toast="课程回放入口（原型演示）">查看课程回放</button>` : ''
+      ].filter(Boolean).join('');
+      document.getElementById('courseDetailTitle').textContent = '课程详情';
+      document.getElementById('courseDetailSubtitle').textContent = '';
       courseDetailBody.innerHTML = `
-        <div class="static-row">
-          <div class="static-row-left"><span class="static-row-icon">✓</span><div><span class="static-row-title">${course.courseType} · ${course.subject}</span><span class="static-row-sub">课程类型与学科</span></div></div>
-          <div class="static-row-right"><span class="static-check">${course.status}</span></div>
-        </div>
-        <div class="static-row">
-          <div class="static-row-left"><span class="static-row-icon">🕒</span><div><span class="static-row-title">${formatCourseDate(course.time).date} ${formatCourseDate(course.time).time}</span><span class="static-row-sub">计划上课时间</span></div></div>
-        </div>
-        <div class="static-row">
-          <div class="static-row-left"><span class="static-row-icon">📘</span><div><span class="static-row-title">${course.subject} · ${course.stage} · ${course.grade}</span><span class="static-row-sub">学科、学习阶段和具体年级</span></div></div>
-        </div>
-        <div class="static-row">
-          <div class="static-row-left"><span class="static-row-icon">📚</span><div><span class="static-row-title">${escapeHtml(courseTextbook(course))}</span><span class="static-row-sub">教材名称</span></div></div>
-          ${course.courseType.includes('付费') ? `<div class="static-row-right"><button class="static-pill" type="button" data-course-action="edit-textbook" data-course-id="${course.id}">修改</button></div>` : ''}
-        </div>
-        <div class="static-row">
-          <div class="static-row-left"><span class="static-row-icon">👩‍🏫</span><div><span class="static-row-title">${course.teacher || '老师待分配'}</span><span class="static-row-sub">授课老师</span></div></div>
-        </div>
-        <div class="static-row">
-          <div class="static-row-left"><span class="static-row-icon">📝</span><div><span class="static-row-title">${course.reportStatus === 'submitted' ? '已填写报告' : '报告待完成'}</span><span class="static-row-sub">课程报告</span></div></div>
-          ${course.reportStatus === 'submitted' ? `<div class="static-row-right"><button class="static-pill" type="button" data-open-report="${course.id}">查看报告</button></div>` : ''}
-        </div>
-        <div class="static-row">
-          <div class="static-row-left"><span class="static-row-icon">▶</span><div><span class="static-row-title">${course.replayAvailable ? '查看课程回放' : '暂无课程回放'}</span><span class="static-row-sub">历史课程有回放时展示入口</span></div></div>
-          ${course.replayAvailable ? `<div class="static-row-right"><button class="static-pill" type="button" data-toast="课程回放入口（原型演示）">查看回放</button></div>` : ''}
-        </div>
-        ${course.list === 'pending' ? `<div class="course-detail-actions"><button class="request-secondary" type="button" data-course-action="cancel" data-course-id="${course.id}">取消</button><button class="request-primary" type="button" data-course-action="enter" data-course-id="${course.id}">加入课程</button></div>` : ''}
+        <section class="course-detail-section" aria-label="课程信息">
+          <p class="course-detail-lesson-title">${escapeHtml(lessonTitle)}</p>
+          <p class="course-detail-book-path">${escapeHtml(bookPath)}</p>
+          <div class="course-detail-time"><span>上课时间</span><strong>${escapeHtml(dateInfo.date)} ${escapeHtml(courseTime)}</strong></div>
+          <div class="course-detail-teacher">
+            <span class="teacher-avatar" aria-label="${escapeHtml(teacherName)}头像">${escapeHtml(initials(course.teacher || '老师'))}</span>
+            <div class="course-detail-teacher-copy"><strong>${escapeHtml(teacherName)}</strong><span>${escapeHtml(course.subject)} · ${escapeHtml(course.grade)}</span></div>
+          </div>
+        </section>
+        <section class="course-detail-section" aria-label="课程操作">
+          <div class="course-detail-actions">${detailActions || '<p class="course-detail-book-path">暂无可用操作</p>'}</div>
+        </section>
       `;
     }
     function renderScheduleCourses() {
       const pendingCourses = scheduleCourses.filter(course => course.list === 'pending' && (!scheduleSelectedDate || course.time.startsWith(scheduleSelectedDate)));
       pendingCourseList.innerHTML = pendingCourses.length ? pendingCourses.map(renderCourseCard).join('') : '<div class="schedule-empty">当天暂无待上课程</div>';
+      const allHistoryCourses = scheduleCourses.filter(course => course.list === 'history');
+      const historyCourses = allHistoryCourses
+        .filter(course => ['subject', 'teacher', 'grade', 'status'].every(key => !scheduleHistoryFilters[key] || course[key] === scheduleHistoryFilters[key]))
+        .sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
+      historyCourseCount.textContent = String(historyCourses.length);
+      historyCourseList.innerHTML = historyCourses.length ? historyCourses.map(renderCourseCard).join('') : '<div class="schedule-empty">没有符合筛选条件的历史课程</div>';
+    }
+    function renderScheduleHistoryFilterPage() {
       const historyCourses = scheduleCourses.filter(course => course.list === 'history');
-      historyCourseList.innerHTML = historyCourses.length ? historyCourses.map(renderCourseCard).join('') : '<div class="schedule-empty">暂无历史课程</div>';
+      const optionValues = key => [...new Set(historyCourses.map(course => course[key]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-CN'));
+      const renderChips = (key, label, allLabel, values) => `<section class="history-filter-group"><span class="request-label">${label}</span><div class="request-chip-grid">${[['', allLabel], ...values.map(value => [value, value])].map(([value, text]) => `<button class="request-filter-chip ${scheduleHistoryFilterDraft[key] === value ? 'active' : ''}" type="button" data-history-filter-draft="${key}" data-history-filter-value="${escapeHtml(value)}">${escapeHtml(text)}</button>`).join('')}</div></section>`;
+      const renderSelect = (key, label, allLabel, values) => {
+        const selectedValue = scheduleHistoryFilterDraft[key];
+        const displayValue = selectedValue || allLabel;
+        return `<section class="history-filter-group"><span class="request-label">${label}</span><button class="history-filter-select" type="button" data-history-filter-open="${key}" aria-label="${label}：${escapeHtml(displayValue)}">${escapeHtml(displayValue)}</button></section>`;
+      };
+      const groups = [renderChips('subject', '学科', '全部学科', optionValues('subject'))];
+      const teachers = optionValues('teacher');
+      const grades = optionValues('grade');
+      if (teachers.length) groups.push(renderSelect('teacher', '老师', '全部老师', teachers));
+      if (grades.length) groups.push(renderSelect('grade', '年级', '全部年级', grades));
+      groups.push(renderChips('status', '课程状态', '全部状态', ['已完成', '已取消', '学生缺席', '老师缺席']));
+      scheduleHistoryFilterBody.innerHTML = groups.join('');
+    }
+    function renderScheduleHistoryFilterChoiceModal() {
+      const field = scheduleHistoryFilterModalField;
+      const isTeacher = field === 'teacher';
+      const label = isTeacher ? '老师' : '年级';
+      const allLabel = isTeacher ? '全部老师' : '全部年级';
+      const historyCourses = scheduleCourses.filter(course => course.list === 'history');
+      const values = [...new Set(historyCourses.map(course => course[field]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-CN'));
+      document.getElementById('scheduleHistoryFilterChoiceTitle').textContent = `选择${label}`;
+      scheduleHistoryFilterChoiceList.innerHTML = [['', allLabel], ...values.map(value => [value, value])].map(([value, text]) => {
+        const selected = scheduleHistoryFilterDraft[field] === value;
+        return `<button class="history-filter-choice ${selected ? 'active' : ''}" type="button" data-history-filter-choice="${escapeHtml(value)}"><span>${escapeHtml(text)}</span><span class="history-filter-choice-mark" aria-hidden="true">${selected ? '✓' : ''}</span></button>`;
+      }).join('');
+    }
+    function openScheduleHistoryFilterChoice(field) {
+      if (!['teacher', 'grade'].includes(field)) return;
+      scheduleHistoryFilterModalField = field;
+      renderScheduleHistoryFilterChoiceModal();
+      scheduleHistoryFilterChoiceModal.setAttribute('aria-hidden', 'false');
+      openModal(scheduleHistoryFilterChoiceModal);
+    }
+    function closeScheduleHistoryFilterChoice() {
+      scheduleHistoryFilterChoiceModal.setAttribute('aria-hidden', 'true');
+      closeModal(scheduleHistoryFilterChoiceModal);
+    }
+    function openScheduleHistoryFilter() {
+      scheduleHistoryFilterDraft = { ...scheduleHistoryFilters };
+      renderScheduleHistoryFilterPage();
+      pageStack = ['schedule', 'schedule-history-filter'];
+      syncPages();
+      renderDemoControls();
+    }
+    function closeScheduleHistoryFilter() {
+      if (pageStack.at(-1) === 'schedule-history-filter') pageStack.pop();
+      syncPages();
+      renderDemoControls();
+    }
+    function applyScheduleHistoryFilter() {
+      scheduleHistoryFilters = { ...scheduleHistoryFilterDraft };
+      if (pageStack.at(-1) === 'schedule-history-filter') pageStack.pop();
+      renderSchedulePage();
+      syncPages();
+      renderDemoControls();
+    }
+    function resetScheduleHistoryFilter() {
+      scheduleHistoryFilterDraft = { subject: '', teacher: '', grade: '', status: '' };
+      renderScheduleHistoryFilterPage();
     }
     function renderSchedulePage() {
       const pendingVisible = scheduleView === 'pending';
@@ -4195,17 +4587,6 @@
         feature.classList.toggle('inactive', !included.includes(feature.dataset.packageFeature));
       });
     }
-    function setCourseRatingDemoWindow(value) {
-      courseRatingDemoWindow = value;
-      persistCourseRatingDemoWindow();
-      const completedRequest = faheemRequests.find(item => item.status === 'completed') || faheemRequests[0];
-      if (completedRequest) {
-        faheemRequestDisplay = 'completed';
-        persistFaheemRequestDisplay();
-        openFaheemRequestSubpage('course-complete', completedRequest.id);
-      }
-      renderDemoControls();
-    }
     function setPaidTutorialTypeDemo(value) {
       faheemFindTutorialType = ['basic', 'school', 'self'].includes(value) ? value : '';
       faheemFindTutorialDraft = faheemFindTutorialType;
@@ -4326,11 +4707,13 @@
       const schedulePageOptions = [
         { key: 'edit-textbook', label: '修改教材页', active: pageStack.at(-1) === 'faheem-find' && faheemFindView === 'textbook' && faheemFindTextbookMode === 'course-detail', hint: '从我的日程 → 课程详情 → 修改教材进入' }
       ];
-      const visibleFaheemFindOptions = faheemFindOptions;
-      const faheemFindProfileOptions = [
-        { key: 'first', label: '首次选择学校类型／年级', active: faheemFindProfileState === 'first', hint: '先选择并保存学校类型、年级' },
-        { key: 'selected', label: '已选择过学校类型／年级', active: faheemFindProfileState === 'selected', hint: '进入找课后可直接选择学科' }
+      const schedulePageFlowOptions = [
+        { key: 'pending', pageNo: 'P7.1', label: '我的日程 · 待上课程', active: pageStack.at(-1) === 'schedule' && scheduleView === 'pending', hint: '当前课程日历与待上课程列表' },
+        { key: 'history', pageNo: 'P7.2', label: '历史课程', active: pageStack.at(-1) === 'schedule' && scheduleView === 'history', hint: '查看已完成的历史课程' },
+        { key: 'detail', pageNo: 'P7.3', label: '查看详情', active: pageStack.at(-1) === 'course-detail', hint: '从待上课程或历史课程卡片查看' },
+        { key: 'classroom', pageNo: 'P7.4', label: '进入教室', active: pageStack.at(-1) === 'schedule-classroom', hint: '重置老师入课状态并打开等待老师页面' }
       ];
+      const visibleFaheemFindOptions = faheemFindOptions;
       const faheemFindCourseStateOptions = [
         { key: 'trial-positive', label: '体验课有点数', active: faheemFindCourseState === 'trial-positive', hint: '选择学科后进入体验课选时间' },
         { key: 'trial-zero', label: '体验课无点数', active: faheemFindCourseState === 'trial-zero', hint: '选择学科后进入购买提示页' },
@@ -4338,48 +4721,22 @@
         { key: 'paid-zero', label: '付费课无点数', active: faheemFindCourseState === 'paid-zero', hint: '选择学科后进入购买提示页' }
       ];
       const faheemRequestOptions = [
-        { key: 'all', label: '全部状态', active: faheemRequestDisplay === 'all', hint: '列表展示全部请求' },
-        { key: 'searching', label: '正在寻找老师', active: faheemRequestDisplay === 'searching', hint: '请求已提交，等待匹配' },
-        { key: 'accepted', label: '已接受', active: faheemRequestDisplay === 'accepted', hint: '进入老师会话' },
-        { key: 'ongoing', label: '进行中', active: faheemRequestDisplay === 'ongoing', hint: '进入老师聊天和课堂' },
-        { key: 'closed', label: '已取消／已关闭', active: faheemRequestDisplay === 'closed', hint: '保留请求记录' },
-        { key: 'completed', label: '已完成', active: faheemRequestDisplay === 'completed', hint: '查看课程完成结果' },
+        { key: 'all-requests', pageNo: 'P6.1', label: '我的请求 · 全部状态', active: pageStack.at(-1) === 'faheem-requests', hint: '同一列表展示寻找老师、已接受、已关闭请求' },
       ];
       const requestDemoPageActive = (requestId, mode) => pageStack.at(-1) === 'faheem-request-subpage' && activeFaheemRequestId === requestId && faheemRequestSubpageMode === mode;
       const faheemRequestPageOptions = [
-        { key: 'searching-status', label: '正在寻找老师 · 状态', active: requestDemoPageActive(1, 'detail'), hint: '请求已提交，等待匹配' },
-        { key: 'accepted-status', label: '已接受 · 状态', active: requestDemoPageActive(2, 'detail'), hint: '老师已接受，可进入会话' },
-        { key: 'accepted-chat', label: '已接受 · 聊天', active: requestDemoPageActive(2, 'chat'), hint: '头像、消息和底部功能' },
-        { key: 'accepted-teacher-profile', label: '已接受 · 老师详情', active: requestDemoPageActive(2, 'teacher-profile'), hint: '老师信息、课程记录和请求操作' },
-        { key: 'ongoing-status', label: '进行中 · 状态', active: requestDemoPageActive(3, 'detail'), hint: '课程进行中' },
-        { key: 'ongoing-chat', label: '进行中 · 聊天', active: requestDemoPageActive(3, 'chat'), hint: '课程聊天' },
-        { key: 'ongoing-teacher-profile', label: '进行中 · 老师详情', active: requestDemoPageActive(3, 'teacher-profile'), hint: '当前老师信息与课程记录' },
-        { key: 'closed-status', label: '已取消／已关闭 · 状态', active: requestDemoPageActive(5, 'detail'), hint: '请求已结束' },
-        { key: 'closed-history-chat', label: '已取消／已关闭 · 历史聊天', active: requestDemoPageActive(5, 'closed-chat'), hint: '只读历史记录' },
-        { key: 'closed-teacher-profile', label: '已取消／已关闭 · 老师详情', active: requestDemoPageActive(5, 'teacher-profile'), hint: '老师信息与历史课程' },
-        { key: 'completed-status', label: '已完成 · 状态', active: requestDemoPageActive(4, 'course-complete'), hint: '课程完成、评价、报告和录制' },
-        { key: 'completed-chat', label: '已完成 · 聊天', active: requestDemoPageActive(4, 'chat'), hint: '可正常聊天，但没有在线课堂入口' },
-        { key: 'completed-teacher-profile', label: '已完成 · 老师详情', active: requestDemoPageActive(4, 'teacher-profile'), hint: '老师信息与课程记录' }
+        { key: 'searching', pageNo: 'P6.2', label: '寻找老师', active: requestDemoPageActive(1, 'detail'), hint: '约课请求已提交，等待匹配老师' },
+        { key: 'accepted-all', pageNo: 'P6.3', label: '已接受状态 · 全部匹配', active: requestDemoPageActive(2, 'detail') && faheemAcceptedResultState === 'all', hint: '所有预约课程均匹配成功' },
+        { key: 'accepted-chat', pageNo: 'P6.4', label: '已接受聊天', active: requestDemoPageActive(2, 'chat'), hint: '与当前老师正常聊天' },
+        { key: 'closed', pageNo: 'P6.5', label: '已关闭状态', active: requestDemoPageActive(5, 'detail'), hint: '请求已关闭，老师未完成课程已取消' },
+        { key: 'closed-unassigned', pageNo: 'P6.5.1', label: '已关闭无老师', active: requestDemoPageActive(6, 'detail'), hint: '未匹配到老师；课程结束标记老师缺席' },
+        { key: 'closed-chat', pageNo: 'P6.6', label: '已关闭聊天', active: requestDemoPageActive(5, 'closed-chat'), hint: 'IM 已关闭，只能查看聊天记录' },
+        { key: 'cancel', pageNo: 'P6.7', label: '取消请求', active: requestDemoPageActive(2, 'cancel'), hint: '进入取消请求流程' },
+        { key: 'feedback', pageNo: 'P6.8', label: '反馈问题', active: requestDemoPageActive(2, 'teacher-feedback'), hint: '选择反馈类型，填写并提交问题' },
+        { key: 'course-records', pageNo: 'P6.9', label: '课程记录', active: requestDemoPageActive(2, 'teacher-courses'), hint: '查看与当前老师相关的课程记录' },
       ];
-      const faheemSupplementOptions = [
-        { key: 'recurring-schedule', label: '接单后周期课日程', active: pageStack.at(-1) === 'schedule' && scheduleSelectedDate === '2026-10-27', hint: '同一请求生成多次周课，可逐次进入详情' },
-        { key: 'single-schedule', label: '接单后单次课日程', active: pageStack.at(-1) === 'schedule' && scheduleSelectedDate === '2026-10-23', hint: '单次请求只生成一张课程卡片' },
-        { key: 'teacher-not-started', label: '老师尚未开始', active: pageStack.at(-1) === 'faheem-request-subpage' && faheemRequestSubpageMode === 'preclass', hint: '加入课程后可返回会话或等待老师开始' },
-        { key: 'recording-empty', label: '课程录制：无记录', active: faheemRecordingDemoState === 'empty', hint: '暂无可查看的录制' },
-        { key: 'recording-single', label: '课程录制：1 节记录', active: faheemRecordingDemoState === 'single', hint: '展示一节课程回放' },
-        { key: 'recording-multiple', label: '课程录制：多节记录', active: faheemRecordingDemoState === 'multiple', hint: '展示多节课程回放' }
-      ];
-      const paidFlowOptions = [
-        { key: 'setup', label: '① 学校类型与年级', active: paidFlowStage === 'setup', hint: '从头开始完整流程' },
-        { key: 'booking', label: '② 选择时间并确认', active: paidFlowStage === 'booking', hint: '日期、具体时间与上课信息' },
-        { key: 'submitted', label: '③ 等待老师', active: ['submitted','searching'].includes(paidFlowStage), hint: '请求已发出，匹配中' },
-        { key: 'matched', label: '④ 已分配老师', active: paidFlowStage === 'matched', hint: '匹配成功结果页' },
-        { key: 'chat', label: '⑤ 老师会话', active: paidFlowStage === 'chat', hint: '沟通并准备上课' },
-        { key: 'preclass', label: '⑥ 入课等待', active: paidFlowStage === 'preclass', hint: '老师尚未开始' },
-        { key: 'classroom', label: '⑦ 在线课堂', active: paidFlowStage === 'classroom', hint: '正常上课界面' },
-        { key: 'reward', label: '⑧ 课程完成', active: paidFlowStage === 'reward', hint: '课程完成结果' },
-        { key: 'rating', label: '⑨ 课程评价', active: paidFlowStage === 'rating', hint: '星级与文字反馈' },
-        { key: 'completed', label: '⑩ 已完成', active: paidFlowStage === 'completed', hint: '报告和课程录制' }
+      const notIncludedRequestPageOptions = [
+        { key: 'accepted', pageNo: 'P6.3', label: '已接受状态 · 部分匹配', active: requestDemoPageActive(2, 'detail') && faheemAcceptedResultState === 'partial', hint: '部分预约成功，部分失败' },
       ];
       const paidTutorialTypeOptions = [
         { key: 'unset', label: '当前年级／学科未选择教材类型', active: !faheemFindTutorialType, hint: '进入 P5.9 选择教材类型页' },
@@ -4387,35 +4744,27 @@
         { key: 'school', label: '已记录 · B教程随校课', active: faheemFindTutorialType === 'school', hint: '后续约课跳过 P5.9' },
         { key: 'self', label: '已记录 · C教程自备教材', active: faheemFindTutorialType === 'self', hint: '后续约课跳过 P5.9' }
       ];
-      const courseRatingWindowOptions = [
-        { key: 'actual', label: '按实际 72 小时', active: courseRatingDemoWindow === 'actual', hint: '根据课程完成时间自动判断' },
-        { key: 'available', label: '有评价入口', active: courseRatingDemoWindow === 'available', hint: '模拟课后 72 小时内' },
-        { key: 'expired', label: '无评价入口', active: courseRatingDemoWindow === 'expired', hint: '模拟超过 72 小时' }
-      ];
-      const trialSubmitOutcomeOptions = [
-        { key: 'searching', label: '寻找老师（未分配）', active: trialSubmitOutcome === 'searching', hint: '进入正在寻找老师状态页' },
-        { key: 'accepted', label: '已接受（已分配老师）', active: trialSubmitOutcome === 'accepted', hint: '跳过寻找老师，直接进入已接受状态页' },
-        { key: 'closed', label: '已关闭（无可分配老师）', active: trialSubmitOutcome === 'closed', hint: '进入已关闭状态页，仅保留请求记录' }
-      ];
       const renderOption = (item, group) => `
-        <button class="demo-option ${item.active ? 'active' : ''}" type="button" data-demo-action="${group}" data-demo-value="${item.key}">
+        <button class="demo-option ${item.active ? 'active' : ''}" type="button" data-demo-action="${group}" data-demo-value="${item.key}" ${item.disabled ? 'disabled' : ''}>
           <span>${item.pageNo ? `${item.pageNo} · ` : ''}${item.label}</span><small>${item.hint}</small>
         </button>
       `;
       demoGroups.loginState.innerHTML = loginStateOptions.map(item => renderOption(item, 'loginState')).join('');
       demoGroups.bookingMode.innerHTML = bookingModeOptions.map(item => renderOption(item, 'bookingMode')).join('');
       demoGroups.faheemFind.innerHTML = visibleFaheemFindOptions.map(item => renderOption(item, 'faheemFind')).join('');
+      demoGroups.schedulePageFlow.innerHTML = schedulePageFlowOptions.map(item => renderOption(item, 'schedulePageFlow')).join('');
       demoGroups.schedulePageShortcuts.innerHTML = schedulePageOptions.map(item => renderOption(item, 'schedulePageShortcuts')).join('');
-      demoGroups.faheemFindProfile.innerHTML = faheemFindProfileOptions.map(item => renderOption(item, 'faheemFindProfile')).join('');
       demoGroups.faheemFindCourseState.innerHTML = faheemFindCourseStateOptions.map(item => renderOption(item, 'faheemFindCourseState')).join('');
-      demoGroups.trialSubmitOutcome.innerHTML = trialSubmitOutcomeOptions.map(item => renderOption(item, 'trialSubmitOutcome')).join('');
-      demoGroups.faheemRequests.innerHTML = faheemRequestOptions.map(item => renderOption(item, 'faheemRequests')).join('');
-      demoGroups.faheemRequestPages.innerHTML = faheemRequestPageOptions.map(item => renderOption(item, 'faheemRequestPages')).join('');
-      demoGroups.faheemSupplements.innerHTML = faheemSupplementOptions.map(item => renderOption(item, 'faheemSupplements')).join('');
-      demoGroups.paidFlow.innerHTML = paidFlowOptions.map(item => renderOption(item, 'paidFlow')).join('');
+      demoGroups.faheemRequestPages.innerHTML = [...faheemRequestOptions, ...faheemRequestPageOptions].map(item => renderOption(item, 'faheemRequestPages')).join('');
+      demoGroups.notIncludedRequestPages.innerHTML = notIncludedRequestPageOptions.map(item => renderOption(item, 'faheemRequestPages')).join('');
       demoGroups.paidTutorialType.innerHTML = paidTutorialTypeOptions.map(item => renderOption(item, 'paidTutorialType')).join('');
-      demoGroups.courseRatingWindow.innerHTML = courseRatingWindowOptions.map(item => renderOption(item, 'courseRatingWindow')).join('');
       const currentFindPage = currentFaheemFindPageMeta();
+      const schedulePageMeta = {
+        schedule: scheduleView === 'history' ? ['P7.2', '历史课程'] : ['P7.1', '我的日程 · 待上课程'],
+        'schedule-history-filter': ['P7.2', '历史课程筛选'],
+        'course-detail': ['P7.3', '查看详情'],
+        'schedule-classroom': ['P7.4', '进入教室']
+      }[pageStack.at(-1)];
       demoStateMeta.innerHTML = `
         <strong>当前状态</strong><br>
         登录状态：${isLoggedIn ? '已登录' : '未登录'}<br>
@@ -4424,14 +4773,13 @@
         体验课点数累计自动发放：${trialPointGrantCount}/3 次<br>
         APP 正式版语言：阿拉伯语（固定）<br>
         当前页面：${currentFindPage ? `${currentFindPage.code} · ${currentFindPage.title}` : '未打开页面'}<br>
+        我的日程页面：${schedulePageMeta ? `${schedulePageMeta[0]} · ${schedulePageMeta[1]}` : '未打开页面'}<br>
         Faheem 找课路由：${faheemFindView}<br>
         找课前置：${faheemFindProfileState === 'first' ? '首次选择学校类型／年级' : '已选择过学校类型／年级'}<br>
         找课课程与点数：${faheemFindCourseState === 'trial-positive' ? '体验课有点数' : faheemFindCourseState === 'trial-zero' ? '体验课无点数' : faheemFindCourseState === 'paid-positive' ? '付费课有点数' : '付费课无点数'}<br>
         我的请求：${faheemRequestDisplay === 'all' ? '全部状态' : faheemRequestStatusMeta[faheemRequestDisplay].label}<br>
         我的请求页面：${pageStack.at(-1) === 'faheem-request-subpage' ? faheemRequestSubpageMode : '列表'}<br>
-        付费课流程：${paidFlowOptions.find(item => item.key === paidFlowStage)?.label || paidFlowStage}<br>
-        付费课教材类型：${paidTutorialLabel(faheemFindTutorialType)}<br>
-        评价入口：${courseRatingWindowOptions.find(item => item.key === courseRatingDemoWindow)?.label || courseRatingDemoWindow}
+        付费课教材类型：${paidTutorialLabel(faheemFindTutorialType)}
       `;
     }
 
@@ -4469,6 +4817,10 @@
     });
     document.getElementById('closeReportPageButton').addEventListener('click', () => closeReportPage());
     document.getElementById('closeCourseDetailPageButton').addEventListener('click', () => closeCourseDetailPage());
+    document.getElementById('closeScheduleClassroomPageButton').addEventListener('click', () => closeScheduleClassroomPage());
+    window.addEventListener('storage', event => {
+      if (event.key === 'academy-schedule-teacher-entered-v1' && pageStack.at(-1) === 'schedule-classroom') renderScheduleClassroomState();
+    });
     document.getElementById('closeTrialSupportPageButton').addEventListener('click', () => closeTrialSupportPage());
     document.getElementById('trialPackageRail').addEventListener('click', event => {
       const packageCard = event.target.closest('[data-support-package]');
@@ -4480,25 +4832,33 @@
     document.getElementById('scheduleCalendarNav').addEventListener('click', openSchedulePage);
     document.getElementById('faheemRequestFilterButton').addEventListener('click', () => openFaheemRequestSubpage('filter'));
     document.getElementById('faheemRequestBackButton').addEventListener('click', closeFaheemRequestSubpage);
-    document.getElementById('scheduleBookButton').addEventListener('click', () => openFaheemFind('home'));
+    document.getElementById('scheduleBookButton').addEventListener('click', () => { faheemFindHomeForceRoot = true; openFaheemFind('home'); });
     document.getElementById('calendarToggleButton').addEventListener('click', () => { scheduleCalendarExpanded = !scheduleCalendarExpanded; renderSchedulePage(); });
-    document.getElementById('schedulePrevMonthButton').addEventListener('click', () => {
-      scheduleBaseMonth = new Date(scheduleBaseMonth.getFullYear(), scheduleBaseMonth.getMonth() - 1, 1);
-      scheduleSelectedDate = dateKey(scheduleBaseMonth);
-      scheduleCalendarExpanded = true;
-      renderSchedulePage();
+    document.getElementById('scheduleHistoryFilterButton').addEventListener('click', openScheduleHistoryFilter);
+    document.getElementById('scheduleHistoryFilterBackButton').addEventListener('click', closeScheduleHistoryFilter);
+    document.getElementById('scheduleHistoryFilterApplyButton').addEventListener('click', applyScheduleHistoryFilter);
+    document.getElementById('scheduleHistoryFilterResetButton').addEventListener('click', resetScheduleHistoryFilter);
+    scheduleHistoryFilterBody.addEventListener('click', event => {
+      const openChoice = event.target.closest('[data-history-filter-open]');
+      if (openChoice) {
+        openScheduleHistoryFilterChoice(openChoice.dataset.historyFilterOpen);
+        return;
+      }
+      const chip = event.target.closest('[data-history-filter-draft]');
+      if (!chip) return;
+      scheduleHistoryFilterDraft[chip.dataset.historyFilterDraft] = chip.dataset.historyFilterValue;
+      renderScheduleHistoryFilterPage();
     });
-    document.getElementById('scheduleTodayButton').addEventListener('click', () => {
-      const today = new Date(2026, 8, 3);
-      scheduleSelectedDate = dateKey(today);
-      setScheduleMonthFromDate(today);
-      renderSchedulePage();
+    scheduleHistoryFilterChoiceList.addEventListener('click', event => {
+      const choice = event.target.closest('[data-history-filter-choice]');
+      if (!choice) return;
+      scheduleHistoryFilterDraft[scheduleHistoryFilterModalField] = choice.dataset.historyFilterChoice;
+      renderScheduleHistoryFilterChoiceModal();
+      renderScheduleHistoryFilterPage();
     });
-    document.getElementById('scheduleNextMonthButton').addEventListener('click', () => {
-      scheduleBaseMonth = new Date(scheduleBaseMonth.getFullYear(), scheduleBaseMonth.getMonth() + 1, 1);
-      scheduleSelectedDate = dateKey(scheduleBaseMonth);
-      scheduleCalendarExpanded = true;
-      renderSchedulePage();
+    scheduleHistoryFilterChoiceModal.querySelectorAll('[data-history-filter-modal-close]').forEach(button => button.addEventListener('click', closeScheduleHistoryFilterChoice));
+    scheduleHistoryFilterChoiceModal.addEventListener('click', event => {
+      if (event.target === scheduleHistoryFilterChoiceModal) closeScheduleHistoryFilterChoice();
     });
     document.getElementById('trialQuizBackButton').addEventListener('click', backTrialQuizStep);
     document.getElementById('trialQuizNextButton').addEventListener('click', nextTrialQuizStep);
@@ -4518,6 +4878,7 @@
     });
     document.addEventListener('input', event => {
       if (['trialPreferredName', 'paidPreferredName'].includes(event.target.id)) faheemPreferredName = event.target.value;
+      if (event.target.id === 'teacherFeedbackInput') document.getElementById('teacherFeedbackSubmitButton').disabled = !event.target.value.trim();
       if (event.target.id === 'trialTeacherNote') {
         faheemFindTeacherNote = event.target.value.slice(0, 200);
         event.target.value = faheemFindTeacherNote;
@@ -4526,6 +4887,43 @@
       }
     });
     document.addEventListener('click', event => {
+      const feedbackCategory = event.target.closest('[data-feedback-type]');
+      if (feedbackCategory) {
+        openTeacherFeedbackInput(feedbackCategory.dataset.feedbackType);
+        return;
+      }
+      const feedbackAction = event.target.closest('[data-feedback-action]');
+      if (feedbackAction) {
+        if (feedbackAction.dataset.feedbackAction === 'close') closeTeacherFeedbackInput();
+        if (feedbackAction.dataset.feedbackAction === 'submit') {
+          const content = document.getElementById('teacherFeedbackInput').value.trim();
+          if (!content) return;
+          const request = activeFaheemRequest();
+          const student = students.find(candidate => candidate.name === request?.student) || currentStudent();
+          const feedbackTime = new Date().toISOString();
+          const notificationPayload = {
+            studentId: '77595984',
+            feedbackTime,
+            feedbackType: teacherFeedbackType,
+            feedbackContent: content
+          };
+          teacherFeedbackRecords.unshift({
+            recordId: `${Date.now()}-${request?.id || 'request'}`,
+            requestId: request?.id || null,
+            studentId: '77595984',
+            studentName: request?.student || student?.name || '',
+            type: teacherFeedbackType,
+            content,
+            createdAt: feedbackTime,
+            notificationPayload,
+            notificationStatus: 'pending_group_configuration'
+          });
+          localStorage.setItem('academy-faheem-feedback-records-v1', JSON.stringify(teacherFeedbackRecords));
+          closeTeacherFeedbackInput();
+          showToast('反馈已提交');
+        }
+        return;
+      }
       const usageButton = event.target.closest('[data-open-usage]');
       if (usageButton) openUsagePage(Number(usageButton.dataset.openUsage));
       const quizActionButton = event.target.closest('[data-quiz-action]');
@@ -4565,10 +4963,14 @@
       if (reportButton) openReportPage(reportButton.dataset.openReport);
       const courseAction = event.target.closest('[data-course-action]');
       if (courseAction) {
-        if (courseAction.dataset.courseAction === 'enter') showToast('已进入课堂（原型演示）');
-        if (courseAction.dataset.courseAction === 'recording') openFaheemSupplement('recording-empty');
+        if (courseAction.dataset.courseAction === 'enter') openScheduleClassroomPage(courseAction.dataset.courseId);
+        if (courseAction.dataset.courseAction === 'recording') {
+          activeFaheemRequestId = 2;
+          openFaheemRequestSubpage('recordings', 2);
+        }
         if (courseAction.dataset.courseAction === 'cancel') showToast('取消课程沿用现有规则（原型演示）');
         if (courseAction.dataset.courseAction === 'edit-textbook') openCourseTextbookEditor(courseAction.dataset.courseId);
+        if (courseAction.dataset.courseAction === 'upload-textbook') showToast('上传教材功能暂未开放');
       }
       const detailButton = event.target.closest('[data-open-detail]');
       if (detailButton) openCourseDetailPage(detailButton.dataset.openDetail);
@@ -4578,13 +4980,7 @@
         if (demoAction === 'loginState') setLoginState(demoValue === 'logged-in');
         if (demoAction === 'trialPoints') setTrialPointsState(demoValue === 'positive');
         if (demoAction === 'bookingMode') setBookingMode(demoValue);
-        if (demoAction === 'faheemFindProfile') setFaheemFindProfileState(demoValue);
         if (demoAction === 'faheemFindCourseState') setFaheemFindCourseState(demoValue);
-        if (demoAction === 'trialSubmitOutcome') {
-          trialSubmitOutcome = ['searching', 'accepted', 'closed'].includes(demoValue) ? demoValue : 'searching';
-          localStorage.setItem('academy-trial-submit-outcome-v1', trialSubmitOutcome);
-          renderDemoControls();
-        }
         if (demoAction === 'faheemFind') {
           if (demoValue === 'insufficient') {
             bookingMode = 'trial';
@@ -4655,9 +5051,8 @@
             openFaheemFind('trial-retry');
           } else openFaheemFind(demoValue);
         }
-        if (demoAction === 'faheemRequests') setFaheemRequestDisplay(demoValue);
         if (demoAction === 'faheemRequestPages') openFaheemRequestDemoPage(demoValue);
-        if (demoAction === 'faheemSupplements') openFaheemSupplement(demoValue);
+        if (demoAction === 'schedulePageFlow') openScheduleDemoPage(demoValue);
         if (demoAction === 'schedulePageShortcuts' && demoValue === 'edit-textbook') {
           const course = scheduleCourses.find(item => item.list === 'pending' && item.courseType.includes('付费'));
           if (!course) showToast('没有可修改教材的付费课');
@@ -4667,9 +5062,7 @@
             openCourseTextbookEditor(course.id);
           }
         }
-        if (demoAction === 'paidFlow') setPaidFlowStage(demoValue);
         if (demoAction === 'paidTutorialType') setPaidTutorialTypeDemo(demoValue === 'unset' ? '' : demoValue);
-        if (demoAction === 'courseRatingWindow') setCourseRatingDemoWindow(demoValue);
       }
       const findActionButton = event.target.closest('[data-find-action]');
       if (findActionButton) {
@@ -4942,16 +5335,46 @@
         faheemRequestFilterStatus = requestFilterStatus.dataset.requestFilterStatus;
         renderFaheemRequestSubpage();
       }
+      const requestSortOption = event.target.closest('[data-request-sort]');
+      if (requestSortOption) {
+        faheemRequestSort = requestSortOption.dataset.requestSort;
+        renderFaheemRequestSubpage();
+      }
       const cancelChoice = event.target.closest('[data-cancel-choice]');
       if (cancelChoice) {
-        if (faheemRequestCancelStep === 4) faheemRequestCancelReason = cancelChoice.dataset.cancelChoice;
-        document.querySelectorAll('[data-cancel-choice]').forEach(button => button.classList.toggle('active', button === cancelChoice));
+        faheemRequestCancelReason = cancelChoice.dataset.cancelChoice;
+        if (faheemRequestCancelReason !== '其他原因') faheemRequestCancelNote = '';
+        document.querySelectorAll('[data-cancel-choice]').forEach(button => {
+          const selected = button === cancelChoice;
+          button.classList.toggle('active', selected);
+          button.setAttribute('aria-pressed', String(selected));
+          const mark = button.querySelector('.request-cancel-reason-mark');
+          if (mark) mark.textContent = selected ? '✓' : '';
+        });
+        if (faheemRequestCancelReason === '其他原因') openRequestCancelSupplement();
       }
       const ratingButton = event.target.closest('[data-rating-score]');
       if (ratingButton) { paidFlowRating = Number(ratingButton.dataset.ratingScore); renderFaheemRequestSubpage(); }
       const requestAction = event.target.closest('[data-request-action]');
       if (requestAction) {
         const action = requestAction.dataset.requestAction;
+        if (action === 'cancel-confirm-dismiss') {
+          closeRequestCancelConfirm();
+          return;
+        }
+        if (action === 'cancel-confirm-proceed') {
+          if (faheemRequestCancelConfirmStage === 'supplement') {
+            faheemRequestCancelNote = document.getElementById('requestCancelNoteInput').value.trim();
+            closeRequestCancelConfirm();
+            return;
+          } else finishFaheemRequestCancellation();
+          return;
+        }
+        if (action === 'confirm-cancel-request') {
+          if (faheemRequestCancelReason === '其他原因' && !faheemRequestCancelNote) openRequestCancelSupplement();
+          else openRequestCancelConfirm();
+          return;
+        }
         if (action === 'contact-teacher') {
           const request = activeFaheemRequest();
           faheemChatIntroSeen.add(request.id);
@@ -4969,16 +5392,31 @@
           startTeacherBooking(activeFaheemRequest());
           return;
         }
-        if (action === 'teacher-profile') {
-          teacherProfileReturnMode = ['chat-intro', 'chat', 'closed-chat'].includes(faheemRequestSubpageMode) ? faheemRequestSubpageMode : 'chat';
-          openFaheemRequestSubpage('teacher-profile', activeFaheemRequestId);
+        if (action === 'view-courses') {
+          teacherCoursesReturnMode = 'detail';
+          openFaheemRequestSubpage('teacher-courses', activeFaheemRequestId);
+          renderDemoControls();
+          return;
+        }
+        if (action === 'continue-booking-teacher') {
+          bookingMode = 'paid';
+          persistBookingMode();
+          startTeacherBooking(activeFaheemRequest());
+          renderDemoControls();
+          return;
+        }
+        if (action === 'cancel-partnership') {
+          openFaheemRequestSubpage('cancel', activeFaheemRequestId);
+          renderDemoControls();
           return;
         }
         if (action === 'teacher-courses') {
+          teacherCoursesReturnMode = 'detail';
           openFaheemRequestSubpage('teacher-courses', activeFaheemRequestId);
           return;
         }
         if (action === 'teacher-feedback') {
+          teacherFeedbackReturnMode = faheemRequestSubpageMode || 'detail';
           openFaheemRequestSubpage('teacher-feedback', activeFaheemRequestId);
           return;
         }
@@ -5019,7 +5457,7 @@
         if (action === 'course-complete') openFaheemRequestSubpage('course-complete', activeFaheemRequestId);
         if (action === 'course-report') openFaheemRequestSubpage('course-report', activeFaheemRequestId);
         if (action === 'course-recording') openFaheemRequestSubpage('course-recording', activeFaheemRequestId);
-        if (action === 'back-requests') { faheemRequestDisplay = 'completed'; persistFaheemRequestDisplay(); openFaheemRequestPage(); renderDemoControls(); }
+        if (action === 'back-requests') { faheemRequestDisplay = 'all'; persistFaheemRequestDisplay(); openFaheemRequestPage(); renderDemoControls(); }
         if (action === 'support') showToast('已打开 Academy 客服入口（原型演示）');
         if (action === 'voice') showToast('语音消息（原型演示）');
         if (action === 'attachment') showToast('附件选择（原型演示）');
@@ -5039,27 +5477,19 @@
           persistFaheemRequestDisplay();
           renderFaheemRequestSubpage();
         }
-        if (action === 'next-cancel') {
-          if (faheemRequestCancelStep < 4) faheemRequestCancelStep += 1;
-          else {
-            const request = activeFaheemRequest();
-            request.status = 'closed';
-            request.start = '已取消';
-            if (request.id === 6) {
-              for (let index = scheduleCourses.length - 1; index >= 0; index -= 1) {
-                if (scheduleCourses[index].recurringKey === 'recurring-sarah-english') scheduleCourses.splice(index, 1);
-              }
-            }
-            faheemRequestDisplay = 'closed';
-            faheemRequestFilterStatus = 'closed';
-            persistFaheemRequestDisplay();
-            faheemRequestCancelStep = 5;
-          }
-          renderFaheemRequestSubpage();
-          renderFaheemRequestPage();
-          renderDemoControls();
-        }
         if (action === 'finish-cancel') openFaheemRequestPage();
+        if (action === 'toggle-chat-input-mode') {
+          const input = document.querySelector('.chat-composer-input');
+          const holdButton = document.querySelector('[data-request-action="hold-to-talk"]');
+          if (!input || !holdButton) return;
+          const voiceMode = !input.hidden;
+          input.hidden = voiceMode;
+          holdButton.hidden = !voiceMode;
+          requestAction.textContent = voiceMode ? '⌨' : '◉';
+          requestAction.setAttribute('aria-label', voiceMode ? '切换到文字输入' : '切换到语音输入');
+          return;
+        }
+        if (action === 'hold-to-talk') { showToast('语音输入（原型演示）'); return; }
         if (action === 'toggle-chat-tools') {
           const tools = document.getElementById('faheemChatTools');
           if (tools) {
@@ -5071,7 +5501,6 @@
         if (action === 'emoji') { showToast('表情面板（原型演示）'); return; }
         if (action === 'chat-image') { showToast('图片选择（原型演示）'); return; }
         if (action === 'chat-file') { showToast('文件选择（原型演示）'); return; }
-        if (action === 'chat-voice') { showToast('语音输入（原型演示）'); return; }
       }
       if (event.target.closest('.settings-row[data-toast="已打开应用权限"]')) { pageStack = ['permission']; syncPages(); }
       if (event.target.closest('#logoutButton')) openModal(logoutModal);
@@ -5100,10 +5529,7 @@
         document.getElementById('saveAccountNameButton').disabled = !event.target.value.trim();
       }
     });
-    document.addEventListener('change', event => {
-      if (event.target.id === 'faheemRequestSortSelect') faheemRequestSort = event.target.value;
-    });
-    document.querySelectorAll('.backdrop').forEach(backdrop => backdrop.addEventListener('click', event => { if (event.target === backdrop) closeModal(backdrop); }));
+    document.querySelectorAll('.backdrop').forEach(backdrop => backdrop.addEventListener('click', event => { if (event.target === backdrop) { if (backdrop === teacherFeedbackInputModal) closeTeacherFeedbackInput(); else closeModal(backdrop); } }));
     coursePage.addEventListener('click', event => { if (event.target === coursePage) closeCoursePage(); });
     usagePage.addEventListener('click', event => { if (event.target === usagePage) closeUsagePage(); });
     document.addEventListener('keydown', event => { if (event.key === 'Escape') closeAllModals(); });
