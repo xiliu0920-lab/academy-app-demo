@@ -262,6 +262,24 @@
     .static-page-title { margin: 0; color: var(--ink); font-size: 20px; font-weight: 700; }
     .static-page-subtitle { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
     .static-panel { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+    .material-upload-page { display: grid; gap: 14px; }
+    .material-upload-context { padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+    .material-upload-time { padding: 10px 12px; border-radius: 12px; background: #f4f7fa; }
+    .material-upload-time small { display:block; color:#8793a1; font-size:12px; }
+    .material-upload-time strong { display:block; margin-top:4px; color:#172027; font-size:14px; }
+    .material-upload-teacher { display:flex; align-items:center; gap:10px; margin-top:12px; }
+    .material-upload-avatar { display:grid; flex:0 0 36px; width:36px; height:36px; place-items:center; border-radius:50%; background:#2f80ed; color:#fff; font-size:14px; font-weight:700; }
+    .material-upload-teacher-copy strong { display:block; color:#172027; font-size:14px; }
+    .material-upload-teacher-copy span { display:block; margin-top:3px; color:#8793a1; font-size:12px; }
+    .material-upload-option { display:flex; width:100%; gap:13px; align-items:center; padding:16px; border:1px solid var(--line); border-radius:16px; background:#fff; color:#172027; text-align:left; }
+    .material-upload-icon { display:grid; flex:0 0 42px; width:42px; height:42px; place-items:center; border-radius:13px; color:#2f80ed; background:#eaf3ff; font-size:20px; font-weight:800; }
+    .material-upload-copy { min-width:0; flex:1; }
+    .material-upload-copy strong { display:block; font-size:14px; }
+    .material-upload-copy small { display:block; margin-top:5px; color:#8793a1; font-size:12px; line-height:1.45; }
+    .material-upload-chevron { color:#a9b4bf; font-size:22px; }
+    .material-upload-selection { display:grid; gap:8px; padding:12px; border-radius:14px; background:#f4f7fa; }
+    .material-upload-file { overflow:hidden; color:#536273; font-size:12px; text-overflow:ellipsis; white-space:nowrap; }
+    .material-upload-submit { margin-top:2px; }
     .static-row { min-height: 58px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #edf1f5; background: var(--white); }
     .static-row:last-child { border-bottom: 0; }
     .static-row-left { min-width: 0; display: flex; align-items: center; gap: 10px; flex: 1; }
@@ -410,6 +428,12 @@
     .report-button { min-height: 32px; padding: 0 12px; border: 1px solid #dce5f2; border-radius: 999px; background: #fff; color: #2f80ed; font-size: 12px; font-weight: 700; }
     .report-button:disabled { color: #a0a5ad; background: #f8fafc; }
     .schedule-empty { padding: 26px 16px; border-radius: 16px; background: #fff; color: #8f969f; text-align: center; font-size: 13px; }
+    .schedule-empty-guided { min-height: 120px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; }
+    .schedule-empty-guided p { margin:0; }
+    .schedule-empty-guided-icon { width:44px; height:44px; display:grid; place-items:center; border-radius:14px; color:#2f80ed; background:#eaf3ff; }
+    .schedule-empty-guided-icon svg { width:25px; height:25px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .schedule-other-booked-list { display:grid; gap:14px; }
+    .course-other-booked-note { margin:0; color:#8793a1; font-size:11px; line-height:1.4; }
     .history-list { padding-top: 20px; }
     .history-filter-inner { min-height: 100%; padding: 0 14px 28px; }
     .history-filter-header { margin-bottom: 14px; }
@@ -648,6 +672,7 @@
     .find-summary-row-disabled small { color: #a0a9b3; font-size: 10px; font-weight: 600; }
     .find-textbook-list { overflow: hidden; margin-top: 12px; border-top: 1px solid #edf1f4; background: #fff; }
     .find-textbook-option { width: 100%; min-height: 60px; padding: 10px 2px; display: flex; align-items: center; gap: 10px; border: 0; border-bottom: 1px solid #edf1f4; color: #172027; background: #fff; font-size: 13px; text-align: left; }
+    .find-textbook-option .find-choice-icon { width: 36px; height: 36px; flex: 0 0 36px; border-radius: 11px; font-size: 15px; font-weight: 900; }
     .find-textbook-radio { width: 26px; height: 26px; flex: 0 0 26px; display: grid; place-items: center; border: 1px solid #d8dee5; border-radius: 50%; color: #fff; background: #f7f8f9; font-size: 15px; font-weight: 900; }
     .find-textbook-option.active .find-textbook-radio { border-color: #ffd84d; color: #172027; background: #ffd84d; }
     .find-textbook-name { min-width: 0; flex: 1; line-height: 1.35; }
@@ -1032,6 +1057,7 @@
     .request-reminder { margin-top: 16px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; border: 1px solid #f1d879; border-radius: 16px; color: #725500; background: #fff3c9; font-size: 12px; line-height: 1.6; text-align: right; }
     .request-reminder-mark { color: #2f80ed; font-size: 28px; font-weight: 900; }
     .request-primary { color: #fff; background: #2f80ed; }
+    #teacherFeedbackSubmitButton:disabled, button[data-request-action="confirm-cancel-request"]:disabled { color: #8c96a0; background: #e6e9ed; cursor: not-allowed; }
     .request-action-list { gap: 0; }
     .request-action { min-height: 61px; padding: 0 6px; border: 0; border-radius: 0; background: transparent; text-align: right; font-size: 17px; font-weight: 600; }
     .request-action + .request-action { border-top: 1px solid #eee9e7; }
@@ -1053,9 +1079,10 @@
     .teacher-profile-avatar { width: 78px; height: 78px; margin: 0 auto 12px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #2f80ed; font-size: 30px; font-weight: 900; }
     .teacher-profile-hero h3 { margin: 0; color: #172027; font-size: 23px; line-height: 1.3; }
     .teacher-profile-hero p { margin: 5px 0 0; color: #8c96a0; font-size: 13px; }
-    .teacher-feedback-category-list { display: grid; gap: 10px; margin-top: 18px; }
-    .teacher-feedback-category { width: 100%; min-height: 58px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; border: 1px solid #e4e9ee; border-radius: 15px; color: #172027; background: #fff; text-align: right; font-size: 15px; font-weight: 800; }
-    .teacher-feedback-category span:last-child { color: #9aa3ac; font-size: 21px; font-weight: 400; }
+    .teacher-feedback-form { padding: 18px 0 30px; }
+    .teacher-feedback-label { display: block; margin: 0 0 8px; color: #172027; font-size: 15px; font-weight: 800; text-align: right; }
+    #teacherFeedbackInput { width: 100%; min-height: 132px; padding: 13px 14px; border: 1px solid #dfe4ea; border-radius: 14px; color: #20252b; background: #fff; font: inherit; line-height: 1.6; resize: vertical; }
+    .teacher-feedback-counter { margin: 6px 0 16px; color: #8c96a0; font-size: 12px; text-align: left; }
     .teacher-course-list { display: grid; gap: 10px; }
     .teacher-course-card { padding: 14px; border: 1px solid #e4e9ee; border-radius: 16px; background: #fff; box-shadow: 0 3px 12px rgba(15,23,42,.04); }
     .teacher-course-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -1107,18 +1134,12 @@
     .support-message.user { margin-right: auto; color: #fff; background: #2f80ed; }
     .support-form-card { margin-top: 12px; padding: 14px; border: 1px solid #eee; border-radius: 17px; background: #fff; }
     .support-form-card .request-choice { min-height: 54px; border-radius: 11px; }
-    .request-cancel-reason-list { display: grid; gap: 10px; margin-top: 14px; }
     .request-cancel-reason-intro { margin-top: 18px; }
     .request-cancel-reason-intro h3 { margin: 0; color: #20252b; font-size: 20px; font-weight: 800; }
     .request-cancel-reason-intro p { margin: 5px 0 0; color: #9aa0a6; font-size: 13px; line-height: 1.5; }
-    .request-cancel-reason-card { width: 100%; min-height: 80px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; border: 1px solid #edf0f2; border-radius: 16px; color: #20252b; background: #fff; direction: ltr; text-align: left; box-shadow: 0 3px 12px rgba(20, 35, 50, .04); }
-    .request-cancel-reason-card.active { border-color: #2f80ed; background: #f5f9ff; }
-    .request-cancel-reason-mark { width: 24px; height: 24px; flex: 0 0 24px; display: grid; place-items: center; border: 1px solid #d8dde3; border-radius: 50%; color: transparent; background: #fff; font-size: 14px; font-weight: 800; }
-    .request-cancel-reason-card.active .request-cancel-reason-mark { border-color: #2f80ed; color: #fff; background: #2f80ed; }
-    .request-cancel-reason-copy { flex: 1; font-size: 16px; font-weight: 700; text-align: left; }
+    #requestCancelReasonInput { width: 100%; min-height: 132px; margin-top: 14px; padding: 13px 14px; border: 1px solid #dfe4ea; border-radius: 14px; color: #20252b; background: #fff; font: inherit; line-height: 1.6; resize: vertical; }
+    .request-cancel-reason-counter { margin: 6px 2px 0; color: #8a929b; font-size: 12px; text-align: right; }
     .request-cancel-note-label { display: block; margin: 10px 0 7px; color: #374151; font-size: 13px; font-weight: 700; }
-    #requestCancelNoteInput { width: 100%; min-height: 112px; padding: 12px; border: 1px solid #dfe4ea; border-radius: 12px; color: #20252b; background: #fff; font: inherit; resize: vertical; }
-    .request-cancel-note-copy { margin: 8px 0 0; color: #6b7280; font-size: 13px; line-height: 1.6; }
     .support-quick-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .support-quick-actions .request-choice { width: auto; min-height: 38px; border-radius: 999px; }
     .request-info-page { margin: -8px -18px 0; padding: 5px 18px 24px; background: #fbf8f7; }
@@ -1246,6 +1267,7 @@
     .backdrop { position: fixed; inset: 0; z-index: 10; display: none; align-items: flex-end; justify-content: center; background: rgba(9, 44, 36, .5); }
     .backdrop.open { display: flex; }
     .request-cancel-confirm-backdrop { position: absolute; inset: 0; z-index: 30; align-items: center; padding: 18px; background: rgba(20, 27, 37, .48); }
+    .course-cancel-confirm-backdrop { z-index: 32; }
     .teacher-feedback-backdrop { z-index: 31; }
     .request-cancel-confirm-sheet { width: min(100%, 340px); max-height: none; padding: 20px 18px 18px; border-radius: 18px; }
     .teacher-feedback-sheet { width: min(100%, 360px); max-height: 88%; padding: 20px 18px 18px; border-radius: 18px; }
@@ -1720,15 +1742,7 @@
         <section class="sheet request-cancel-confirm-sheet">
           <div class="sheet-header"><div><h2 id="requestCancelConfirmTitle">是否结束与当前老师的请求</h2></div><button class="close-button" type="button" aria-label="取消并关闭弹窗" data-request-action="cancel-confirm-dismiss">×</button></div>
           <p class="request-cancel-confirm-copy" id="requestCancelImpactCopy" hidden></p>
-          <label id="requestCancelNoteField" hidden><span class="request-cancel-note-label">补充说明</span><textarea id="requestCancelNoteInput" aria-label="补充说明"></textarea></label>
           <div class="sheet-footer"><button class="secondary" type="button" data-request-action="cancel-confirm-dismiss">取消</button><button class="primary" type="button" data-request-action="cancel-confirm-proceed">确认</button></div>
-        </section>
-      </div>
-      <div class="backdrop request-cancel-confirm-backdrop teacher-feedback-backdrop" id="teacherFeedbackInputModal" role="dialog" aria-modal="true" aria-labelledby="teacherFeedbackInputTitle" aria-hidden="true">
-        <section class="sheet teacher-feedback-sheet">
-          <div class="sheet-header"><h2 id="teacherFeedbackInputTitle">反馈问题</h2><button class="close-button" type="button" aria-label="关闭弹窗" data-feedback-action="close">×</button></div>
-          <label class="teacher-feedback-field"><span>反馈问题内容</span><textarea id="teacherFeedbackInput" aria-label="反馈问题内容"></textarea></label>
-          <div class="sheet-footer"><button class="secondary" type="button" data-feedback-action="close">取消</button><button class="primary" type="button" id="teacherFeedbackSubmitButton" data-feedback-action="submit" disabled>提交</button></div>
         </section>
       </div>
     </section>
@@ -1806,6 +1820,50 @@
           </div>
         </div>
         <div class="static-panel" id="courseDetailBody"></div>
+      </div>
+      <div class="backdrop request-cancel-confirm-backdrop course-cancel-confirm-backdrop" id="courseCancelConfirmModal" role="dialog" aria-modal="true" aria-labelledby="courseCancelConfirmTitle" aria-hidden="true">
+        <section class="sheet request-cancel-confirm-sheet">
+          <div class="sheet-header"><div><h2 id="courseCancelConfirmTitle">您确认要取消课程吗？</h2></div></div>
+          <div class="sheet-footer"><button class="secondary" type="button" data-course-cancel-action="dismiss">取消</button><button class="primary" type="button" data-course-cancel-action="confirm">确认</button></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="static-page" id="scheduleTextbookPage" aria-labelledby="scheduleTextbookTitle" aria-hidden="true">
+      <div class="static-page-inner">
+        <div class="static-page-top">
+          <button class="static-page-back" type="button" id="closeScheduleTextbookPageButton" aria-label="返回">‹</button>
+          <div style="flex:1; min-width:0;"><h2 class="static-page-title" id="scheduleTextbookTitle">修改教材</h2></div>
+        </div>
+        <div class="static-panel" id="scheduleTextbookBody"></div>
+      </div>
+    </section>
+
+    <section class="static-page" id="scheduleSelfTextbookPage" aria-labelledby="scheduleSelfTextbookTitle" aria-hidden="true">
+      <div class="static-page-inner">
+        <div class="static-page-top">
+          <button class="static-page-back" type="button" id="closeScheduleSelfTextbookPageButton" aria-label="返回">‹</button>
+          <div style="flex:1; min-width:0;"><h2 class="static-page-title" id="scheduleSelfTextbookTitle">上传教材</h2></div>
+        </div>
+        <div class="static-panel" id="scheduleSelfTextbookBody">
+          <div class="material-upload-page">
+            <div class="material-upload-context" id="materialUploadContext"></div>
+            <button class="material-upload-option" type="button" data-material-source="images">
+              <span class="material-upload-icon" aria-hidden="true">▧</span>
+              <span class="material-upload-copy"><strong>上传图片</strong><small>支持最多20张图片</small></span>
+              <span class="material-upload-chevron" aria-hidden="true">›</span>
+            </button>
+            <button class="material-upload-option" type="button" data-material-source="pdf">
+              <span class="material-upload-icon" aria-hidden="true">▤</span>
+              <span class="material-upload-copy"><strong>上传文件</strong><small>仅支持 PDF 文件，最多 1 个</small></span>
+              <span class="material-upload-chevron" aria-hidden="true">›</span>
+            </button>
+            <input id="materialImageInput" type="file" accept="image/*" multiple hidden>
+            <input id="materialPdfInput" type="file" accept="application/pdf,.pdf" hidden>
+            <div id="materialUploadSelection" class="material-upload-selection" hidden></div>
+            <button id="materialUploadSubmit" class="request-primary material-upload-submit" type="button" data-material-action="submit" hidden>上传</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1974,10 +2032,16 @@
     let scheduleHistoryFilterDraft = { ...scheduleHistoryFilters };
     let scheduleHistoryFilterModalField = 'teacher';
     let scheduleCalendarExpanded = false;
+    let scheduleDemoEmptyState = false;
     let scheduleSelectedDate = '2026-09-03';
     let scheduleBaseMonth = new Date(2026, 8, 1);
     let activeReportCourseId = null;
+    // P7.7 用户课程报告链接待业务方提供；收到后填入正式 URL。
+    const userCourseReportUrl = '';
     let activeCourseDetailId = null;
+    let scheduleTextbookStep = 'level1';
+    let scheduleTextbookLevel1 = '';
+    let scheduleTextbookGrade = '';
     let activeFaheemRequestId = 2;
     let faheemRequestDisplay = 'all';
     let faheemRequestSubpageMode = 'detail';
@@ -1986,9 +2050,7 @@
     let faheemRequestFilterStatus = 'all';
     let faheemRequestFilterQuery = '';
     let faheemRequestSort = 'newest';
-    let faheemRequestCancelReason = '暂时不需要老师';
-    let faheemRequestCancelNote = '';
-    let faheemRequestCancelConfirmStage = 'reason';
+    let faheemRequestCancelReason = '';
     let faheemChatIntroSeen = new Set(JSON.parse(localStorage.getItem('academy-faheem-chat-intro-seen-v1') || '[]'));
     let faheemFindView = localStorage.getItem('academy-faheem-find-view-v1') || 'home';
     if (faheemFindView === 'success') faheemFindView = 'home';
@@ -2062,6 +2124,7 @@
     const scheduleHistoryFilterPage = document.getElementById('scheduleHistoryFilterPage');
     const reportPage = document.getElementById('reportPage');
     const courseDetailPage = document.getElementById('courseDetailPage');
+    const courseCancelConfirmModal = document.getElementById('courseCancelConfirmModal');
     const faheemFindPage = document.getElementById('faheemFindPage');
     const faheemFindBody = document.getElementById('faheemFindBody');
     const faheemRequestPage = document.getElementById('faheemRequestPage');
@@ -2073,8 +2136,7 @@
     const usageList = document.getElementById('usageList');
     const logoutModal = document.getElementById('logoutModal');
     const requestCancelConfirmModal = document.getElementById('requestCancelConfirmModal');
-    const teacherFeedbackInputModal = document.getElementById('teacherFeedbackInputModal');
-    let teacherFeedbackType = '';
+    const teacherFeedbackType = '反馈问题';
     let teacherFeedbackReturnMode = 'detail';
     let teacherFeedbackRecords = JSON.parse(localStorage.getItem('academy-faheem-feedback-records-v1') || '[]');
     const trialSupportPage = document.getElementById('trialSupportPage');
@@ -2096,6 +2158,16 @@
     const scheduleHistoryFilterChoiceList = document.getElementById('scheduleHistoryFilterChoiceList');
     const reportBody = document.getElementById('reportBody');
     const courseDetailBody = document.getElementById('courseDetailBody');
+    const scheduleTextbookPage = document.getElementById('scheduleTextbookPage');
+    const scheduleTextbookBody = document.getElementById('scheduleTextbookBody');
+    const scheduleSelfTextbookPage = document.getElementById('scheduleSelfTextbookPage');
+    const materialImageInput = document.getElementById('materialImageInput');
+    const materialPdfInput = document.getElementById('materialPdfInput');
+    const materialUploadSelection = document.getElementById('materialUploadSelection');
+    const materialUploadSubmit = document.getElementById('materialUploadSubmit');
+    let selectedMaterialFiles = [];
+    let selectedMaterialSource = '';
+    let pendingCourseCancelId = null;
     const toast = document.getElementById('toast');
     const demoStateMeta = document.getElementById('demoStateMeta');
     const demoGroups = {
@@ -2216,6 +2288,8 @@
       scheduleClassroomPage.classList.toggle('open', currentPage === 'schedule-classroom');
       reportPage.classList.toggle('open', pageStack[pageStack.length - 1] === 'report');
       courseDetailPage.classList.toggle('open', pageStack[pageStack.length - 1] === 'course-detail');
+      scheduleTextbookPage.classList.toggle('open', currentPage === 'schedule-textbook');
+      scheduleSelfTextbookPage.classList.toggle('open', currentPage === 'schedule-self-textbook');
       faheemFindPage.classList.toggle('open', currentPage === 'faheem-find');
       faheemRequestPage.classList.toggle('open', currentPage === 'faheem-requests');
       faheemRequestSubpage.classList.toggle('open', currentPage === 'faheem-request-subpage');
@@ -2235,6 +2309,8 @@
       scheduleClassroomPage.setAttribute('aria-hidden', currentPage === 'schedule-classroom' ? 'false' : 'true');
       reportPage.setAttribute('aria-hidden', pageStack[pageStack.length - 1] === 'report' ? 'false' : 'true');
       courseDetailPage.setAttribute('aria-hidden', pageStack[pageStack.length - 1] === 'course-detail' ? 'false' : 'true');
+      scheduleTextbookPage.setAttribute('aria-hidden', currentPage === 'schedule-textbook' ? 'false' : 'true');
+      scheduleSelfTextbookPage.setAttribute('aria-hidden', currentPage === 'schedule-self-textbook' ? 'false' : 'true');
       faheemFindPage.setAttribute('aria-hidden', currentPage === 'faheem-find' ? 'false' : 'true');
       faheemRequestPage.setAttribute('aria-hidden', currentPage === 'faheem-requests' ? 'false' : 'true');
       faheemRequestSubpage.setAttribute('aria-hidden', currentPage === 'faheem-request-subpage' ? 'false' : 'true');
@@ -2288,6 +2364,7 @@
     function openSchedulePage() {
       pageStack = ['schedule'];
       scheduleView = 'pending';
+      scheduleDemoEmptyState = false;
       scheduleCalendarExpanded = false;
       scheduleSelectedDate = '2026-09-03';
       scheduleBaseMonth = new Date(2026, 8, 1);
@@ -2296,10 +2373,13 @@
       renderDemoControls();
     }
     function openReportPage(courseId) {
-      activeReportCourseId = Number(courseId);
-      pageStack = pageStack.includes('course-detail') ? ['schedule', 'course-detail', 'report'] : ['schedule', 'report'];
-      renderReportPage();
-      syncPages();
+      const course = scheduleCourses.find(item => Number(item.id) === Number(courseId));
+      if (!course || !course.courseType.includes('体验')) return;
+      if (!userCourseReportUrl) {
+        showToast('用户课程报告链接待补充。');
+        return;
+      }
+      window.open(userCourseReportUrl, '_blank', 'noopener,noreferrer');
     }
     function closeReportPage() {
       if (pageStack[pageStack.length - 1] === 'report') pageStack.pop();
@@ -2368,6 +2448,17 @@
     function openScheduleDemoPage(pageKey) {
       const course = scheduleCourses.find(item => item.list === 'pending') || scheduleCourses[0];
       if (pageKey === 'pending') openSchedulePage();
+      else if (pageKey === 'pending-empty') {
+        pageStack = ['schedule'];
+        scheduleView = 'pending';
+        scheduleDemoEmptyState = true;
+        scheduleCalendarExpanded = false;
+        scheduleSelectedDate = '2026-09-03';
+        scheduleBaseMonth = new Date(2026, 8, 1);
+        renderSchedulePage();
+        syncPages();
+        renderDemoControls();
+      }
       else if (pageKey === 'history') {
         openSchedulePage();
         scheduleView = 'history';
@@ -2379,6 +2470,19 @@
         setScheduleTeacherEntered(course.id, false);
         openScheduleClassroomPage(course.id);
         renderDemoControls();
+      } else if (pageKey === 'edit-textbook' && course) {
+        openSchedulePage();
+        openCourseDetailPage(course.id);
+        openCourseTextbookEditor(course.id);
+      } else if (pageKey === 'self-textbook' && course) {
+        openSchedulePage();
+        openCourseDetailPage(course.id);
+        openCourseTextbookEditor(course.id);
+        chooseScheduleTextbook('level1', '自己提供教材');
+      } else if (pageKey === 'course-report') {
+        const trialCourse = scheduleCourses.find(item => item.courseType.includes('体验') && item.reportStatus === 'submitted');
+        if (trialCourse) openReportPage(trialCourse.id);
+        else showToast('暂无可查看的体验课报告。');
       }
     }
     function setLoginState(loggedIn) {
@@ -2438,7 +2542,7 @@
         myNav: !pageStack.length || ['student', 'student-form', 'course', 'usage', 'permission', 'account-name', 'policy', 'rating', 'delete-account'].includes(current),
         findCourseNav: (['faheem-find', 'trial-quiz', 'trial-subject', 'trial-time', 'trial-support'].includes(current)) && !(current === 'faheem-find' && faheemFindView === 'textbook' && faheemFindTextbookMode === 'course-detail'),
         scheduleNav: ['faheem-requests', 'faheem-request-subpage'].includes(current),
-        scheduleCalendarNav: ['schedule', 'schedule-history-filter', 'report', 'course-detail', 'schedule-classroom'].includes(current) || (current === 'faheem-find' && faheemFindView === 'textbook' && faheemFindTextbookMode === 'course-detail')
+      scheduleCalendarNav: ['schedule', 'schedule-history-filter', 'report', 'course-detail', 'schedule-classroom', 'schedule-textbook', 'schedule-self-textbook'].includes(current)
       };
       Object.entries(activeMap).forEach(([id, active]) => {
         const item = document.getElementById(id);
@@ -3222,14 +3326,25 @@
       if ((item.textbookImages?.length || item.textbookFiles?.length) && !item.textbookAssetsSentToTeacher) item.textbookAssetsSentToTeacher = true;
     }
     function submitTrialBookingRequest() {
+      const selectedDate = faheemTrialBookingDates().find(item => item.key === faheemTrialDateKey);
+      const selectedSlot = faheemFindTime;
+      const slotStart = selectedDate && /^\d{2}:\d{2}$/.test(selectedSlot)
+        ? new Date(`${selectedDate.key}T${selectedSlot}:00+03:00`)
+        : null;
+      const alreadyBooked = scheduleCourses.some(course => {
+        if (course.status !== '待上课') return false;
+        const normalized = String(course.time || '').replaceAll('/', '-');
+        return normalized.startsWith(selectedDate?.key || '__missing__') && normalized.includes(selectedSlot);
+      });
+      if (!selectedDate?.available.includes(selectedSlot) || !slotStart || slotStart <= new Date() || alreadyBooked) return null;
       const now = new Date();
       const submittedAt = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
       const startAt = trialBookingDateTimeLabel();
       const teacherPreferredName = savePreferredNameForCurrentContext();
       const id = Math.max(0, ...faheemRequests.map(item => Number(item.id) || 0)) + 1;
       const studentName = currentStudent()?.name || 'student';
-      const status = faheemTrialOwnTextbook ? 'accepted' : 'searching';
-      const assignedTeacher = status === 'accepted' ? 'Rochelle Tracy' : '';
+      const status = 'accepted';
+      const assignedTeacher = 'Rochelle Tracy';
       const request = {
         id,
         status,
@@ -3247,10 +3362,11 @@
         teacherPreferredName,
         textbookMode: faheemTrialOwnTextbook ? 'self-selected' : 'recommended',
         teacherNoteImSent: false,
-        teacherAssignmentRule: faheemTrialOwnTextbook ? '自选教材提交后按现有规则直接分配老师' : '课前2分钟分配老师'
+        teacherAssignmentRule: '体验课提交时直接分配老师'
       };
       markBookingNoteSentToTeacher(request);
       faheemRequests.push(request);
+      faheemAcceptedResultState = 'all';
       scheduleCourses.push({
           id: Date.now(),
           list: 'pending',
@@ -3264,7 +3380,7 @@
           textbookMode: faheemTrialOwnTextbook ? 'self-selected' : 'recommended',
           title: `Academy ${faheemFindSubject}体验课`,
           time: startAt.replaceAll('/', '-'),
-          status: '待开始',
+          status: '待上课',
           requestId: id
       });
       activeFaheemRequestId = id;
@@ -3408,8 +3524,7 @@
       activeFaheemRequestId = Number(requestId) || activeFaheemRequestId;
       faheemRequestSubpageMode = mode;
       if (mode === 'cancel') {
-        faheemRequestCancelReason = '暂时不需要老师';
-        faheemRequestCancelNote = '';
+        faheemRequestCancelReason = '';
       }
       pageStack = ['faheem-requests', 'faheem-request-subpage'];
       renderFaheemRequestSubpage();
@@ -3586,6 +3701,7 @@
       return `<section class="accepted-actions"><h3 class="request-panel-title">操作区</h3>
         <button class="accepted-action-button" type="button" data-request-action="view-courses">查看课程</button>
         <button class="accepted-action-button" type="button" data-request-action="closed-chat">查看历史聊天记录</button>
+        <button class="accepted-action-button" type="button" data-request-action="teacher-feedback">反馈问题</button>
       </section>`;
     }
     function renderAcceptedRequest(item) {
@@ -3778,12 +3894,12 @@
       <button class="action-sheet-cancel" type="button" data-request-action="chat">取消</button>`;
     }
     function renderFaheemCancelFlow(item) {
-      const reasons = ['暂时不需要老师', '时间安排有变化', '想更换科目或老师', '其他原因'];
       return `<div class="support-chat">
         <div class="support-head"><div class="request-cancel-teacher-avatar" aria-hidden="true">${escapeHtml((item.teacher || '老师').slice(0, 1))}</div><span class="request-cancel-teacher-copy"><strong>${escapeHtml(item.teacher || '待分配老师')}</strong><span>${escapeHtml(item.stage || '年级待确认')} · ${escapeHtml(item.subject || '学科待确认')}</span></span></div>
-        <div class="request-cancel-reason-intro"><h3>取消原因</h3><p>请告诉我们取消原因</p></div>
-        <section class="request-cancel-reason-list" aria-label="请选择取消原因">${reasons.map(reason => `<button class="request-cancel-reason-card ${reason === faheemRequestCancelReason ? 'active' : ''}" type="button" data-cancel-choice="${escapeHtml(reason)}" aria-pressed="${reason === faheemRequestCancelReason}"><span class="request-cancel-reason-mark">${reason === faheemRequestCancelReason ? '✓' : ''}</span><span class="request-cancel-reason-copy">${escapeHtml(reason)}</span></button>`).join('')}</section>
-        <button class="request-primary" type="button" data-request-action="confirm-cancel-request">确认取消</button>
+        <div class="request-cancel-reason-intro"><h3>请告诉我们取消原因</h3></div>
+        <textarea id="requestCancelReasonInput" aria-label="取消原因（必填）" maxlength="200" placeholder="请输入您取消原因的原因">${escapeHtml(faheemRequestCancelReason)}</textarea>
+        <p class="request-cancel-reason-counter"><span id="requestCancelReasonCount">${faheemRequestCancelReason.length}</span>/200</p>
+        <button class="request-primary" type="button" data-request-action="confirm-cancel-request" ${faheemRequestCancelReason.length ? '' : 'disabled'}>确认取消</button>
       </div>`;
     }
     function unfinishedCoursesForRequest(request) {
@@ -3793,9 +3909,7 @@
         && !['已完成', '已取消'].includes(course.status));
     }
     function openRequestCancelConfirm() {
-      faheemRequestCancelConfirmStage = 'impact';
       document.getElementById('requestCancelConfirmTitle').textContent = '是否结束与当前老师的请求';
-      document.getElementById('requestCancelNoteField').hidden = true;
       const impactCopy = document.getElementById('requestCancelImpactCopy');
       const hasUnfinishedCourses = unfinishedCoursesForRequest(activeFaheemRequest()).length > 0;
       impactCopy.textContent = hasUnfinishedCourses
@@ -3803,16 +3917,6 @@
         : '确认要结束与当前老师的请求？';
       impactCopy.hidden = false;
       document.querySelector('[data-request-action="cancel-confirm-proceed"]').textContent = '确认';
-      openModal(requestCancelConfirmModal);
-      requestCancelConfirmModal.setAttribute('aria-hidden', 'false');
-    }
-    function openRequestCancelSupplement() {
-      faheemRequestCancelConfirmStage = 'supplement';
-      document.getElementById('requestCancelConfirmTitle').textContent = '补充说明';
-      document.getElementById('requestCancelImpactCopy').hidden = true;
-      document.getElementById('requestCancelNoteField').hidden = false;
-      document.getElementById('requestCancelNoteInput').value = faheemRequestCancelNote;
-      document.querySelector('[data-request-action="cancel-confirm-proceed"]').textContent = '确定';
       openModal(requestCancelConfirmModal);
       requestCancelConfirmModal.setAttribute('aria-hidden', 'false');
     }
@@ -3871,24 +3975,10 @@
       return `<div class="teacher-profile-page"><div class="teacher-profile-hero"><div class="teacher-profile-avatar">${escapeHtml((item?.teacher || '师').slice(0, 1))}</div><h3>${escapeHtml(item?.teacher || '老师')}的课程记录</h3><p>${escapeHtml(item?.subject || 'Academy 课程')} · 全部课程</p></div><div class="teacher-course-list">${records.map(record => `<article class="teacher-course-card"><div class="teacher-course-card-head"><strong>${escapeHtml(record.time)}</strong><span class="teacher-course-status ${record.status}">${record.label}</span></div><p>${escapeHtml(record.textbook)}</p>${record.recording ? '<button class="request-secondary" type="button" data-request-action="recordings">查看课程录像</button>' : ''}</article>`).join('')}</div></div>`;
     }
     function renderTeacherFeedback(item) {
-      const categories = ['反馈预约问题', '反馈老师问题', '反馈其他问题'];
       const teacherName = item?.teacher || '待分配老师';
       const studentGrade = item?.stage || item?.grade || '年级待确认';
       const subject = item?.subject || '学科待确认';
-      return `<div class="teacher-profile-page"><div class="teacher-feedback-teacher-head"><div class="request-cancel-teacher-avatar" aria-hidden="true">${escapeHtml(teacherName.slice(0, 1))}</div><span class="request-cancel-teacher-copy"><strong>${escapeHtml(teacherName)}</strong><span>${escapeHtml(studentGrade)} · ${escapeHtml(subject)}</span></span></div><div class="teacher-feedback-category-list">${categories.map(category => `<button class="teacher-feedback-category" type="button" data-feedback-type="${escapeHtml(category)}"><span>${escapeHtml(category)}</span><span>›</span></button>`).join('')}</div></div>`;
-    }
-    function openTeacherFeedbackInput(type) {
-      teacherFeedbackType = type;
-      document.getElementById('teacherFeedbackInputTitle').textContent = type;
-      document.getElementById('teacherFeedbackInput').value = '';
-      document.getElementById('teacherFeedbackSubmitButton').disabled = true;
-      teacherFeedbackInputModal.setAttribute('aria-hidden', 'false');
-      openModal(teacherFeedbackInputModal);
-    }
-    function closeTeacherFeedbackInput() {
-      closeModal(teacherFeedbackInputModal);
-      teacherFeedbackInputModal.setAttribute('aria-hidden', 'true');
-      teacherFeedbackType = '';
+      return `<div class="teacher-profile-page"><div class="teacher-feedback-teacher-head"><div class="request-cancel-teacher-avatar" aria-hidden="true">${escapeHtml(teacherName.slice(0, 1))}</div><span class="request-cancel-teacher-copy"><strong>${escapeHtml(teacherName)}</strong><span>${escapeHtml(studentGrade)} · ${escapeHtml(subject)}</span></span></div><div class="teacher-feedback-form"><label class="teacher-feedback-label" for="teacherFeedbackInput">请输入您要反馈的问题</label><textarea id="teacherFeedbackInput" aria-label="请输入您要反馈的问题" aria-required="true" required maxlength="200" placeholder="请输入您要反馈的问题，您的意见对我们来说非常重要。"></textarea><p class="teacher-feedback-counter"><span id="teacherFeedbackInputCount">0</span>/200</p><button class="request-primary" type="button" id="teacherFeedbackSubmitButton" data-feedback-action="submit" disabled>提交</button></div></div>`;
     }
     function renderFaheemRequestSubpage() {
       const item = activeFaheemRequest();
@@ -4255,7 +4345,7 @@
     function renderScheduleCalendar() {
       const todayKey = '2026-09-03';
       const courseDates = new Map();
-      scheduleCourses.filter(course => course.list === 'pending').forEach(course => {
+      (scheduleDemoEmptyState ? [] : scheduleCourses.filter(course => course.list === 'pending')).forEach(course => {
         const key = course.time.slice(0, 10);
         courseDates.set(key, [...(courseDates.get(key) || []), course.courseType]);
       });
@@ -4290,7 +4380,7 @@
             <div class="course-card-time"><strong>${dateInfo.time}</strong><span>${dateInfo.date}</span><button class="course-detail-arrow" type="button" data-open-detail="${course.id}" aria-label="查看课程详情">›</button></div>
             <div class="course-card-copy">
               <h3 class="course-card-title">${course.title}</h3>
-          <div class="course-card-meta">${course.subject} · ${course.stage} · ${course.grade}${course.recurringLabel ? ` · ${course.recurringLabel}` : ''}</div>
+          <div class="course-card-meta">${course.subject} · ${course.grade}</div>
               ${teacherLine}
             </div>
           </div>
@@ -4329,13 +4419,162 @@
         return;
       }
       activeCourseDetailId = course.id;
-      bookingMode = 'paid';
-      persistBookingMode();
-      faheemFindTextbook = courseTextbook(course);
-      faheemFindTextbookDraft = faheemFindTextbook;
-      faheemFindTextbookMode = 'course-detail';
-      faheemFindTextbookLessonIndex = -1;
-      openFaheemFind('textbook');
+      scheduleTextbookStep = 'level1';
+      scheduleTextbookLevel1 = '';
+      scheduleTextbookGrade = '';
+      pageStack = ['schedule', 'course-detail', 'schedule-textbook'];
+      renderScheduleTextbookPage();
+      syncPages();
+      renderDemoControls();
+    }
+    function renderScheduleTextbookPage() {
+      const course = scheduleCourses.find(item => item.id === activeCourseDetailId);
+      if (!course) {
+        scheduleTextbookBody.innerHTML = '<div class="schedule-empty">暂无可修改的课程教材</div>';
+        return;
+      }
+      const grades = trialStageGrades[course.stage] || [];
+      let title = '选择教材';
+      let options = [];
+      if (scheduleTextbookStep === 'level1') {
+        title = '选择教材';
+        options = [['基础课', 'A'], ['随校课', 'B'], ['自己提供教材', 'C']].map(([value, icon]) => `<button class="find-textbook-option" type="button" data-schedule-textbook="level1" data-value="${escapeHtml(value)}"><span class="find-choice-icon" aria-hidden="true">${icon}</span><span class="find-textbook-name">${escapeHtml(value)}</span><span class="find-textbook-chevron">›</span></button>`).join('');
+      } else if (scheduleTextbookStep === 'level2') {
+        title = scheduleTextbookLevel1;
+        options = grades.map(value => `<button class="find-textbook-option" type="button" data-schedule-textbook="level2" data-value="${escapeHtml(value)}"><span class="find-textbook-name">${escapeHtml(value)}</span><span class="find-textbook-chevron">›</span></button>`).join('');
+      } else {
+        title = `${scheduleTextbookLevel1} · ${scheduleTextbookGrade}`;
+        options = ['第一课', '第二课', '第三课'].map(value => `<button class="find-textbook-option" type="button" data-schedule-textbook="lesson" data-value="${escapeHtml(value)}"><span class="find-textbook-name">${escapeHtml(value)}</span></button>`).join('');
+      }
+      document.getElementById('scheduleTextbookTitle').textContent = title;
+      scheduleTextbookBody.innerHTML = `<div class="find-flow-head"><h3 class="find-flow-title">${escapeHtml(title)}</h3><p class="paid-tutorial-subtitle">${escapeHtml(course.subject)} · ${escapeHtml(course.grade)}</p></div><div class="find-textbook-list">${options}</div>`;
+    }
+    function closeScheduleTextbookPage() {
+      if (pageStack.at(-1) !== 'schedule-textbook') return;
+      if (scheduleTextbookStep === 'lesson') scheduleTextbookStep = 'level2';
+      else if (scheduleTextbookStep === 'level2') scheduleTextbookStep = 'level1';
+      else {
+        pageStack = ['schedule', 'course-detail'];
+        renderCourseDetailPage();
+        syncPages();
+        renderDemoControls();
+        return;
+      }
+      renderScheduleTextbookPage();
+      syncPages();
+      renderDemoControls();
+    }
+    function closeScheduleSelfTextbookPage() {
+      if (pageStack.at(-1) !== 'schedule-self-textbook') return;
+      if (pageStack.at(-2) === 'schedule-textbook') {
+        pageStack = ['schedule', 'course-detail', 'schedule-textbook'];
+        scheduleTextbookStep = 'level1';
+        renderScheduleTextbookPage();
+      } else {
+        pageStack = ['schedule', 'course-detail'];
+        renderCourseDetailPage();
+      }
+      syncPages();
+      renderDemoControls();
+    }
+    function openScheduleMaterialUploadPage(courseId, fromTextbookEditor = false) {
+      activeCourseDetailId = courseId;
+      pageStack = fromTextbookEditor
+        ? ['schedule', 'course-detail', 'schedule-textbook', 'schedule-self-textbook']
+        : ['schedule', 'course-detail', 'schedule-self-textbook'];
+      selectedMaterialFiles = [];
+      selectedMaterialSource = '';
+      renderScheduleSelfTextbookPage();
+      syncPages();
+      renderDemoControls();
+    }
+    function renderScheduleSelfTextbookPage() {
+      const course = scheduleCourses.find(item => item.id === activeCourseDetailId) || scheduleCourses.find(item => item.list === 'pending') || scheduleCourses[0];
+      const context = document.getElementById('materialUploadContext');
+      const teacher = course?.teacher || '本节课老师';
+      const dateInfo = course?.time ? formatCourseDate(course.time) : null;
+      const courseTime = dateInfo ? `${dateInfo.date} ${dateInfo.time}${course?.endTime ? `–${course.endTime}` : ''}` : '待确认';
+      const teacherInitial = [...teacher][0] || 'T';
+      context.innerHTML = `<div class="material-upload-time"><small>上课时间</small><strong>${escapeHtml(courseTime)}</strong></div><div class="material-upload-teacher"><span class="material-upload-avatar" aria-hidden="true">${escapeHtml(teacherInitial)}</span><div class="material-upload-teacher-copy"><strong>${escapeHtml(teacher)}</strong><span>${escapeHtml(course?.subject || '')}${course?.grade ? ` · ${escapeHtml(course.grade)}` : ''}</span></div></div>`;
+      materialUploadSelection.hidden = selectedMaterialFiles.length === 0;
+      materialUploadSubmit.hidden = selectedMaterialFiles.length === 0;
+      if (selectedMaterialFiles.length) {
+        materialUploadSelection.innerHTML = selectedMaterialFiles.map(file => `<span class="material-upload-file">${escapeHtml(file.name)}</span>`).join('');
+        materialUploadSubmit.textContent = selectedMaterialSource === 'images' ? '上传图片' : '上传';
+      } else {
+        materialUploadSelection.innerHTML = '';
+      }
+    }
+    function selectMaterialFiles(source) {
+      selectedMaterialSource = source;
+      selectedMaterialFiles = [];
+      materialUploadSelection.hidden = true;
+      materialUploadSubmit.hidden = true;
+      const picker = source === 'images' ? materialImageInput : materialPdfInput;
+      picker.value = '';
+      picker.click();
+    }
+    function handleMaterialFiles(source, files) {
+      const chosen = [...files];
+      if (!chosen.length) return;
+      if (source === 'images') {
+        if (chosen.length > 20) {
+          showToast('最多上传20张图片');
+          return;
+        }
+        if (chosen.some(file => !file.type.startsWith('image/'))) {
+          showToast('请选择图片文件');
+          return;
+        }
+      } else {
+        if (chosen.length !== 1 || chosen.some(file => file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf'))) {
+          showToast('仅支持上传1个PDF文件');
+          return;
+        }
+      }
+      selectedMaterialSource = source;
+      selectedMaterialFiles = chosen;
+      renderScheduleSelfTextbookPage();
+    }
+    function submitMaterialUpload() {
+      if (!selectedMaterialFiles.length) return;
+      selectedMaterialFiles = [];
+      selectedMaterialSource = '';
+      pageStack = ['schedule', 'course-detail'];
+      renderCourseDetailPage();
+      syncPages();
+      renderDemoControls();
+      showToast('教材上传成功。');
+    }
+    function chooseScheduleTextbook(target, value) {
+      const course = scheduleCourses.find(item => item.id === activeCourseDetailId);
+      if (!course) return;
+      if (target === 'level1') {
+        if (value === '自己提供教材') {
+          openScheduleMaterialUploadPage(course.id, true);
+          return;
+        }
+        scheduleTextbookLevel1 = value;
+        scheduleTextbookStep = 'level2';
+      } else if (target === 'level2') {
+        scheduleTextbookGrade = value;
+        scheduleTextbookStep = 'lesson';
+      } else {
+        course.textbookLevel1 = scheduleTextbookLevel1;
+        course.textbookLevel2 = scheduleTextbookGrade;
+        course.textbookLevel3 = value;
+        course.title = value;
+        course.textbook = [scheduleTextbookLevel1, scheduleTextbookGrade, value].join(' / ');
+        pageStack = ['schedule', 'course-detail'];
+        renderCourseDetailPage();
+        syncPages();
+        renderDemoControls();
+        showToast('教材修改成功。');
+        return;
+      }
+      renderScheduleTextbookPage();
+      syncPages();
+      renderDemoControls();
     }
     function renderCourseDetailPage() {
       const course = scheduleCourses.find(item => item.id === activeCourseDetailId);
@@ -4353,7 +4592,7 @@
         `<button class="request-secondary" type="button" data-course-action="upload-textbook" data-course-id="${course.id}">上传教材</button>`,
         course.list === 'pending' ? `<button class="request-primary" type="button" data-course-action="enter" data-course-id="${course.id}">进入教室</button>` : '',
         course.list === 'pending' ? `<button class="request-secondary" type="button" data-course-action="cancel" data-course-id="${course.id}">取消课程</button>` : '',
-        course.reportStatus === 'submitted' ? `<button class="request-secondary" type="button" data-open-report="${course.id}">查看报告</button>` : '',
+        course.courseType.includes('体验') && course.reportStatus === 'submitted' ? `<button class="request-secondary" type="button" data-open-report="${course.id}">查看报告</button>` : '',
         course.replayAvailable ? `<button class="request-secondary" type="button" data-toast="课程回放入口（原型演示）">查看课程回放</button>` : ''
       ].filter(Boolean).join('');
       document.getElementById('courseDetailTitle').textContent = '课程详情';
@@ -4373,9 +4612,45 @@
         </section>
       `;
     }
+    function openCourseCancelConfirm(courseId) {
+      pendingCourseCancelId = Number(courseId);
+      openModal(courseCancelConfirmModal);
+      courseCancelConfirmModal.setAttribute('aria-hidden', 'false');
+    }
+    function closeCourseCancelConfirm() {
+      closeModal(courseCancelConfirmModal);
+      courseCancelConfirmModal.setAttribute('aria-hidden', 'true');
+      pendingCourseCancelId = null;
+    }
+    function confirmCourseCancellation() {
+      const course = scheduleCourses.find(item => Number(item.id) === Number(pendingCourseCancelId));
+      closeCourseCancelConfirm();
+      if (!course || course.list !== 'pending') return;
+      course.status = '已取消';
+      course.list = 'history';
+      scheduleView = 'pending';
+      pageStack = ['schedule'];
+      renderSchedulePage();
+      syncPages();
+      renderDemoControls();
+      showToast('课程已取消。');
+    }
     function renderScheduleCourses() {
-      const pendingCourses = scheduleCourses.filter(course => course.list === 'pending' && (!scheduleSelectedDate || course.time.startsWith(scheduleSelectedDate)));
-      pendingCourseList.innerHTML = pendingCourses.length ? pendingCourses.map(renderCourseCard).join('') : '<div class="schedule-empty">当天暂无待上课程</div>';
+      const pendingCourses = scheduleDemoEmptyState ? [] : scheduleCourses.filter(course => course.list === 'pending' && (!scheduleSelectedDate || course.time.startsWith(scheduleSelectedDate)));
+      if (pendingCourses.length) {
+        const todayUpcomingSamples = !scheduleDemoEmptyState && scheduleSelectedDate === '2026-09-03'
+          ? scheduleCourses.filter(course => course.list === 'pending' && course.time.slice(0, 10) > scheduleSelectedDate).sort((a, b) => a.time.localeCompare(b.time)).slice(0, 2)
+          : [];
+        pendingCourseList.innerHTML = `${pendingCourses.map(course => renderCourseCard(course)).join('')}${todayUpcomingSamples.length ? `<section class="schedule-other-booked-list"><p class="course-other-booked-note">其他已约课程</p>${todayUpcomingSamples.map(renderCourseCard).join('')}</section>` : ''}`;
+      } else {
+        const referenceDate = scheduleSelectedDate || dateKey(new Date());
+        const otherBookedCourses = scheduleDemoEmptyState ? [] : scheduleCourses
+          .filter(course => course.list === 'pending' && course.time.slice(0, 10) > referenceDate)
+          .sort((a, b) => a.time.localeCompare(b.time));
+        pendingCourseList.innerHTML = otherBookedCourses.length
+          ? `<section class="schedule-other-booked-list"><p class="course-other-booked-note">其他已约课程</p>${otherBookedCourses.map(renderCourseCard).join('')}</section>`
+          : '<div class="schedule-empty schedule-empty-guided"><span class="schedule-empty-guided-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"></rect><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9h17M12 12.5v5M9.5 15h5"></path></svg></span><p>当天暂无课程</p></div>';
+      }
       const allHistoryCourses = scheduleCourses.filter(course => course.list === 'history');
       const historyCourses = allHistoryCourses
         .filter(course => ['subject', 'teacher', 'grade', 'status'].every(key => !scheduleHistoryFilters[key] || course[key] === scheduleHistoryFilters[key]))
@@ -4718,14 +4993,16 @@
         { key: 'teacher-booking-mode', pageNo: 'P5.13', label: '老师入口 · 选择上课方式', active: pageStack.at(-1) === 'faheem-find' && faheemFindView === 'teacher-booking-mode', hint: '选择一周或四周，查看已选安排' },
         { key: 'teacher-booking-confirm', pageNo: 'P5.14', label: '老师入口 · 确认上课信息', active: pageStack.at(-1) === 'faheem-find' && faheemFindView === 'teacher-booking-confirm', hint: '确认当前老师和上课时间' }
       ];
-      const schedulePageOptions = [
-        { key: 'edit-textbook', label: '修改教材页', active: pageStack.at(-1) === 'faheem-find' && faheemFindView === 'textbook' && faheemFindTextbookMode === 'course-detail', hint: '从我的日程 → 课程详情 → 修改教材进入' }
-      ];
+      const schedulePageOptions = [];
       const schedulePageFlowOptions = [
         { key: 'pending', pageNo: 'P7.1', label: '我的日程 · 待上课程', active: pageStack.at(-1) === 'schedule' && scheduleView === 'pending', hint: '当前课程日历与待上课程列表' },
+        { key: 'pending-empty', pageNo: 'P7.1.1', label: '我的课程 · 无课程', active: pageStack.at(-1) === 'schedule' && scheduleView === 'pending' && scheduleDemoEmptyState, hint: '展示无待上课程状态' },
         { key: 'history', pageNo: 'P7.2', label: '历史课程', active: pageStack.at(-1) === 'schedule' && scheduleView === 'history', hint: '查看已完成的历史课程' },
         { key: 'detail', pageNo: 'P7.3', label: '查看详情', active: pageStack.at(-1) === 'course-detail', hint: '从待上课程或历史课程卡片查看' },
-        { key: 'classroom', pageNo: 'P7.4', label: '进入教室', active: pageStack.at(-1) === 'schedule-classroom', hint: '重置老师入课状态并打开等待老师页面' }
+        { key: 'classroom', pageNo: 'P7.4', label: '进入教室', active: pageStack.at(-1) === 'schedule-classroom', hint: '重置老师入课状态并打开等待老师页面' },
+        { key: 'edit-textbook', pageNo: 'P7.5', label: '修改教材', active: pageStack.at(-1) === 'schedule-textbook', hint: '从 P7.3 课程详情进入；依次选择教材、年级和课程' },
+        { key: 'self-textbook', pageNo: 'P7.6', label: '上传教材', active: pageStack.at(-1) === 'schedule-self-textbook', hint: '选择图片或 PDF 上传，并发送给本节课老师' },
+        { key: 'course-report', pageNo: 'P7.7', label: '查看报告', active: false, hint: '本期体验课入口；用户课程报告链接待提供' }
       ];
       const visibleFaheemFindOptions = faheemFindOptions;
       const faheemFindCourseStateOptions = [
@@ -4746,7 +5023,7 @@
         { key: 'closed-unassigned', pageNo: 'P6.5.1', label: '已关闭无老师', active: requestDemoPageActive(6, 'detail'), hint: '未匹配到老师；课程结束标记老师缺席' },
         { key: 'closed-chat', pageNo: 'P6.6', label: '已关闭聊天', active: requestDemoPageActive(5, 'closed-chat'), hint: 'IM 已关闭，只能查看聊天记录' },
         { key: 'cancel', pageNo: 'P6.7', label: '取消请求', active: requestDemoPageActive(2, 'cancel'), hint: '进入取消请求流程' },
-        { key: 'feedback', pageNo: 'P6.8', label: '反馈问题', active: requestDemoPageActive(2, 'teacher-feedback'), hint: '选择反馈类型，填写并提交问题' },
+        { key: 'feedback', pageNo: 'P6.8', label: '反馈问题', active: requestDemoPageActive(2, 'teacher-feedback'), hint: '填写必填反馈内容，最多200字' },
         { key: 'course-records', pageNo: 'P6.9', label: '课程记录', active: requestDemoPageActive(2, 'teacher-courses'), hint: '查看与当前老师相关的课程记录' },
       ];
       const notIncludedRequestPageOptions = [
@@ -4774,10 +5051,12 @@
       demoGroups.paidTutorialType.innerHTML = paidTutorialTypeOptions.map(item => renderOption(item, 'paidTutorialType')).join('');
       const currentFindPage = currentFaheemFindPageMeta();
       const schedulePageMeta = {
-        schedule: scheduleView === 'history' ? ['P7.2', '历史课程'] : ['P7.1', '我的日程 · 待上课程'],
+        schedule: scheduleDemoEmptyState ? ['P7.1.1', '我的课程 · 无课程'] : scheduleView === 'history' ? ['P7.2', '历史课程'] : ['P7.1', '我的日程 · 待上课程'],
         'schedule-history-filter': ['P7.2', '历史课程筛选'],
         'course-detail': ['P7.3', '查看详情'],
-        'schedule-classroom': ['P7.4', '进入教室']
+        'schedule-classroom': ['P7.4', '进入教室'],
+        'schedule-textbook': ['P7.5', '修改教材'],
+        'schedule-self-textbook': ['P7.6', '自己提供教材']
       }[pageStack.at(-1)];
       demoStateMeta.innerHTML = `
         <strong>当前状态</strong><br>
@@ -4831,6 +5110,8 @@
     });
     document.getElementById('closeReportPageButton').addEventListener('click', () => closeReportPage());
     document.getElementById('closeCourseDetailPageButton').addEventListener('click', () => closeCourseDetailPage());
+    document.getElementById('closeScheduleTextbookPageButton').addEventListener('click', closeScheduleTextbookPage);
+    document.getElementById('closeScheduleSelfTextbookPageButton').addEventListener('click', closeScheduleSelfTextbookPage);
     document.getElementById('closeScheduleClassroomPageButton').addEventListener('click', () => closeScheduleClassroomPage());
     window.addEventListener('storage', event => {
       if (event.key === 'academy-schedule-teacher-entered-v1' && pageStack.at(-1) === 'schedule-classroom') renderScheduleClassroomState();
@@ -4892,7 +5173,14 @@
     });
     document.addEventListener('input', event => {
       if (['trialPreferredName', 'paidPreferredName'].includes(event.target.id)) faheemPreferredName = event.target.value;
-      if (event.target.id === 'teacherFeedbackInput') document.getElementById('teacherFeedbackSubmitButton').disabled = !event.target.value.trim();
+      if (event.target.id === 'teacherFeedbackInput') {
+        const value = event.target.value.slice(0, 200);
+        event.target.value = value;
+        const counter = document.getElementById('teacherFeedbackInputCount');
+        if (counter) counter.textContent = String(value.length);
+        const submitButton = document.getElementById('teacherFeedbackSubmitButton');
+        if (submitButton) submitButton.disabled = value.length === 0;
+      }
       if (event.target.id === 'trialTeacherNote') {
         faheemFindTeacherNote = event.target.value.slice(0, 200);
         event.target.value = faheemFindTeacherNote;
@@ -4900,18 +5188,29 @@
         if (counter) counter.textContent = String(faheemFindTeacherNote.length);
       }
     });
+    materialImageInput.addEventListener('change', event => handleMaterialFiles('images', event.target.files));
+    materialPdfInput.addEventListener('change', event => handleMaterialFiles('pdf', event.target.files));
     document.addEventListener('click', event => {
-      const feedbackCategory = event.target.closest('[data-feedback-type]');
-      if (feedbackCategory) {
-        openTeacherFeedbackInput(feedbackCategory.dataset.feedbackType);
+      const courseCancelAction = event.target.closest('[data-course-cancel-action]');
+      if (courseCancelAction) {
+        if (courseCancelAction.dataset.courseCancelAction === 'confirm') confirmCourseCancellation();
+        else closeCourseCancelConfirm();
+        return;
+      }
+      const materialSource = event.target.closest('[data-material-source]');
+      if (materialSource) {
+        selectMaterialFiles(materialSource.dataset.materialSource);
+        return;
+      }
+      if (event.target.closest('[data-material-action="submit"]')) {
+        submitMaterialUpload();
         return;
       }
       const feedbackAction = event.target.closest('[data-feedback-action]');
       if (feedbackAction) {
-        if (feedbackAction.dataset.feedbackAction === 'close') closeTeacherFeedbackInput();
         if (feedbackAction.dataset.feedbackAction === 'submit') {
-          const content = document.getElementById('teacherFeedbackInput').value.trim();
-          if (!content) return;
+          const content = document.getElementById('teacherFeedbackInput')?.value || '';
+          if (!content.length) return;
           const request = activeFaheemRequest();
           const student = students.find(candidate => candidate.name === request?.student) || currentStudent();
           const feedbackTime = new Date().toISOString();
@@ -4933,8 +5232,9 @@
             notificationStatus: 'pending_group_configuration'
           });
           localStorage.setItem('academy-faheem-feedback-records-v1', JSON.stringify(teacherFeedbackRecords));
-          closeTeacherFeedbackInput();
           showToast('反馈已提交');
+          openFaheemRequestSubpage(teacherFeedbackReturnMode || 'detail', activeFaheemRequestId);
+          renderDemoControls();
         }
         return;
       }
@@ -4982,10 +5282,12 @@
           activeFaheemRequestId = 2;
           openFaheemRequestSubpage('recordings', 2);
         }
-        if (courseAction.dataset.courseAction === 'cancel') showToast('取消课程沿用现有规则（原型演示）');
+        if (courseAction.dataset.courseAction === 'cancel') openCourseCancelConfirm(courseAction.dataset.courseId);
         if (courseAction.dataset.courseAction === 'edit-textbook') openCourseTextbookEditor(courseAction.dataset.courseId);
-        if (courseAction.dataset.courseAction === 'upload-textbook') showToast('上传教材功能暂未开放');
+        if (courseAction.dataset.courseAction === 'upload-textbook') openScheduleMaterialUploadPage(courseAction.dataset.courseId);
       }
+      const scheduleTextbookOption = event.target.closest('[data-schedule-textbook]');
+      if (scheduleTextbookOption) chooseScheduleTextbook(scheduleTextbookOption.dataset.scheduleTextbook, scheduleTextbookOption.dataset.value);
       const detailButton = event.target.closest('[data-open-detail]');
       if (detailButton) openCourseDetailPage(detailButton.dataset.openDetail);
       const demoActionButton = event.target.closest('[data-demo-action]');
@@ -5067,15 +5369,6 @@
         }
         if (demoAction === 'faheemRequestPages') openFaheemRequestDemoPage(demoValue);
         if (demoAction === 'schedulePageFlow') openScheduleDemoPage(demoValue);
-        if (demoAction === 'schedulePageShortcuts' && demoValue === 'edit-textbook') {
-          const course = scheduleCourses.find(item => item.list === 'pending' && item.courseType.includes('付费'));
-          if (!course) showToast('没有可修改教材的付费课');
-          else {
-            openSchedulePage();
-            openCourseDetailPage(course.id);
-            openCourseTextbookEditor(course.id);
-          }
-        }
         if (demoAction === 'paidTutorialType') setPaidTutorialTypeDemo(demoValue === 'unset' ? '' : demoValue);
       }
       const findActionButton = event.target.closest('[data-find-action]');
@@ -5322,7 +5615,15 @@
         if (action === 'submit') {
           if (bookingMode === 'trial') {
             const request = submitTrialBookingRequest();
-            openFaheemRequestSubpage('detail', request.id);
+            if (!request) {
+              showToast('预约失败，请重新选择时间');
+              faheemFindView = 'booking';
+              faheemFindStep = 1;
+              persistFaheemFindView();
+              renderFaheemFindPage(true);
+            } else {
+              openFaheemRequestSubpage('detail', request.id);
+            }
           } else {
             preparePaidFlowRequest();
             openFaheemRequestSubpage('detail', activeFaheemRequestId);
@@ -5354,19 +5655,6 @@
         faheemRequestSort = requestSortOption.dataset.requestSort;
         renderFaheemRequestSubpage();
       }
-      const cancelChoice = event.target.closest('[data-cancel-choice]');
-      if (cancelChoice) {
-        faheemRequestCancelReason = cancelChoice.dataset.cancelChoice;
-        if (faheemRequestCancelReason !== '其他原因') faheemRequestCancelNote = '';
-        document.querySelectorAll('[data-cancel-choice]').forEach(button => {
-          const selected = button === cancelChoice;
-          button.classList.toggle('active', selected);
-          button.setAttribute('aria-pressed', String(selected));
-          const mark = button.querySelector('.request-cancel-reason-mark');
-          if (mark) mark.textContent = selected ? '✓' : '';
-        });
-        if (faheemRequestCancelReason === '其他原因') openRequestCancelSupplement();
-      }
       const ratingButton = event.target.closest('[data-rating-score]');
       if (ratingButton) { paidFlowRating = Number(ratingButton.dataset.ratingScore); renderFaheemRequestSubpage(); }
       const requestAction = event.target.closest('[data-request-action]');
@@ -5377,16 +5665,13 @@
           return;
         }
         if (action === 'cancel-confirm-proceed') {
-          if (faheemRequestCancelConfirmStage === 'supplement') {
-            faheemRequestCancelNote = document.getElementById('requestCancelNoteInput').value.trim();
-            closeRequestCancelConfirm();
-            return;
-          } else finishFaheemRequestCancellation();
+          finishFaheemRequestCancellation();
           return;
         }
         if (action === 'confirm-cancel-request') {
-          if (faheemRequestCancelReason === '其他原因' && !faheemRequestCancelNote) openRequestCancelSupplement();
-          else openRequestCancelConfirm();
+          faheemRequestCancelReason = document.getElementById('requestCancelReasonInput')?.value || '';
+          if (!faheemRequestCancelReason) return;
+          openRequestCancelConfirm();
           return;
         }
         if (action === 'contact-teacher') {
@@ -5527,8 +5812,6 @@
       if (loginModeButton) setLoginMode(loginModeButton.dataset.loginMode);
       const toastButton = event.target.closest('[data-toast]');
       if (toastButton) showToast(toastButton.dataset.toast);
-      const reportButton2 = event.target.closest('[data-open-report]');
-      if (reportButton2) openReportPage(reportButton2.dataset.openReport);
       if (event.target.matches('[data-close-modal]')) closeAllModals();
     });
     document.addEventListener('input', event => {
@@ -5536,6 +5819,13 @@
         trialQuizDraft.otherSubject = event.target.value.trim();
       }
       if (event.target.id === 'faheemRequestSearchInput') faheemRequestFilterQuery = event.target.value;
+      if (event.target.id === 'requestCancelReasonInput') {
+        faheemRequestCancelReason = event.target.value.slice(0, 200);
+        const counter = document.getElementById('requestCancelReasonCount');
+        const submit = document.querySelector('[data-request-action="confirm-cancel-request"]');
+        if (counter) counter.textContent = String(faheemRequestCancelReason.length);
+        if (submit) submit.disabled = faheemRequestCancelReason.length === 0;
+      }
       if (event.target.id === 'deleteAccountConfirmInput') {
         document.getElementById('confirmDeleteAccountButton').disabled = event.target.value.trim() !== '删除';
       }
@@ -5543,7 +5833,7 @@
         document.getElementById('saveAccountNameButton').disabled = !event.target.value.trim();
       }
     });
-    document.querySelectorAll('.backdrop').forEach(backdrop => backdrop.addEventListener('click', event => { if (event.target === backdrop) { if (backdrop === teacherFeedbackInputModal) closeTeacherFeedbackInput(); else closeModal(backdrop); } }));
+    document.querySelectorAll('.backdrop').forEach(backdrop => backdrop.addEventListener('click', event => { if (event.target === backdrop) closeModal(backdrop); }));
     coursePage.addEventListener('click', event => { if (event.target === coursePage) closeCoursePage(); });
     usagePage.addEventListener('click', event => { if (event.target === usagePage) closeUsagePage(); });
     document.addEventListener('keydown', event => { if (event.key === 'Escape') closeAllModals(); });
