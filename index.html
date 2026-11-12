@@ -40,6 +40,7 @@
     .demo-panel p { margin: 0 0 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
     .demo-group { margin-top: 12px; }
     .demo-group-title { margin: 0 0 8px; color: var(--ink); font-size: 13px; font-weight: 700; }
+    .demo-flow-title { margin: 0 0 8px; color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.4; }
     .demo-subsection-label { margin: 12px 0 6px; color: var(--muted); font-size: 11px; font-weight: 800; }
     .demo-options { display: grid; gap: 8px; }
     .demo-option { min-height: 40px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid #dce3ea; border-radius: 10px; background: #fff; color: var(--ink); font-size: 13px; text-align: left; }
@@ -143,6 +144,18 @@
     .row-chevron { color: #c0c7d1; font-size: 16px; font-weight: 500; line-height: 1; }
     .profile-route-page { background: #fbf9f7; }
     .profile-route-page .static-page-inner { padding: 14px 16px 24px; }
+    #deleteAccountPage { background: #fff; }
+    .delete-account-warning { width: 80px; height: 80px; margin: 18px auto 15px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #f26b70; font-size: 56px; font-weight: 700; line-height: 1; }
+    .delete-account-risk-title { margin: 0 0 54px; color: var(--ink); font-size: 21px; font-weight: 700; text-align: center; }
+    .delete-account-risk-copy { color: #757b83; }
+    .delete-account-risk-copy h4 { margin: 0 0 12px; color: var(--ink); font-size: 18px; font-weight: 600; }
+    .delete-account-risk-copy p { margin: 0 0 34px; font-size: 15px; line-height: 1.8; }
+    .delete-account-risk-copy p:last-child { margin-bottom: 26px; }
+    .delete-account-submit { margin-top: 0; border-radius: 999px; color: #fff; background: #f5b81b; }
+    .delete-account-submit:disabled { color: #b6ac91; background: #fff1a6; }
+    .delete-account-ack { display: flex !important; grid-template-columns: none; align-items: center; gap: 9px !important; margin: 0 4px; color: #858b91 !important; font-size: 13px !important; font-weight: 500 !important; line-height: 1.45; }
+    .delete-account-ack input { appearance: none; width: 21px; height: 21px; flex: 0 0 21px; margin: 0; padding: 0; border: 1px solid #d8dce1; border-radius: 50%; background: #f7f7f7; }
+    .delete-account-ack input:checked { border-color: var(--orange); background: var(--orange); box-shadow: inset 0 0 0 5px #fff; }
     .rating-brand { display: flex; align-items: center; gap: 12px; margin: 18px 0 26px; }
     .rating-brand-icon { width: 64px; height: 64px; display: grid; place-items: center; flex: 0 0 64px; border-radius: 16px; color: #fff; background: linear-gradient(145deg, var(--blue), #65a8ff); font-size: 24px; font-weight: 900; }
     .rating-brand strong { display: block; font-size: 17px; }
@@ -262,6 +275,7 @@
     .static-page-title { margin: 0; color: var(--ink); font-size: 20px; font-weight: 700; }
     .static-page-subtitle { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
     .static-panel { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+    .static-panel > .static-row { width: 100%; text-align: left; }
     .material-upload-page { display: grid; gap: 14px; }
     .material-upload-context { padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
     .material-upload-time { padding: 10px 12px; border-radius: 12px; background: #f4f7fa; }
@@ -293,6 +307,46 @@
     .static-danger { color: var(--danger); border-color: #f7d0cc; }
     .static-check { color: #16a34a; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
     .static-check::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .permission-page-inner { padding: 14px 0 22px; }
+    .permission-page-inner > .static-page-top { padding: 0 14px; margin-bottom: 12px; }
+    .permission-setup-group { background: #fff; }
+    .permission-setup-row { width: 100%; min-height: 126px; padding: 22px 22px 18px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; border: 0; border-bottom: 1px solid #e7e7e7; color: var(--ink); background: #fff; text-align: left; }
+    .permission-setup-copy { display: block; min-width: 0; }
+    .permission-setup-copy strong { display: block; font-size: 17px; font-weight: 600; line-height: 1.4; }
+    .permission-setup-copy small { display: block; margin-top: 16px; color: #858585; font-size: 13px; line-height: 1.55; }
+    .permission-setup-status { flex: 0 0 auto; align-self: flex-end; display: inline-flex; align-items: center; gap: 8px; color: #929292; font-size: 14px; }
+    .permission-setup-status b { color: #c6c6c6; font-size: 22px; font-weight: 400; }
+    .permission-setup-status.permission-needs-setup { color: #d69a3a; }
+    .permission-detail-inner { padding: 14px 0 22px; }
+    .permission-detail-inner > .static-page-top { padding: 0 14px; margin-bottom: 8px; }
+    .permission-detail-body { color: #686868; }
+    .permission-detail-section { padding: 22px 18px; background: #fff; }
+    .permission-detail-section + .permission-detail-section { border-top: 12px solid #f3f3f3; }
+    .permission-detail-section h3 { margin: 0 0 14px; color: #1e1e1e; font-size: 18px; font-weight: 600; line-height: 1.45; }
+    .permission-detail-section p, .permission-detail-section li { margin: 0; color: #7a7a7a; font-size: 14px; line-height: 1.75; }
+    .permission-detail-section .permission-reason-list { padding: 0; margin: 0 0 16px; list-style: none; }
+    .permission-detail-section .permission-reason-list li + li { margin-top: 2px; }
+    .permission-setting-steps { margin: 12px 0 14px; padding-left: 21px; }
+    .permission-settings-button { min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; color: #594600; background: #ffeb4f; font-size: 14px; font-weight: 600; }
+    .permission-safety-copy { padding: 24px 18px 0; color: #777; }
+    .permission-safety-copy h3 { margin: 0 0 14px; color: #222; font-size: 18px; font-weight: 600; }
+    .permission-safety-copy p { margin: 0 0 18px; font-size: 14px; line-height: 1.85; }
+    .permission-policy-link { width: calc(100% + 36px); min-height: 58px; margin: 14px -18px 0; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; border: 0; border-top: 1px solid #eee; color: #252525; background: #fff; font-size: 16px; text-align: left; }
+    .permission-policy-link span:last-child { color: #c0c4c9; font-size: 22px; }
+    .about-page-content { min-height: calc(100% - 54px); padding: 74px 18px 24px; display: flex; flex-direction: column; align-items: center; }
+    .about-logo-placeholder { width: 124px; height: 124px; margin: 16px auto 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 1px dashed #b8c7d8; border-radius: 28px; color: #2f80ed; background: #f4f8ff; }
+    .about-logo-placeholder b { font-size: 38px; line-height: 1; }
+    .about-logo-placeholder span { color: #66758a; font-size: 12px; letter-spacing: .08em; }
+    .about-version-row { width: 100%; min-height: 56px; padding: 0 2px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #edf1f5; color: #27313c; font-size: 15px; }
+    .about-version-button { padding: 8px 0 8px 16px; border: 0; color: #7d8793; background: transparent; font-size: 14px; }
+    .about-update-overlay { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(20, 27, 37, .42); }
+    .about-update-dialog { width: min(100%, 326px); padding: 22px 18px 16px; border-radius: 16px; background: #fff; box-shadow: 0 18px 48px rgba(0,0,0,.18); }
+    .about-update-dialog h3 { margin: 0; color: #1f2937; font-size: 18px; }
+    .about-update-dialog p { margin: 14px 0 20px; color: #667085; font-size: 14px; line-height: 1.6; }
+    .about-update-actions { display: flex; justify-content: flex-end; gap: 9px; }
+    .about-update-actions button { min-height: 38px; padding: 0 14px; border: 1px solid #dce3ea; border-radius: 9px; color: #344054; background: #fff; font-size: 13px; font-weight: 700; }
+    .about-update-actions .primary { border-color: #f5b400; color: #fff; background: #f5b400; }
+    .permission-policy-pending { color: #999; font-size: 12px !important; }
 
     .find-page { position: absolute; top: 44px; right: 0; bottom: calc(72px + env(safe-area-inset-bottom)); left: 0; width: 100%; z-index: 10; display: none; overflow: auto; background: #f3f8fe; }
     .find-page.open { display: block; }
@@ -452,7 +506,7 @@
     .report-section { padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
     .report-section h3 { margin: 0 0 8px; color: var(--ink); font-size: 16px; }
     .report-section p { margin: 0; color: #5b6775; font-size: 13px; line-height: 1.7; }
-    .course-detail-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 14px; }
+    .course-detail-actions { display: flex; flex-direction: column; gap: 9px; margin-top: 14px; }
     .course-detail-actions .request-primary, .course-detail-actions .request-secondary { margin-top: 0; }
     .course-detail-section { margin-top: 12px; padding: 16px; border: 1px solid #e5eaf0; border-radius: 17px; background: #fff; }
     .course-detail-section-title { margin: 0 0 13px; color: #172027; font-size: 16px; font-weight: 800; }
@@ -467,7 +521,7 @@
     .course-detail-teacher-copy strong, .course-detail-teacher-copy span { display: block; }
     .course-detail-teacher-copy strong { color: #172027; font-size: 14px; }
     .course-detail-teacher-copy span { margin-top: 3px; color: #7b8794; font-size: 12px; }
-    .course-detail-actions { display: grid; gap: 9px; margin-top: 0; }
+    .course-detail-actions { display: flex; flex-direction: column; gap: 9px; margin-top: 0; }
     .course-detail-actions .request-primary, .course-detail-actions .request-secondary { margin-top: 0; }
     .schedule-classroom-wait { min-height: min(62vh, 620px); padding: 42px 22px 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: #fff; border-radius: 18px; }
     .schedule-classroom-wait-icon { width: 124px; height: 124px; margin-bottom: 28px; display: grid; place-items: center; border: 2px dashed #cbd8e8; border-radius: 50%; background: #f7faff; color: #2f80ed; font-size: 54px; }
@@ -486,7 +540,7 @@
     .merithub-controls { margin-top: 14px; display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
     .merithub-controls span { min-height: 42px; display: grid; place-items: center; border-radius: 10px; color: #dce6ef; background: #1c2a3b; font-size: 10px; }
 
-    .login-page { position: absolute; top: 44px; right: 0; bottom: 0; left: 0; z-index: 30; display: none; overflow: auto; background: #fff; }
+    .login-page { position: absolute; top: 44px; right: 0; bottom: calc(72px + env(safe-area-inset-bottom)); left: 0; z-index: 30; display: none; overflow: auto; background: #fff; }
     .login-page.open { display: block; }
     .login-hero { min-height: 218px; position: relative; overflow: hidden; padding: 30px 22px 18px; color: #fff; background: linear-gradient(145deg, #ff3866 0%, #ff6b87 48%, #ffe8d8 100%); }
     .login-hero::before { content: ""; position: absolute; right: -46px; top: 46px; width: 190px; height: 140px; border-radius: 34px; background: linear-gradient(145deg, #ff9d45, #ff613d); transform: rotate(-10deg); box-shadow: 0 18px 40px rgba(188, 37, 44, .25); }
@@ -505,12 +559,13 @@
     .login-field-prefix { min-width: 52px; color: #222; font-size: 18px; }
     .login-field input { min-width: 0; flex: 1; border: 0; outline: 0; color: #222; background: transparent; font-size: 17px; }
     .login-field input::placeholder { color: #c5c9cf; }
-    .code-button { border: 0; background: transparent; color: #9ca3af; font-size: 16px; white-space: nowrap; }
-    .login-submit { width: 100%; min-height: 50px; margin-top: 58px; border: 0; border-radius: 999px; color: #8f7820; background: #fff28a; font-size: 18px; font-weight: 800; }
+    .code-button { border: 0; background: transparent; color: #2f80ed; font-size: 16px; white-space: nowrap; }
+    .login-submit { width: 100%; min-height: 50px; margin-top: 58px; border: 0; border-radius: 999px; color: #8f7820; background: #fff28a; font-size: 18px; font-weight: 800; transition: background .16s ease, color .16s ease; }
+    .login-submit:disabled { color: #9ca3af; background: #e5e7eb; cursor: not-allowed; }
     .login-policy { width: 100%; margin-top: 42px; padding: 0; display: flex; align-items: center; gap: 9px; border: 0; background: transparent; color: #8d949e; font-size: 13px; line-height: 1.6; text-align: left; }
     .policy-check { width: 20px; height: 20px; flex: 0 0 20px; border: 1px solid #d7dce2; border-radius: 50%; background: #f8fafc; }
     .policy-check.active { border-color: #f5b81b; background: #f5b81b; box-shadow: inset 0 0 0 4px #fff8d5; }
-    .login-note { margin-top: 18px; padding: 11px 12px; border-radius: 12px; background: #f8fafc; color: #78828e; font-size: 12px; line-height: 1.55; }
+    .code-button:disabled { color: #b2b8c1; cursor: default; }
 
     .student-switch-list { display: grid; gap: 10px; }
     .student-switch-list .student-card { align-items: flex-start; }
@@ -1093,7 +1148,6 @@
     .teacher-course-status.upcoming { color: #9b7500; background: #fff0bd; }
     .teacher-course-card p { margin: 8px 0 0; color: #667085; font-size: 12px; line-height: 1.55; }
     .teacher-course-card .request-secondary { min-height: 36px; margin-top: 10px; font-size: 12px; }
-    .teacher-feedback-copy { margin: 0 0 14px; color: #8c96a0; font-size: 12px; line-height: 1.6; text-align: right; }
     .teacher-chat-mode .request-subpage-header { display: none; }
     .teacher-chat-mode .request-subpage-inner { height: 100%; min-height: 0; padding-top: 0; padding-bottom: 0; overflow: hidden; }
     .teacher-chat-mode #faheemRequestSubpageBody { height: 100%; min-height: 0; display: flex; flex-direction: column; }
@@ -1206,6 +1260,32 @@
     .level-track { height: 9px; margin-top: 12px; overflow: hidden; border-radius: 999px; background: #e9eef3; }
     .level-track span { display: block; width: 72%; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#2f80ed,#ffd84d); }
     .reward-page .request-primary { margin-top: auto; }
+    .course-evaluation-shell { background: #fbf7f5; }
+    .course-evaluation-inner { min-height: 100%; display: flex; flex-direction: column; padding: 14px 16px 18px; }
+    .course-evaluation-inner .static-page-top { margin-bottom: 4px; }
+    .course-evaluation-body { flex: 1; display: flex; flex-direction: column; padding: 20px 4px 0; text-align: center; }
+    .course-evaluation-teacher { display:flex; align-items:center; justify-content:flex-end; gap:10px; margin:0 -4px 12px; padding:0 4px 12px; border-bottom:1px solid #eee8e5; text-align:right; }
+    .course-evaluation-teacher-copy { min-width:0; }
+    .course-evaluation-teacher-copy strong,.course-evaluation-teacher-copy span { display:block; }
+    .course-evaluation-teacher-copy strong { color:#344054; font-size:14px; }
+    .course-evaluation-teacher-copy span { margin-top:3px; color:#8c96a0; font-size:12px; }
+    .course-evaluation-avatar { display:grid; flex:0 0 42px; width:42px; height:42px; place-items:center; border-radius:50%; color:#fff; background:#2f80ed; font-size:17px; font-weight:800; }
+    .course-evaluation-meta { display:grid; gap:8px; margin:0 0 10px; text-align:right; }
+    .course-evaluation-meta-row { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:9px 11px; border-radius:12px; background:#fff; color:#344054; font-size:12px; line-height:1.45; }
+    .course-evaluation-meta-row span { flex:0 0 auto; color:#8c96a0; }
+    .course-evaluation-meta-row strong { font-weight:700; }
+    .course-evaluation-prompt { margin: 10px 0 12px; padding: 16px; border:1px solid #f0ece9; border-radius:22px; background:#fff; color:#263238; box-shadow:0 3px 12px rgba(27,39,51,.06); font-size:19px; font-weight:700; line-height:1.45; }
+    .course-evaluation-prompt small { display:block; margin-bottom:5px; color:#9a928d; font-size:13px; font-weight:500; }
+    .course-evaluation-stars { display:flex; justify-content:space-between; direction:ltr; gap:4px; margin:10px 0 0; }
+    .course-evaluation-star { width:48px; height:54px; padding:0; border:0; color:#dedbd9; background:transparent; font-size:40px; line-height:1; cursor:pointer; }
+    .course-evaluation-star.active { color:#f28a19; }
+    .course-evaluation-rating-label { min-height:22px; margin:6px 0 0; color:#837b76; font-size:13px; }
+    .course-evaluation-text { width:100%; min-height:118px; margin-top:14px; padding:14px; border:1px solid #e4dfdc; border-radius:15px; background:#fff; resize:vertical; font:inherit; text-align:left; }
+    .course-evaluation-text[readonly] { color:#626b73; background:#fff; }
+    .course-evaluation-counter { margin:6px 0 0; color:#8c96a0; font-size:12px; text-align:left; }
+    .course-evaluation-submit { margin-top:14px; min-height:52px; border:0; border-radius:14px; color:#fff; background:#f5a05a; font-size:16px; font-weight:800; }
+    .course-evaluation-submit:disabled { color:#fff; background:#cbd0d6; opacity:1; cursor:not-allowed; }
+    .course-evaluation-submit:not(:disabled) { background:#f5a05a; }
     .rating-page { min-height: 650px; padding: 54px 4px 24px; display: flex; flex-direction: column; text-align: center; }
     .rating-avatar { width: 92px; height: 92px; margin: 0 auto 18px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #2f80ed; font-size: 34px; font-weight: 900; }
     .rating-page h3 { margin: 0; font-size: 26px; }
@@ -1266,6 +1346,7 @@
 
     .backdrop { position: fixed; inset: 0; z-index: 10; display: none; align-items: flex-end; justify-content: center; background: rgba(9, 44, 36, .5); }
     .backdrop.open { display: flex; }
+    #logoutModal { z-index: 40; }
     .request-cancel-confirm-backdrop { position: absolute; inset: 0; z-index: 30; align-items: center; padding: 18px; background: rgba(20, 27, 37, .48); }
     .course-cancel-confirm-backdrop { z-index: 32; }
     .teacher-feedback-backdrop { z-index: 31; }
@@ -1304,7 +1385,7 @@
     .chip input { position: absolute; opacity: 0; pointer-events: none; }
     .chip span { min-height: 32px; padding: 0 10px; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); background: var(--white); font-size: 12px; cursor: pointer; }
     .chip input:checked + span { border-color: var(--green-700); color: var(--green-700); background: var(--green-100); }
-    .toast { position: fixed; right: 16px; bottom: 86px; left: 16px; z-index: 20; width: min(398px, calc(100% - 32px)); margin: 0 auto; padding: 12px 14px; border-radius: 9px; color: var(--white); background: var(--green-900); box-shadow: 0 12px 28px rgba(9,44,36,.23); font-size: 12px; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+    .toast { position: absolute; right: 16px; bottom: calc(86px + env(safe-area-inset-bottom)); left: 16px; z-index: 50; width: auto; margin: 0; padding: 12px 14px; border-radius: 9px; color: var(--white); background: var(--green-900); box-shadow: 0 12px 28px rgba(9,44,36,.23); font-size: 12px; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
     .toast.show { opacity: 1; transform: translateY(0); }
     .order-form { display: grid; gap: 12px; }
     .order-form-summary { padding: 12px; border-radius: 12px; background: #f8fafc; color: #5b6775; font-size: 12px; line-height: 1.6; }
@@ -1371,8 +1452,8 @@
         </div>
         <div class="login-form">
           <label class="login-field">
-            <span class="login-field-prefix">+966 ›</span>
-            <input id="loginPhoneInput" inputmode="tel" autocomplete="tel" placeholder="请输入手机号" value="555123478">
+            <span class="login-field-prefix">+966</span>
+            <input id="loginPhoneInput" inputmode="numeric" autocomplete="tel-national" placeholder="请输入手机号" value="555123478" aria-label="沙特手机号">
           </label>
           <label class="login-field" id="loginCodeField">
             <input id="loginCodeInput" inputmode="numeric" autocomplete="one-time-code" placeholder="验证码">
@@ -1387,7 +1468,6 @@
           <span class="policy-check" id="loginPolicyCheck" aria-hidden="true"></span>
           <span>我已阅读并同意 <strong>用户协议</strong>、<strong>个人信息保护政策</strong></span>
         </button>
-        <div class="login-note" id="loginRuleNote"></div>
       </div>
     </section>
 
@@ -1410,18 +1490,9 @@
         <span>+966 5*** 4789</span>
       </div>
 
-      <button class="profile-rate-card" type="button" id="ratingEntryButton">
-        <span class="profile-rate-copy">
-          <strong>喜欢 Academy？给我们评分</strong>
-          <span>你的评价可以帮助更多学生认识 Academy</span>
-        </span>
-        <span class="profile-rate-icon" aria-hidden="true">☆</span>
-        <span class="row-chevron" aria-hidden="true">›</span>
-      </button>
-
       <div class="profile-section-label" style="margin-top:18px;">应用</div>
       <div class="card settings-card" aria-label="设置列表">
-          <button class="settings-row" type="button" data-toast="已打开应用权限">
+          <button class="settings-row" type="button" id="applicationPermissionsEntryButton">
             <span class="menu-left">
               <span class="icon-slot gray" aria-hidden="true">
                 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-label="应用权限"><path d="M12 2a5 5 0 0 0-5 5v2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 7V7a3 3 0 1 1 6 0v2H9z"></path></svg>
@@ -1431,7 +1502,7 @@
                 <span class="row-sub">通知、麦克风、摄像头和文件</span>
               </span>
             </span>
-            <span class="row-right"><span class="menu-right-status">已开启</span><span class="row-chevron">›</span></span>
+            <span class="row-right"><span class="row-chevron">›</span></span>
           </button>
 
           <button class="settings-row" type="button" id="policyEntryButton">
@@ -1441,24 +1512,21 @@
               </span>
               <span class="row-text">
                 <span class="row-title">协议与隐私</span>
-                <span class="row-sub">用户协议、隐私政策和退款政策</span>
+                <span class="row-sub">用户协议、隐私协议</span>
               </span>
             </span>
             <span class="row-right"><span class="row-chevron">›</span></span>
           </button>
 
-          <div class="settings-row" aria-label="APP 版本">
+          <button class="settings-row" type="button" id="aboutEntryButton">
             <span class="menu-left">
               <span class="icon-slot gray" aria-hidden="true">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-label="APP版本"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v14h10V5H7zm3 12h4v1h-4v-1z"></path></svg>
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-label="关于我们"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v14h10V5H7zm3 12h4v1h-4v-1z"></path></svg>
               </span>
-              <span class="row-text">
-                <span class="row-title">APP 版本</span>
-                <span class="row-sub">当前版本信息</span>
-              </span>
+              <span class="row-text"><span class="row-title">关于我们</span></span>
             </span>
-            <span class="row-right"><span class="status-btn">V1.0.0</span></span>
-          </div>
+            <span class="row-right"><span class="row-chevron">›</span></span>
+          </button>
 
           <button class="settings-row" type="button" id="logoutButton">
             <span class="menu-left">
@@ -1507,57 +1575,37 @@
     </section>
 
     <section class="static-page" id="permissionPage" aria-labelledby="permissionPageTitle" aria-hidden="true">
-      <div class="static-page-inner">
+      <div class="static-page-inner permission-page-inner">
         <div class="static-page-top">
           <button class="static-page-back" type="button" id="closePermissionPageButton" aria-label="返回">‹</button>
-          <div style="flex:1; min-width:0;">
-            <h2 class="static-page-title" id="permissionPageTitle">应用权限</h2>
-            <p class="static-page-subtitle">展示当前权限状态，并可前往系统设置。</p>
-          </div>
+          <div style="flex:1; min-width:0; text-align:center;"><h2 class="static-page-title" id="permissionPageTitle">系统权限设置</h2></div>
           <span style="width:38px;"></span>
         </div>
-        <div class="static-panel">
-          <div class="static-row">
-            <div class="static-row-left">
-              <span class="static-row-icon">🔔</span>
-              <div>
-                <span class="static-row-title">系统通知</span>
-                <span class="static-row-sub">允许接收 APP 通知</span>
-              </div>
-            </div>
-            <div class="static-row-right"><span class="static-check">已开启</span><span class="row-chevron">›</span></div>
-          </div>
-          <div class="static-row">
-            <div class="static-row-left">
-              <span class="static-row-icon">🎙</span>
-              <div>
-                <span class="static-row-title">麦克风</span>
-                <span class="static-row-sub">进入课堂前需要校验</span>
-              </div>
-            </div>
-            <div class="static-row-right"><span class="static-check">已开启</span><span class="row-chevron">›</span></div>
-          </div>
-          <div class="static-row">
-            <div class="static-row-left">
-              <span class="static-row-icon">📷</span>
-              <div>
-                <span class="static-row-title">摄像头</span>
-                <span class="static-row-sub">进入课堂前需要校验</span>
-              </div>
-            </div>
-            <div class="static-row-right"><span class="static-check">已开启</span><span class="row-chevron">›</span></div>
-          </div>
-          <div class="static-row">
-            <div class="static-row-left">
-              <span class="static-row-icon">📁</span>
-              <div>
-                <span class="static-row-title">图片、媒体和文件</span>
-                <span class="static-row-sub">用于 IM 中发送图片和文件</span>
-              </div>
-            </div>
-            <div class="static-row-right"><span class="static-check">已开启</span><span class="row-chevron">›</span></div>
-          </div>
+        <div class="permission-setup-group">
+          <button class="permission-setup-row" type="button" data-permission-detail="camera">
+            <span class="permission-setup-copy"><strong>允许访问摄像头权限</strong><small>为您提供上课时与老师视频沟通的功能</small></span>
+            <span class="permission-setup-status permission-needs-setup" data-permission-status="camera">权限设置 <b>›</b></span>
+          </button>
+          <button class="permission-setup-row" type="button" data-permission-detail="microphone">
+            <span class="permission-setup-copy"><strong>允许访问麦克风权限</strong><small>为您提供上课语音通话、预习和语音测评服务</small></span>
+            <span class="permission-setup-status" data-permission-status="microphone">已允许 <b>›</b></span>
+          </button>
+          <button class="permission-setup-row" type="button" data-permission-detail="album">
+            <span class="permission-setup-copy"><strong>允许访问相册权限</strong><small>实现您图片或视频的取用与上传</small></span>
+            <span class="permission-setup-status" data-permission-status="album">已允许 <b>›</b></span>
+          </button>
         </div>
+      </div>
+    </section>
+
+    <section class="static-page" id="permissionDetailPage" aria-labelledby="permissionDetailTitle" aria-hidden="true">
+      <div class="static-page-inner permission-detail-inner">
+        <div class="static-page-top">
+          <button class="static-page-back" type="button" id="closePermissionDetailPageButton" aria-label="返回">‹</button>
+          <div style="flex:1; min-width:0; text-align:center;"><h2 class="static-page-title" id="permissionDetailTitle">摄像头</h2></div>
+          <span style="width:38px;"></span>
+        </div>
+        <div class="permission-detail-body" id="permissionDetailBody"></div>
       </div>
     </section>
 
@@ -1570,7 +1618,6 @@
         </div>
         <div class="profile-form">
           <label>名字<input id="accountNameInput" maxlength="30" placeholder="请输入姓名"></label>
-          <p class="profile-form-hint">头像会自动使用名字的首字母展示，英语和阿拉伯语都支持。</p>
           <button class="profile-primary" type="button" id="saveAccountNameButton">保存</button>
         </div>
       </div>
@@ -1584,9 +1631,44 @@
           <span style="width:38px;"></span>
         </div>
         <div class="static-panel">
-          <button class="static-row" type="button" data-toast="用户协议内容将在正式版本展示"> <div class="static-row-left"><span class="static-row-icon">▣</span><div><span class="static-row-title">用户协议</span><span class="static-row-sub">使用 Academy 服务前请阅读</span></div></div><div class="static-row-right"><span class="row-chevron">›</span></div></button>
-          <button class="static-row" type="button" data-toast="隐私政策内容将在正式版本展示"> <div class="static-row-left"><span class="static-row-icon">✓</span><div><span class="static-row-title">个人信息保护政策</span><span class="static-row-sub">了解信息收集、使用与保护方式</span></div></div><div class="static-row-right"><span class="row-chevron">›</span></div></button>
-          <button class="static-row" type="button" data-toast="退款政策内容将在正式版本展示"> <div class="static-row-left"><span class="static-row-icon">$</span><div><span class="static-row-title">退款政策</span><span class="static-row-sub">查看课程与点数相关规则</span></div></div><div class="static-row-right"><span class="row-chevron">›</span></div></button>
+          <button class="static-row" type="button" data-open-policy-link="user-agreement"><div class="static-row-left"><div><span class="static-row-title">用户协议</span></div></div><div class="static-row-right"><span class="row-chevron">›</span></div></button>
+          <button class="static-row" type="button" data-open-policy-link="privacy-agreement"><div class="static-row-left"><div><span class="static-row-title">隐私协议</span></div></div><div class="static-row-right"><span class="row-chevron">›</span></div></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="static-page profile-route-page" id="privacyPolicyDetailPage" aria-labelledby="privacyPolicyDetailTitle" aria-hidden="true">
+      <div class="static-page-inner">
+        <div class="static-page-top">
+          <button class="static-page-back" type="button" id="closePrivacyPolicyDetailPageButton" aria-label="返回">‹</button>
+          <div style="flex:1; min-width:0; text-align:center;"><h2 class="static-page-title" id="privacyPolicyDetailTitle">个人信息保护政策</h2></div>
+          <span style="width:38px;"></span>
+        </div>
+        <div class="permission-safety-copy">
+          <h3>如何保障我的信息安全？</h3>
+          <p>我们会采取服务政策要求的措施保护您提供的个人信息安全，防止个人信息遭到未经授权访问、公开披露、使用、修改、损坏或者丢失。我们有行业先进的以数据为核心，围绕数据生命周期进行的数据安全管理体系，从组织建设、制度设计、人员管理、产品技术方面等多维度提升整个系统的安全性。关于我们对于您的个人信息的收集、使用、共享的详尽方式以及我们所能提供的个人信息安全技术措施，您可查看我们相应的产品或者服务隐私政策。</p>
+          <p class="permission-policy-pending">隐私政策完整内容待补充。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="static-page profile-route-page" id="aboutPage" aria-labelledby="aboutPageTitle" aria-hidden="true">
+      <div class="static-page-inner">
+        <div class="static-page-top">
+          <button class="static-page-back" type="button" id="closeAboutPageButton" aria-label="返回">‹</button>
+          <div style="flex:1; min-width:0; text-align:center;"><h2 class="static-page-title" id="aboutPageTitle">关于我们</h2></div>
+          <span style="width:38px;"></span>
+        </div>
+        <div class="about-page-content">
+          <div class="about-logo-placeholder" aria-label="品牌 Logo 占位符"><b>A</b><span>LOGO</span></div>
+          <div class="about-version-row"><span>当前版本</span><button class="about-version-button" type="button" id="aboutVersionButton">V1.0.0</button></div>
+        </div>
+        <div class="about-update-overlay" id="aboutUpdatePrompt" role="dialog" aria-modal="true" aria-labelledby="aboutUpdateTitle" hidden>
+          <div class="about-update-dialog">
+            <h3 id="aboutUpdateTitle">发现新版本</h3>
+            <p>发现新版本，是否立即升级？</p>
+            <div class="about-update-actions"><button type="button" id="dismissAboutUpdateButton">暂不升级</button><button class="primary" type="button" id="confirmAboutUpdateButton">立即升级</button></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1625,18 +1707,21 @@
         <div class="static-page-top">
           <button class="static-page-back" type="button" id="closeDeleteAccountPageButton" aria-label="返回">‹</button>
           <div style="flex:1; min-width:0; text-align:center;">
-            <h2 class="static-page-title" id="deleteAccountPageTitle">删除账户</h2>
+            <h2 class="static-page-title" id="deleteAccountPageTitle">注销账号</h2>
           </div>
           <span style="width:38px;"></span>
         </div>
-        <div class="delete-account-hero">
-          <div class="delete-account-icon" aria-hidden="true">⌫</div>
-          <h3>确认删除账户？</h3>
-          <p>删除后，当前账户资料将无法恢复。<br>请输入“<span class="delete-confirm-word">删除</span>”完成确认。</p>
+        <div class="delete-account-warning" aria-hidden="true">!</div>
+        <h3 class="delete-account-risk-title">注销账号的风险</h3>
+        <div class="delete-account-risk-copy">
+          <h4>无法登录，关系解绑</h4>
+          <p>一旦注销，您将无法使用该账号登录Ruwaud以及51相关APP、AC客户端、官网等相关服务平台。</p>
+          <h4>信息抹除，无法恢复</h4>
+          <p>注销后将永久抹除Ruwaud以及51相关APP、AC客户端、官网等相关平台的所有信息，包括但不限于学豆、个人资料、上课视频、学习记录等。</p>
         </div>
-        <div class="profile-form">
-          <label>确认文字<input id="deleteAccountConfirmInput" autocomplete="off" placeholder="请输入：删除"></label>
-          <button class="profile-primary danger" type="button" id="confirmDeleteAccountButton" disabled>删除账户</button>
+        <div class="profile-form delete-account-actions">
+          <button class="profile-primary delete-account-submit" type="button" id="confirmDeleteAccountButton" disabled>申请注销</button>
+          <label class="delete-account-ack"><input type="checkbox" id="deleteAccountRiskAcknowledgement">我已清楚风险，确定继续申请注销账号</label>
         </div>
       </div>
     </section>
@@ -1797,16 +1882,13 @@
       </section>
     </div>
 
-    <section class="static-page" id="reportPage" aria-labelledby="reportTitle" aria-hidden="true">
-      <div class="static-page-inner">
+    <section class="static-page course-evaluation-shell" id="courseEvaluationPage" aria-labelledby="courseEvaluationTitle" aria-hidden="true">
+      <div class="static-page-inner course-evaluation-inner">
         <div class="static-page-top">
-          <button class="static-page-back" type="button" id="closeReportPageButton" aria-label="返回">‹</button>
-          <div style="flex:1; min-width:0;">
-            <h2 class="static-page-title" id="reportTitle">课程报告</h2>
-            <p class="static-page-subtitle" id="reportSubtitle">老师已填写报告后可查看。</p>
-          </div>
+          <button class="static-page-back" type="button" id="closeCourseEvaluationPageButton" aria-label="返回课程详情">‹</button>
+          <div style="flex:1; min-width:0;"><h2 class="static-page-title" id="courseEvaluationTitle">评价</h2></div>
         </div>
-        <div class="report-body" id="reportBody"></div>
+        <div class="course-evaluation-body" id="courseEvaluationBody"></div>
       </div>
     </section>
 
@@ -1933,10 +2015,19 @@
         <span>我的日程</span>
       </button>
     </nav>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </main>
     <aside class="demo-panel" aria-label="演示状态控制">
       <h3>演示状态</h3>
       <p>在这里快速切换常见状态，方便核对找课和预约页面。</p>
+      <div class="demo-group">
+        <div class="demo-group-title">我的页面入口（P4.x）</div>
+        <div class="demo-options" data-demo-group="myPageEntrances"></div>
+      </div>
+      <div class="demo-group" id="aboutVersionDemoControls" hidden>
+        <div class="demo-subsection-label">版本检测结果（仅 Demo）</div>
+        <div class="demo-options" data-demo-group="aboutUpdateResult"></div>
+      </div>
       <div class="demo-flow-title">找课页面编号（P5.x，按流程顺序）</div>
       <div class="demo-subsection-label">命名规则：P5.x = 找课页面编号；PRD 页面详情章节使用 5.4.x。</div>
       <div class="demo-group">
@@ -1966,6 +2057,8 @@
         <div class="demo-group-title">基础演示状态</div>
         <div class="demo-subsection-label">登录状态</div>
         <div class="demo-options" data-demo-group="loginState"></div>
+        <div class="demo-subsection-label">登录校验结果</div>
+        <div class="demo-options" data-demo-group="loginResult"></div>
       </div>
       <div class="demo-group">
         <div class="demo-group-title">付费课教材类型</div>
@@ -1994,13 +2087,11 @@
 
   <div class="backdrop" id="logoutModal" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
     <section class="sheet">
-      <div class="sheet-header"><div><h2 id="logoutTitle">退出登录</h2><p>退出后将返回登录页，当前账号信息仍会保留在原型中。</p></div><button class="close-button" type="button" aria-label="关闭" data-close-modal>×</button></div>
+      <div class="sheet-header"><div><h2 id="logoutTitle">退出登录</h2></div></div>
       <div style="padding: 6px 0 2px; color: #4b5563; line-height: 1.6;">确认要退出当前账号吗？</div>
-      <div class="sheet-footer"><button class="secondary" type="button" data-close-modal>取消</button><button class="primary" type="button" id="confirmLogoutButton">退出登录</button></div>
+      <div class="sheet-footer"><button class="secondary" type="button" data-close-modal>取消</button><button class="primary" type="button" id="confirmLogoutButton">确认</button></div>
     </section>
   </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     const initialStudents = [
@@ -2010,12 +2101,22 @@
     ];
     let students = JSON.parse(localStorage.getItem('academy-app-v2-students') || 'null') || initialStudents;
     let selectedStudentId = Number(localStorage.getItem('academy-app-v2-current-student') || '') || students.find(student => student.main)?.id || students[0]?.id;
-    let accountName = localStorage.getItem('academy-app-v2-account-name') || '莫娜';
+    let accountName = localStorage.getItem('academy-app-v2-account-name') || 'niki name';
+    if (accountName === '莫娜') accountName = 'niki name';
+    let permissionDetailType = 'camera';
+    const permissionGranted = { camera: false, microphone: true, album: true };
+    const currentAppVersion = 'V1.0.0';
+    let aboutHasUpdate = false;
+    let aboutVersionTapCount = 0;
+    let aboutVersionTapTimer = null;
     let activePackageId = 1;
     let pageStack = [];
     let isLoggedIn = localStorage.getItem('academy-app-v2-login-state') !== '0';
     let loginMode = 'code';
     let loginPolicyAccepted = false;
+    let loginValidationResult = 'success';
+    let loginCodeCountdown = 0;
+    let loginCodeCountdownTimer = null;
     let bookingMode = localStorage.getItem('academy-app-v2-booking-mode') || 'trial';
     let trialPointGrantCount = Number(localStorage.getItem('academy-trial-point-grant-count-v1') || '0');
     if (!Number.isFinite(trialPointGrantCount)) trialPointGrantCount = 0;
@@ -2031,13 +2132,20 @@
     let scheduleHistoryFilters = { subject: '', teacher: '', grade: '', status: '' };
     let scheduleHistoryFilterDraft = { ...scheduleHistoryFilters };
     let scheduleHistoryFilterModalField = 'teacher';
+    let scheduleHistoryIncludePendingForTeacher = false;
     let scheduleCalendarExpanded = false;
     let scheduleDemoEmptyState = false;
     let scheduleSelectedDate = '2026-09-03';
     let scheduleBaseMonth = new Date(2026, 8, 1);
-    let activeReportCourseId = null;
-    // P7.7 用户课程报告链接待业务方提供；收到后填入正式 URL。
+    let activeEvaluationCourseId = null;
+    let activeEvaluationPreviewOnly = false;
+    let courseEvaluationDraftScore = 0;
+    let courseEvaluationDraftComment = '';
+const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
+    let courseEvaluations = JSON.parse(localStorage.getItem(courseEvaluationStorageKey) || '{}');
+    // 体验课报告链接待业务方提供；报告从课程详情直接打开，不单独设置 Demo 页面。
     const userCourseReportUrl = '';
+    const policyUrls = { 'user-agreement': '', 'privacy-agreement': '' };
     let activeCourseDetailId = null;
     let scheduleTextbookStep = 'level1';
     let scheduleTextbookLevel1 = '';
@@ -2113,8 +2221,11 @@
     const coursePage = document.getElementById('coursePage');
     const usagePage = document.getElementById('usagePage');
     const permissionPage = document.getElementById('permissionPage');
+    const permissionDetailPage = document.getElementById('permissionDetailPage');
     const accountNamePage = document.getElementById('accountNamePage');
     const policyPage = document.getElementById('policyPage');
+    const privacyPolicyDetailPage = document.getElementById('privacyPolicyDetailPage');
+    const aboutPage = document.getElementById('aboutPage');
     const ratingPage = document.getElementById('ratingPage');
     const deleteAccountPage = document.getElementById('deleteAccountPage');
     const trialQuizPage = document.getElementById('trialQuizPage');
@@ -2122,7 +2233,7 @@
     const trialTimePage = document.getElementById('trialTimePage');
     const schedulePage = document.getElementById('schedulePage');
     const scheduleHistoryFilterPage = document.getElementById('scheduleHistoryFilterPage');
-    const reportPage = document.getElementById('reportPage');
+    const courseEvaluationPage = document.getElementById('courseEvaluationPage');
     const courseDetailPage = document.getElementById('courseDetailPage');
     const courseCancelConfirmModal = document.getElementById('courseCancelConfirmModal');
     const faheemFindPage = document.getElementById('faheemFindPage');
@@ -2156,7 +2267,7 @@
     const scheduleHistoryFilterBody = document.getElementById('scheduleHistoryFilterBody');
     const scheduleHistoryFilterChoiceModal = document.getElementById('scheduleHistoryFilterChoiceModal');
     const scheduleHistoryFilterChoiceList = document.getElementById('scheduleHistoryFilterChoiceList');
-    const reportBody = document.getElementById('reportBody');
+    const courseEvaluationBody = document.getElementById('courseEvaluationBody');
     const courseDetailBody = document.getElementById('courseDetailBody');
     const scheduleTextbookPage = document.getElementById('scheduleTextbookPage');
     const scheduleTextbookBody = document.getElementById('scheduleTextbookBody');
@@ -2171,7 +2282,9 @@
     const toast = document.getElementById('toast');
     const demoStateMeta = document.getElementById('demoStateMeta');
     const demoGroups = {
+      myPageEntrances: document.querySelector('[data-demo-group="myPageEntrances"]'),
       loginState: document.querySelector('[data-demo-group="loginState"]'),
+      loginResult: document.querySelector('[data-demo-group="loginResult"]'),
       bookingMode: document.querySelector('[data-demo-group="bookingMode"]'),
       faheemFind: document.querySelector('[data-demo-group="faheemFindPageShortcuts"]'),
       schedulePageFlow: document.querySelector('[data-demo-group="schedulePageFlow"]'),
@@ -2179,7 +2292,8 @@
       faheemFindCourseState: document.querySelector('[data-demo-group="faheemFindCourseState"]'),
       faheemRequestPages: document.querySelector('[data-demo-group="faheemRequestPages"]'),
       paidTutorialType: document.querySelector('[data-demo-group="paidTutorialType"]'),
-      notIncludedRequestPages: document.querySelector('[data-demo-group="notIncludedRequestPages"]')
+      notIncludedRequestPages: document.querySelector('[data-demo-group="notIncludedRequestPages"]'),
+      aboutUpdateResult: document.querySelector('[data-demo-group="aboutUpdateResult"]')
     };
 
     const packages = [
@@ -2219,6 +2333,15 @@
       { id: 14, list: 'history', student: '奥马尔', courseType: '体验课', subject: '英语', stage: '高中', grade: '高中一年级', teacher: 'Mae Anabeth', title: 'Academy 英语体验课', time: '2026-08-30 13:30', status: '学生缺席', reportStatus: 'pending' },
       { id: 15, list: 'history', student: '莱扬', courseType: '体验课', subject: '阿拉伯语', stage: '初中', grade: '初中八年级', teacher: '', title: 'Academy 阿拉伯语体验课', time: '2026-08-29 13:30', status: '老师缺席', reportStatus: 'pending' }
     ];
+    // Keep one completed trial lesson within the 72-hour evaluation window for Demo review.
+    const evaluationDemoCourse = scheduleCourses.find(item => item.id === 5);
+    if (evaluationDemoCourse) {
+      const evaluationDemoEnd = new Date(Date.now() - 24 * 60 * 60 * 1000);
+      const evaluationDemoStart = new Date(evaluationDemoEnd.getTime() - 30 * 60 * 1000);
+      const toLocalStamp = value => `${dateKey(value)} ${String(value.getHours()).padStart(2, '0')}:${String(value.getMinutes()).padStart(2, '0')}`;
+      evaluationDemoCourse.time = toLocalStamp(evaluationDemoStart);
+      evaluationDemoCourse.completedAt = toLocalStamp(evaluationDemoEnd);
+    }
     const faheemRequests = [
       { id: 1, status: 'searching', subject: '社会学', student: '莎拉', stage: '小学五年级', schoolType: '私立学校', courseType: '体验课', textbook: '商务情景会话 Business English', teacher: '', start: '2026-10-21 18:30', completedAt: '2026-10-21 12:00', submitted: '2026-10-20 15:23' },
       { id: 2, status: 'accepted', subject: '英语', student: '莎拉', stage: '小学五年级', schoolType: '私立学校', courseType: '付费课', textbook: '商务情景会话 Business English', teacher: 'Rochelle Tracy', teacherIntro: '你好，我是 Rochelle Tracy。我热爱通过温和的引导和有趣探索，帮助学生们发现英语的乐趣。我非常期待与大家上课，希望你们能愉快地参与进来。', start: '2026-11-03 18:00', submitted: '2026-10-20 15:23', unread: faheemChatIntroSeen.has(2) ? 0 : 2 },
@@ -2275,8 +2398,11 @@
       coursePage.classList.toggle('open', pageStack[pageStack.length - 1] === 'course');
       usagePage.classList.toggle('open', pageStack[pageStack.length - 1] === 'usage');
       permissionPage.classList.toggle('open', pageStack[pageStack.length - 1] === 'permission');
+      permissionDetailPage.classList.toggle('open', currentPage === 'permission-detail');
       accountNamePage.classList.toggle('open', currentPage === 'account-name');
       policyPage.classList.toggle('open', currentPage === 'policy');
+      privacyPolicyDetailPage.classList.toggle('open', currentPage === 'privacy-policy-detail');
+      aboutPage.classList.toggle('open', currentPage === 'about');
       ratingPage.classList.toggle('open', currentPage === 'rating');
       deleteAccountPage.classList.toggle('open', currentPage === 'delete-account');
       trialQuizPage.classList.toggle('open', pageStack[pageStack.length - 1] === 'trial-quiz');
@@ -2286,7 +2412,7 @@
       schedulePage.classList.toggle('open', pageStack[pageStack.length - 1] === 'schedule');
       scheduleHistoryFilterPage.classList.toggle('open', currentPage === 'schedule-history-filter');
       scheduleClassroomPage.classList.toggle('open', currentPage === 'schedule-classroom');
-      reportPage.classList.toggle('open', pageStack[pageStack.length - 1] === 'report');
+      courseEvaluationPage.classList.toggle('open', currentPage === 'course-evaluation');
       courseDetailPage.classList.toggle('open', pageStack[pageStack.length - 1] === 'course-detail');
       scheduleTextbookPage.classList.toggle('open', currentPage === 'schedule-textbook');
       scheduleSelfTextbookPage.classList.toggle('open', currentPage === 'schedule-self-textbook');
@@ -2296,8 +2422,11 @@
       coursePage.setAttribute('aria-hidden', pageStack[pageStack.length - 1] === 'course' ? 'false' : 'true');
       usagePage.setAttribute('aria-hidden', pageStack[pageStack.length - 1] === 'usage' ? 'false' : 'true');
       permissionPage.setAttribute('aria-hidden', pageStack[pageStack.length - 1] === 'permission' ? 'false' : 'true');
+      permissionDetailPage.setAttribute('aria-hidden', currentPage === 'permission-detail' ? 'false' : 'true');
       accountNamePage.setAttribute('aria-hidden', currentPage === 'account-name' ? 'false' : 'true');
       policyPage.setAttribute('aria-hidden', currentPage === 'policy' ? 'false' : 'true');
+      privacyPolicyDetailPage.setAttribute('aria-hidden', currentPage === 'privacy-policy-detail' ? 'false' : 'true');
+      aboutPage.setAttribute('aria-hidden', currentPage === 'about' ? 'false' : 'true');
       ratingPage.setAttribute('aria-hidden', currentPage === 'rating' ? 'false' : 'true');
       deleteAccountPage.setAttribute('aria-hidden', currentPage === 'delete-account' ? 'false' : 'true');
       trialQuizPage.setAttribute('aria-hidden', pageStack[pageStack.length - 1] === 'trial-quiz' ? 'false' : 'true');
@@ -2307,7 +2436,7 @@
       schedulePage.setAttribute('aria-hidden', pageStack[pageStack.length - 1] === 'schedule' ? 'false' : 'true');
       scheduleHistoryFilterPage.setAttribute('aria-hidden', currentPage === 'schedule-history-filter' ? 'false' : 'true');
       scheduleClassroomPage.setAttribute('aria-hidden', currentPage === 'schedule-classroom' ? 'false' : 'true');
-      reportPage.setAttribute('aria-hidden', pageStack[pageStack.length - 1] === 'report' ? 'false' : 'true');
+      courseEvaluationPage.setAttribute('aria-hidden', currentPage === 'course-evaluation' ? 'false' : 'true');
       courseDetailPage.setAttribute('aria-hidden', pageStack[pageStack.length - 1] === 'course-detail' ? 'false' : 'true');
       scheduleTextbookPage.setAttribute('aria-hidden', currentPage === 'schedule-textbook' ? 'false' : 'true');
       scheduleSelfTextbookPage.setAttribute('aria-hidden', currentPage === 'schedule-self-textbook' ? 'false' : 'true');
@@ -2322,18 +2451,147 @@
     function closeCoursePage() { if (pageStack[pageStack.length - 1] === 'course') pageStack.pop(); syncPages(); }
     function openUsagePage(packageId) { activePackageId = Number(packageId); pageStack = ['course', 'usage']; renderCoursePackages(); renderUsageRecords(); syncPages(); }
     function closeUsagePage() { if (pageStack[pageStack.length - 1] === 'usage') pageStack.pop(); syncPages(); }
-    function openPermissionPage() { pageStack = ['permission']; syncPages(); }
-    function closePermissionPage() { if (pageStack[pageStack.length - 1] === 'permission') pageStack.pop(); syncPages(); }
+    function openPermissionPage() { renderPermissionStatuses(); pageStack = ['permission']; syncPages(); renderDemoControls(); }
+    function closePermissionPage() { if (pageStack[pageStack.length - 1] === 'permission') pageStack.pop(); syncPages(); renderDemoControls(); }
+    function renderPermissionStatuses() {
+      document.querySelectorAll('[data-permission-status]').forEach(status => {
+        const granted = Boolean(permissionGranted[status.dataset.permissionStatus]);
+        status.classList.toggle('permission-needs-setup', !granted);
+        status.firstChild.textContent = granted ? '已允许 ' : '权限设置 ';
+      });
+    }
+    function renderPermissionDetail() {
+      const details = {
+        camera: {
+          title: '摄像头',
+          question: '为什么需要获取我的摄像头？',
+          reasons: ['1. 为了实现教室上课需要访问摄像头', '2. 为了实现设置头像拍照访问摄像头', '3. 为了实现海报分享拍照需要访问摄像头权限'],
+          assurance: '我们承诺只在为您提供服务或必要的场景中申请获取您设备的摄像头权限。在您同意开启摄像头权限以后，只有您主动进入客户端教室时，本客户端才会通过摄像头获取视频信息。'
+        },
+        microphone: {
+          title: '麦克风',
+          question: '为什么需要获取我的麦克风？',
+          reasons: ['1. 为了实现课前预习语音打分需要访问麦克风权限', '2. 为了实现教室上课需要访问麦克风权限', '3. 为了实现课后复习语音打分需要访问麦克风权限', '4. 为了实现单元测试语音打分需要访问麦克风权限', '5. 为了实现录制绘本需要访问麦克风权限'],
+          assurance: '我们承诺只在为您提供服务或必要的场景中申请获取您设备的麦克风权限。在您同意开启麦克风权限以后，只有您主动进入教室并点击录音时，本客户端才会通过麦克风获取音频信息。'
+        },
+        album: {
+          title: '相册',
+          question: '为什么需要获取我的相册权限？',
+          reasons: ['1. 为您提供设置头像、上传照片的功能'],
+          assurance: '我们承诺只在为您提供服务或必要的场景中申请获取您设备的相册权限。在您同意开启相册权限以后，只有您主动上传头像时，才会读取您的相册。'
+        }
+      }[permissionDetailType] || null;
+      if (!details) return;
+      document.getElementById('permissionDetailTitle').textContent = details.title;
+      document.getElementById('permissionDetailBody').innerHTML = `
+        <section class="permission-detail-section">
+          <h3>${escapeHtml(details.question)}</h3>
+          <ul class="permission-reason-list">${details.reasons.map(reason => `<li>${escapeHtml(reason)}</li>`).join('')}</ul>
+          <p>${escapeHtml(details.assurance)}</p>
+        </section>
+        <section class="permission-detail-section">
+          <h3>如何进行权限设置？能否停止授权？</h3>
+          <p>如要开启或关闭权限授予，请按照以下步骤操作：</p>
+          <ol class="permission-setting-steps"><li>打开手机设置</li><li>在应用列表内找到应用</li><li>点击进入，查看或修改设置权限</li></ol>
+          <button class="permission-settings-button" type="button" data-permission-settings>去设置</button>
+        </section>
+        <section class="permission-detail-section">
+          <div class="permission-safety-copy">
+            <h3>如何保障我的信息安全？</h3>
+            <p>我们会采取服务政策要求的措施保护您提供的个人信息安全，防止个人信息遭到未经授权访问、公开披露、使用、修改、损坏或者丢失。我们有行业先进的以数据为核心，围绕数据生命周期进行的数据安全管理体系，从组织建设、制度设计、人员管理、产品技术方面等多维度提升整个系统的安全性。关于我们对于您的个人信息的收集、使用、共享的详尽方式以及我们所能提供的个人信息安全技术措施，您可查看我们相应的产品或者服务隐私政策。</p>
+            <button class="permission-policy-link" type="button" data-open-privacy-policy-detail><span>阅读隐私政策</span><span>›</span></button>
+          </div>
+        </section>`;
+    }
+    function openPermissionDetail(type) {
+      if (!['camera', 'microphone', 'album'].includes(type)) return;
+      permissionDetailType = type;
+      renderPermissionDetail();
+      pageStack = ['permission', 'permission-detail'];
+      syncPages();
+      renderDemoControls();
+      if (!permissionGranted[type]) showToast(`正在申请${type === 'camera' ? '摄像头' : type === 'microphone' ? '麦克风' : '相册'}权限`);
+    }
+    function closePermissionDetail() { if (pageStack.at(-1) === 'permission-detail') pageStack.pop(); syncPages(); renderDemoControls(); }
     function renderAccountNamePage() {
       const input = document.getElementById('accountNameInput');
       const saveButton = document.getElementById('saveAccountNameButton');
       input.value = accountName;
       saveButton.disabled = !accountName.trim();
     }
-    function openAccountNamePage() { renderAccountNamePage(); pageStack = ['account-name']; syncPages(); }
-    function closeAccountNamePage() { if (pageStack[pageStack.length - 1] === 'account-name') pageStack.pop(); syncPages(); }
-    function openPolicyPage() { pageStack = ['policy']; syncPages(); }
-    function closePolicyPage() { if (pageStack[pageStack.length - 1] === 'policy') pageStack.pop(); syncPages(); }
+    function openAccountNamePage() { renderAccountNamePage(); pageStack = ['account-name']; syncPages(); renderDemoControls(); }
+    function closeAccountNamePage() { if (pageStack[pageStack.length - 1] === 'account-name') pageStack.pop(); syncPages(); renderDemoControls(); }
+    function openPolicyPage() { pageStack = ['policy']; syncPages(); renderDemoControls(); }
+    function closePolicyPage() { if (pageStack[pageStack.length - 1] === 'policy') pageStack.pop(); syncPages(); renderDemoControls(); }
+    function openPrivacyPolicyDetail() {
+      if (pageStack.at(-1) !== 'permission-detail' && pageStack.at(-1) !== 'policy') pageStack = ['policy'];
+      pageStack.push('privacy-policy-detail');
+      syncPages();
+      renderDemoControls();
+    }
+    function openPolicyLink(type) {
+      const url = policyUrls[type];
+      if (!url) return;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+    function closePrivacyPolicyDetail() { if (pageStack.at(-1) === 'privacy-policy-detail') pageStack.pop(); syncPages(); renderDemoControls(); }
+    function openAboutPage() {
+      document.getElementById('aboutVersionButton').textContent = currentAppVersion;
+      pageStack = ['about'];
+      syncPages();
+      renderDemoControls();
+    }
+    function closeAboutPage() { if (pageStack[pageStack.length - 1] === 'about') pageStack.pop(); syncPages(); renderDemoControls(); }
+    function setAboutUpdateResult(hasUpdate) {
+      aboutHasUpdate = hasUpdate;
+      renderDemoControls();
+    }
+    function checkAboutUpdateByVersionTap() {
+      aboutVersionTapCount += 1;
+      clearTimeout(aboutVersionTapTimer);
+      if (aboutVersionTapCount < 2) {
+        aboutVersionTapTimer = setTimeout(() => { aboutVersionTapCount = 0; }, 650);
+        return;
+      }
+      aboutVersionTapCount = 0;
+      if (aboutHasUpdate) document.getElementById('aboutUpdatePrompt').hidden = false;
+      else showToast('当前暂无更新版本');
+    }
+    function ensureLoggedInForProfileDemo() {
+      if (!isLoggedIn) {
+        isLoggedIn = true;
+        persistLogin();
+        renderLoginPage();
+      }
+    }
+    function openMyPageDemo(action) {
+      if (action === 'login') {
+        pageStack = [];
+        isLoggedIn = false;
+        loginPolicyAccepted = false;
+        document.getElementById('loginCodeInput').value = '';
+        document.getElementById('loginPasswordInput').value = '';
+        persistLogin();
+        renderLoginPage();
+        syncPages();
+        renderDemoControls();
+        return;
+      }
+      ensureLoggedInForProfileDemo();
+      if (action === 'logout') {
+        pageStack = [];
+        syncPages();
+        openModal(logoutModal);
+      } else if (action === 'home') {
+        pageStack = [];
+        syncPages();
+      } else if (action === 'name') openAccountNamePage();
+      else if (action === 'permissions') openPermissionPage();
+      else if (action === 'policy') openPolicyPage();
+      else if (action === 'about') openAboutPage();
+      else if (action === 'delete') openDeleteAccountPage();
+      renderDemoControls();
+    }
     function saveAccountName() {
       const value = document.getElementById('accountNameInput').value.trim();
       if (!value) return;
@@ -2354,16 +2612,32 @@
       document.getElementById('submitAcademyRatingButton').disabled = academyProfileRating === 0;
     }
     function openDeleteAccountPage() {
-      const input = document.getElementById('deleteAccountConfirmInput');
-      input.value = '';
+      document.getElementById('deleteAccountRiskAcknowledgement').checked = false;
       document.getElementById('confirmDeleteAccountButton').disabled = true;
       pageStack = ['delete-account'];
       syncPages();
+      renderDemoControls();
     }
-    function closeDeleteAccountPage() { if (pageStack[pageStack.length - 1] === 'delete-account') pageStack.pop(); syncPages(); }
+    function closeDeleteAccountPage() { if (pageStack[pageStack.length - 1] === 'delete-account') pageStack.pop(); syncPages(); renderDemoControls(); }
     function openSchedulePage() {
       pageStack = ['schedule'];
       scheduleView = 'pending';
+      scheduleHistoryIncludePendingForTeacher = false;
+      scheduleDemoEmptyState = false;
+      scheduleCalendarExpanded = false;
+      scheduleSelectedDate = '2026-09-03';
+      scheduleBaseMonth = new Date(2026, 8, 1);
+      renderSchedulePage();
+      syncPages();
+      renderDemoControls();
+    }
+    function openTeacherHistoryFromRequest(request) {
+      if (!request?.teacher) return;
+      pageStack = ['schedule'];
+      scheduleView = 'history';
+      scheduleHistoryFilters = { subject: '', teacher: request.teacher, grade: '', status: '' };
+      scheduleHistoryFilterDraft = { ...scheduleHistoryFilters };
+      scheduleHistoryIncludePendingForTeacher = true;
       scheduleDemoEmptyState = false;
       scheduleCalendarExpanded = false;
       scheduleSelectedDate = '2026-09-03';
@@ -2381,10 +2655,76 @@
       }
       window.open(userCourseReportUrl, '_blank', 'noopener,noreferrer');
     }
-    function closeReportPage() {
-      if (pageStack[pageStack.length - 1] === 'report') pageStack.pop();
-      renderSchedulePage();
+    function openCourseEvaluationPage(courseId, previewOnly = false) {
+      const course = scheduleCourses.find(item => Number(item.id) === Number(courseId));
+      if (!course || (!previewOnly && course.status !== '已完成')) return;
+      const saved = courseEvaluations[String(course.id)];
+      if (!previewOnly && !saved && !canRateCourse(course)) return;
+      activeEvaluationCourseId = course.id;
+      activeEvaluationPreviewOnly = previewOnly;
+      courseEvaluationDraftScore = saved?.score || 0;
+      courseEvaluationDraftComment = saved?.comment || '';
+      renderCourseEvaluationPage();
+      pageStack = ['schedule', 'course-detail', 'course-evaluation'];
       syncPages();
+      renderDemoControls();
+    }
+    function closeCourseEvaluationPage() {
+      if (pageStack.at(-1) === 'course-evaluation') pageStack.pop();
+      activeEvaluationPreviewOnly = false;
+      renderCourseDetailPage();
+      syncPages();
+      renderDemoControls();
+    }
+    function persistCourseEvaluations() {
+      localStorage.setItem(courseEvaluationStorageKey, JSON.stringify(courseEvaluations));
+    }
+    function renderCourseEvaluationPage() {
+      const course = scheduleCourses.find(item => Number(item.id) === Number(activeEvaluationCourseId));
+      if (!course) {
+        courseEvaluationBody.innerHTML = '<div class="schedule-empty">暂无课程评价</div>';
+        return;
+      }
+      const saved = courseEvaluations[String(course.id)];
+      const readOnly = Boolean(saved);
+      const score = readOnly ? Number(saved.score) : courseEvaluationDraftScore;
+      const labels = ['', '我对今天的课程不满意', '我对今天的课程不满意', '我觉得今天的课程一般', '我觉得今天的课程一般', '我觉得今天的课不错'];
+      const teacherName = course.teacher || '老师';
+      const dateInfo = formatCourseDate(course.time);
+      const courseTime = course.endTime ? `${dateInfo.time}–${course.endTime}` : dateInfo.time;
+      const textbookInfo = [course.textbookLevel1, course.textbookLevel2, course.textbookLevel3].filter(Boolean).join(' / ') || course.textbook || course.title || '—';
+      const comment = saved?.comment ?? courseEvaluationDraftComment;
+      courseEvaluationBody.innerHTML = `
+        <div class="course-evaluation-teacher">
+          <div class="course-evaluation-teacher-copy"><strong>${escapeHtml(teacherName)}</strong><span>${escapeHtml(course.grade)} · ${escapeHtml(course.subject)}</span></div>
+          <span class="course-evaluation-avatar" aria-label="${escapeHtml(teacherName)}头像">${escapeHtml(initials(teacherName))}</span>
+        </div>
+        <div class="course-evaluation-meta">
+          <div class="course-evaluation-meta-row"><span>上课时间</span><strong>${escapeHtml(dateInfo.date)} ${escapeHtml(courseTime)}</strong></div>
+          <div class="course-evaluation-meta-row"><span>教材信息</span><strong>${escapeHtml(textbookInfo)}</strong></div>
+        </div>
+        <div class="course-evaluation-prompt"><small>课程评价</small>今天的课程体验如何？</div>
+        <div class="course-evaluation-stars" role="group" aria-label="课程评分">${[1,2,3,4,5].map(value => `<button class="course-evaluation-star ${value <= score ? 'active' : ''}" type="button" data-course-evaluation-score="${value}" aria-label="${value} 星" ${readOnly ? 'disabled' : ''}>★</button>`).join('')}</div>
+        <p class="course-evaluation-rating-label">${labels[score] || ''}</p>
+        <textarea class="course-evaluation-text" id="courseEvaluationText" maxlength="200" placeholder="请分享你对本次课程的体验" ${readOnly ? 'readonly' : ''}>${escapeHtml(comment)}</textarea>
+        <p class="course-evaluation-counter" id="courseEvaluationTextCount">${String(comment).length}/200</p>
+        ${readOnly ? '' : '<button class="course-evaluation-submit" id="courseEvaluationSubmitButton" type="button" disabled>提交评价</button>'}
+      `;
+      const submitButton = document.getElementById('courseEvaluationSubmitButton');
+      if (submitButton) submitButton.disabled = score < 1;
+    }
+    function submitCourseEvaluation() {
+      const course = scheduleCourses.find(item => Number(item.id) === Number(activeEvaluationCourseId));
+      if (!course || courseEvaluationDraftScore < 1 || (!activeEvaluationPreviewOnly && !canRateCourse(course))) return;
+      const comment = document.getElementById('courseEvaluationText')?.value || '';
+      const evaluation = { score: courseEvaluationDraftScore, comment, submittedAt: new Date().toISOString() };
+      courseEvaluations[String(course.id)] = evaluation;
+      course.evaluation = evaluation;
+      persistCourseEvaluations();
+      renderCourseEvaluationPage();
+      renderCourseDetailPage();
+      renderScheduleCourses();
+      showToast('评价提交成功。');
     }
     function openCourseDetailPage(courseId) {
       activeCourseDetailId = Number(courseId);
@@ -2479,14 +2819,15 @@
         openCourseDetailPage(course.id);
         openCourseTextbookEditor(course.id);
         chooseScheduleTextbook('level1', '自己提供教材');
-      } else if (pageKey === 'course-report') {
-        const trialCourse = scheduleCourses.find(item => item.courseType.includes('体验') && item.reportStatus === 'submitted');
-        if (trialCourse) openReportPage(trialCourse.id);
-        else showToast('暂无可查看的体验课报告。');
+      } else if (pageKey === 'course-evaluation') {
+        const trialCourse = scheduleCourses.find(item => item.courseType.includes('体验') && item.status === '已完成' && (courseEvaluations[String(item.id)] || canRateCourse(item)));
+        if (trialCourse) openCourseEvaluationPage(trialCourse.id);
+        else showToast('暂无可评价的体验课。');
       }
     }
     function setLoginState(loggedIn) {
       isLoggedIn = loggedIn;
+      if (!loggedIn) loginPolicyAccepted = false;
       pageStack = [];
       persistLogin();
       if (loggedIn && faheemFindCourseState !== 'trial-zero') autoGrantTrialPointsOnLogin();
@@ -2498,6 +2839,32 @@
     function setLoginMode(mode) {
       loginMode = mode;
       renderLoginPage();
+    }
+    function isValidLoginPhone(value) { return /^5\d{8}$/.test(value); }
+    function setLoginValidationResult(result) {
+      loginValidationResult = result;
+      renderDemoControls();
+    }
+    function sendLoginCode() {
+      const phone = document.getElementById('loginPhoneInput').value.trim();
+      if (!isValidLoginPhone(phone)) {
+        showToast('请输入正确的手机号');
+        return;
+      }
+      if (loginCodeCountdown > 0) return;
+      loginCodeCountdown = 60;
+      showToast('验证码已发送');
+      renderLoginPage();
+      clearInterval(loginCodeCountdownTimer);
+      loginCodeCountdownTimer = setInterval(() => {
+        loginCodeCountdown -= 1;
+        if (loginCodeCountdown <= 0) {
+          loginCodeCountdown = 0;
+          clearInterval(loginCodeCountdownTimer);
+          loginCodeCountdownTimer = null;
+        }
+        renderLoginPage();
+      }, 1000);
     }
     function ensureFirstTrialPoint() {
       const trialPkg = trialPackage();
@@ -2522,8 +2889,15 @@
       return true;
     }
     function submitLogin() {
+      const phone = document.getElementById('loginPhoneInput').value.trim();
+      const credential = document.getElementById(loginMode === 'code' ? 'loginCodeInput' : 'loginPasswordInput').value.trim();
       if (!loginPolicyAccepted) {
-        showToast('请先阅读并同意用户协议和个人信息保护政策');
+        showToast('请阅读并同意协议');
+        return;
+      }
+      if (!isValidLoginPhone(phone) || !credential) return;
+      if (loginValidationResult !== 'success') {
+        showToast('请输入正确的手机号或验证码');
         return;
       }
       isLoggedIn = true;
@@ -2539,10 +2913,10 @@
     function syncNavActive() {
       const current = pageStack[pageStack.length - 1] || 'my';
       const activeMap = {
-        myNav: !pageStack.length || ['student', 'student-form', 'course', 'usage', 'permission', 'account-name', 'policy', 'rating', 'delete-account'].includes(current),
+        myNav: !pageStack.length || ['student', 'student-form', 'course', 'usage', 'permission', 'permission-detail', 'account-name', 'policy', 'privacy-policy-detail', 'about', 'rating', 'delete-account'].includes(current),
         findCourseNav: (['faheem-find', 'trial-quiz', 'trial-subject', 'trial-time', 'trial-support'].includes(current)) && !(current === 'faheem-find' && faheemFindView === 'textbook' && faheemFindTextbookMode === 'course-detail'),
         scheduleNav: ['faheem-requests', 'faheem-request-subpage'].includes(current),
-      scheduleCalendarNav: ['schedule', 'schedule-history-filter', 'report', 'course-detail', 'schedule-classroom', 'schedule-textbook', 'schedule-self-textbook'].includes(current)
+      scheduleCalendarNav: ['schedule', 'schedule-history-filter', 'course-evaluation', 'course-detail', 'schedule-classroom', 'schedule-textbook', 'schedule-self-textbook'].includes(current)
       };
       Object.entries(activeMap).forEach(([id, active]) => {
         const item = document.getElementById(id);
@@ -3483,8 +3857,14 @@
         return matchesState && (!query || haystack.includes(query));
       });
       visible.sort((a, b) => {
-        if (faheemRequestSort === 'subject') return a.subject.localeCompare(b.subject, 'zh-CN');
-        if (faheemRequestSort === 'status') return faheemRequestStatusMeta[a.status].label.localeCompare(faheemRequestStatusMeta[b.status].label, 'zh-CN');
+        if (faheemRequestSort === 'subject') {
+          const subjectOrder = { '英语': 0, '阿拉伯语': 1, '数学': 2 };
+          return (subjectOrder[a.subject] ?? Number.MAX_SAFE_INTEGER) - (subjectOrder[b.subject] ?? Number.MAX_SAFE_INTEGER);
+        }
+        if (faheemRequestSort === 'status') {
+          const statusOrder = { accepted: 0, searching: 1, closed: 2 };
+          return (statusOrder[a.status] ?? Number.MAX_SAFE_INTEGER) - (statusOrder[b.status] ?? Number.MAX_SAFE_INTEGER);
+        }
         return b.submitted.localeCompare(a.submitted);
       });
       faheemRequestCount.textContent = String(visible.length);
@@ -3566,6 +3946,10 @@
       if (!target) return;
       activeFaheemRequestId = target.requestId;
       const request = faheemRequests.find(item => item.id === target.requestId);
+      if (pageKey === 'course-records' && request) {
+        openTeacherHistoryFromRequest(request);
+        return;
+      }
       if (request) {
         faheemRequestDisplay = request.status;
         faheemRequestFilterStatus = request.status;
@@ -3857,14 +4241,20 @@
       return `<div class="rating-page"><div class="paid-flow-label">Academy 付费课全流程 · 课程评价</div><div class="rating-avatar">${escapeHtml(item.teacher.slice(0,1))}</div><h3>这节课怎么样？</h3><p>${escapeHtml(item.teacher)} · ${escapeHtml(item.subject)}</p><div class="rating-stars" aria-label="课程评分">${[1,2,3,4,5].map(score => `<button class="rating-star" type="button" data-rating-score="${score}" aria-label="${score} 星">${score <= paidFlowRating ? '★' : '☆'}</button>`).join('')}</div><textarea class="rating-text" id="paidFlowRatingText" placeholder="写下对老师和课程的反馈（选填）"></textarea>${paidFlowRating < 5 ? '<button class="request-secondary" type="button" data-request-action="change-teacher">换老师</button>' : ''}<button class="request-primary" type="button" data-request-action="submit-rating">提交评价</button></div>`;
     }
     function courseRatingDeadline(item) {
-      const source = item?.completedAt || item?.start || '';
+      const source = item?.completedAt || item?.time || item?.start || '';
       const courseEnd = new Date(String(source).replace(' ', 'T'));
       if (Number.isNaN(courseEnd.getTime())) return null;
       return courseEnd.getTime() + 72 * 60 * 60 * 1000;
     }
     function canRateCourse(item) {
       const deadline = courseRatingDeadline(item);
-      return deadline !== null && Date.now() <= deadline;
+      return item?.status === '已完成' && deadline !== null && Date.now() <= deadline;
+    }
+    function courseEvaluationAction(item) {
+      if (item?.status !== '已完成') return '';
+      const saved = courseEvaluations[String(item.id)];
+      if (!saved && !canRateCourse(item)) return '';
+      return `<button class="request-secondary" type="button" data-open-course-evaluation="${item.id}">${saved ? '查看评价' : '评价'}</button>`;
     }
     function renderCompletedStatusActions(item) {
       const rating = canRateCourse(item) ? `<div class="inline-rating"><div class="inline-rating-title">评价老师</div><div class="inline-rating-teacher">${escapeHtml(item.teacher)} · ${escapeHtml(item.subject)}</div><div class="rating-stars" aria-label="课程评分">${[1,2,3,4,5].map(score => `<button class="rating-star" type="button" data-rating-score="${score}" aria-label="${score} 星">${score <= paidFlowRating ? '★' : '☆'}</button>`).join('')}</div><button class="request-secondary" type="button" data-request-action="submit-inline-rating">提交评价</button></div>` : '';
@@ -4066,6 +4456,12 @@
     }
     function trialSubjectIsSelected(subject) { return trialSelectedSubject === subject; }
     function renderLoginPage() {
+      const phoneInput = document.getElementById('loginPhoneInput');
+      const codeInput = document.getElementById('loginCodeInput');
+      const passwordInput = document.getElementById('loginPasswordInput');
+      const credentialInput = loginMode === 'code' ? codeInput : passwordInput;
+      const sendCodeButton = document.getElementById('sendCodeButton');
+      const loginSubmitButton = document.getElementById('loginSubmitButton');
       document.querySelectorAll('[data-login-mode]').forEach(tab => {
         const active = tab.dataset.loginMode === loginMode;
         tab.classList.toggle('active', active);
@@ -4074,7 +4470,11 @@
       document.getElementById('loginCodeField').hidden = loginMode !== 'code';
       document.getElementById('loginPasswordField').hidden = loginMode !== 'password';
       document.getElementById('loginPolicyCheck').classList.toggle('active', loginPolicyAccepted);
-      document.getElementById('loginRuleNote').textContent = '普通 APP 入口：用户先注册或登录进入 APP；首次进入体验课预约前，检查当前体验课点数。';
+      const phoneValid = isValidLoginPhone(phoneInput.value.trim());
+      phoneInput.setAttribute('aria-invalid', phoneInput.value.trim() && !phoneValid ? 'true' : 'false');
+      sendCodeButton.textContent = loginCodeCountdown > 0 ? `${loginCodeCountdown}秒后重新获取` : '获取验证码';
+      sendCodeButton.disabled = loginCodeCountdown > 0;
+      loginSubmitButton.disabled = !phoneValid || !credentialInput.value.trim();
     }
     function setTrialQuestionnaireState(done) {
       trialQuestionnaireDone = done;
@@ -4364,14 +4764,37 @@
       document.getElementById('calendarToggleButton').textContent = scheduleCalendarExpanded ? '⌃' : '⌄';
       document.getElementById('calendarToggleButton').setAttribute('aria-label', scheduleCalendarExpanded ? '收起本周' : '展开本月');
     }
+    function scheduleCourseCanUploadMaterial(course) {
+      if (!course || course.list !== 'pending' || course.status !== '待上课' || course.materialUploaded) return false;
+      if (course.courseType?.includes('体验')) return true;
+      return course.courseType?.includes('付费')
+        && course.textbookLevel1 === '自己提供教材'
+        && !String(course.textbook || '').trim();
+    }
+    function scheduleCourseCanEnterClassroom(course) {
+      if (!course || course.list !== 'pending' || course.status !== '待上课') return false;
+      const startAt = new Date(course.time.replace(' ', 'T'));
+      if (Number.isNaN(startAt.getTime())) return false;
+      // Demo clock follows the default calendar day and the 9:41 status-bar time.
+      const demoNow = new Date(`${scheduleSelectedDate || '2026-09-03'}T09:41:00`);
+      const entryWindowStart = startAt.getTime() - 5 * 60 * 1000;
+      return demoNow.getTime() >= entryWindowStart
+        && (isScheduleTeacherEntered(course.id) || demoNow.getTime() >= startAt.getTime());
+    }
     function renderCourseCard(course) {
       const dateInfo = formatCourseDate(course.time);
+      const showStatus = course.list === 'history';
       const teacherLine = course.teacher
-        ? `<div class="teacher-line"><span class="teacher-avatar">${initials(course.teacher)}</span><span>${course.teacher}</span><span class="course-status">${course.status}</span></div>`
-        : `<div class="teacher-line"><span>老师待分配</span><span class="course-status">${course.status}</span></div>`;
-      const actions = course.list === 'pending' ? `
+        ? `<div class="teacher-line"><span class="teacher-avatar">${initials(course.teacher)}</span><span>${course.teacher}</span>${showStatus ? `<span class="course-status">${course.status}</span>` : ''}</div>`
+        : `<div class="teacher-line"><span>老师待分配</span>${showStatus ? `<span class="course-status">${course.status}</span>` : ''}</div>`;
+      const cardAction = scheduleCourseCanEnterClassroom(course)
+        ? `<button class="primary" type="button" data-course-action="enter" data-course-id="${course.id}">进入教室</button>`
+        : scheduleCourseCanUploadMaterial(course)
+          ? `<button class="secondary" type="button" data-course-action="upload-textbook" data-course-id="${course.id}">上传教材</button>`
+          : '';
+      const actions = cardAction ? `
         <div class="course-card-actions">
-          <button class="primary" type="button" data-course-action="enter" data-course-id="${course.id}">进入课堂</button>
+          ${cardAction}
         </div>
       ` : '';
       return `
@@ -4386,26 +4809,6 @@
           </div>
           ${actions}
         </article>
-      `;
-    }
-    function renderReportPage() {
-      const course = scheduleCourses.find(item => item.id === activeReportCourseId);
-      if (!course || course.reportStatus !== 'submitted') {
-        document.getElementById('reportTitle').textContent = '课程报告';
-        document.getElementById('reportSubtitle').textContent = '当前课程暂无可查看报告。';
-        reportBody.innerHTML = '<div class="schedule-empty">报告待完成</div>';
-        return;
-      }
-      document.getElementById('reportTitle').textContent = course.reportTitle || `${course.courseType}报告`;
-      document.getElementById('reportSubtitle').textContent = `${course.student} · ${course.subject} · ${formatCourseDate(course.time).date}`;
-      reportBody.innerHTML = `
-        <div class="report-summary">${course.reportSummary || '老师已填写本节课程报告。'}</div>
-        ${(course.reportSections || []).map(section => `
-          <section class="report-section">
-            <h3>${section.title}</h3>
-            <p>${section.body}</p>
-          </section>
-        `).join('')}
       `;
     }
     function courseTextbook(course) {
@@ -4478,7 +4881,7 @@
       renderDemoControls();
     }
     function openScheduleMaterialUploadPage(courseId, fromTextbookEditor = false) {
-      activeCourseDetailId = courseId;
+      activeCourseDetailId = Number(courseId);
       pageStack = fromTextbookEditor
         ? ['schedule', 'course-detail', 'schedule-textbook', 'schedule-self-textbook']
         : ['schedule', 'course-detail', 'schedule-self-textbook'];
@@ -4538,6 +4941,8 @@
     }
     function submitMaterialUpload() {
       if (!selectedMaterialFiles.length) return;
+      const course = scheduleCourses.find(item => item.id === Number(activeCourseDetailId));
+      if (course) course.materialUploaded = true;
       selectedMaterialFiles = [];
       selectedMaterialSource = '';
       pageStack = ['schedule', 'course-detail'];
@@ -4587,14 +4992,15 @@
       const lessonTitle = course.textbookLevel3 || course.title;
       const bookPath = [course.textbookLevel1, course.textbookLevel2].filter(Boolean).join(' / ');
       const teacherName = course.teacher || '老师待分配';
+      const savedEvaluation = courseEvaluations[String(course.id)];
       const detailActions = [
-        course.courseType.includes('付费') ? `<button class="request-secondary" type="button" data-course-action="edit-textbook" data-course-id="${course.id}">修改教材</button>` : '',
+        `<button class="request-primary" type="button" data-course-action="enter" data-course-id="${course.id}">进入教室</button>`,
+        `<button class="request-secondary" type="button" data-course-action="edit-textbook" data-course-id="${course.id}">修改教材</button>`,
         `<button class="request-secondary" type="button" data-course-action="upload-textbook" data-course-id="${course.id}">上传教材</button>`,
-        course.list === 'pending' ? `<button class="request-primary" type="button" data-course-action="enter" data-course-id="${course.id}">进入教室</button>` : '',
-        course.list === 'pending' ? `<button class="request-secondary" type="button" data-course-action="cancel" data-course-id="${course.id}">取消课程</button>` : '',
-        course.courseType.includes('体验') && course.reportStatus === 'submitted' ? `<button class="request-secondary" type="button" data-open-report="${course.id}">查看报告</button>` : '',
-        course.replayAvailable ? `<button class="request-secondary" type="button" data-toast="课程回放入口（原型演示）">查看课程回放</button>` : ''
-      ].filter(Boolean).join('');
+        `<button class="request-secondary" type="button" data-course-action="cancel" data-course-id="${course.id}">取消课程</button>`,
+        `<button class="request-secondary" type="button" data-open-report="${course.id}">查看报告</button>`,
+        `<button class="request-secondary" type="button" data-open-course-evaluation-preview="${course.id}">${savedEvaluation ? '查看评价' : '评价'}</button>`
+      ].join('');
       document.getElementById('courseDetailTitle').textContent = '课程详情';
       document.getElementById('courseDetailSubtitle').textContent = '';
       courseDetailBody.innerHTML = `
@@ -4651,7 +5057,10 @@
           ? `<section class="schedule-other-booked-list"><p class="course-other-booked-note">其他已约课程</p>${otherBookedCourses.map(renderCourseCard).join('')}</section>`
           : '<div class="schedule-empty schedule-empty-guided"><span class="schedule-empty-guided-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"></rect><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9h17M12 12.5v5M9.5 15h5"></path></svg></span><p>当天暂无课程</p></div>';
       }
-      const allHistoryCourses = scheduleCourses.filter(course => course.list === 'history');
+      const selectedTeacher = scheduleHistoryFilters.teacher;
+      const allHistoryCourses = scheduleCourses.filter(course => course.list === 'history' || (
+        scheduleHistoryIncludePendingForTeacher && course.list === 'pending' && selectedTeacher && course.teacher === selectedTeacher
+      ));
       const historyCourses = allHistoryCourses
         .filter(course => ['subject', 'teacher', 'grade', 'status'].every(key => !scheduleHistoryFilters[key] || course[key] === scheduleHistoryFilters[key]))
         .sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
@@ -4713,6 +5122,7 @@
     }
     function applyScheduleHistoryFilter() {
       scheduleHistoryFilters = { ...scheduleHistoryFilterDraft };
+      scheduleHistoryIncludePendingForTeacher = false;
       if (pageStack.at(-1) === 'schedule-history-filter') pageStack.pop();
       renderSchedulePage();
       syncPages();
@@ -4720,6 +5130,7 @@
     }
     function resetScheduleHistoryFilter() {
       scheduleHistoryFilterDraft = { subject: '', teacher: '', grade: '', status: '' };
+      scheduleHistoryIncludePendingForTeacher = false;
       renderScheduleHistoryFilterPage();
     }
     function renderSchedulePage() {
@@ -4965,9 +5376,27 @@
     }
     function renderDemoControls() {
       const trialPkg = trialPackage();
+      const myPageEntranceOptions = [
+        { key: 'login', pageNo: 'P4.1', label: '登录', active: !isLoggedIn, hint: '展示登录页' },
+        { key: 'logout', pageNo: 'P4.1', label: '退出登录', active: logoutModal.classList.contains('open'), hint: '打开退出确认弹窗' },
+        { key: 'delete', pageNo: 'P4.2', label: '删除账户', active: pageStack.at(-1) === 'delete-account', hint: '进入删除账户页' },
+        { key: 'home', pageNo: 'P4.3', label: '我的页面', active: !pageStack.length && isLoggedIn, hint: '展示我的页面首页' },
+        { key: 'name', pageNo: 'P4.4', label: '修改用户信息', active: pageStack.at(-1) === 'account-name', hint: '进入修改名字页' },
+        { key: 'permissions', pageNo: 'P4.5', label: '应用权限', active: ['permission', 'permission-detail'].includes(pageStack.at(-1)), hint: '查看系统权限设置' },
+        { key: 'policy', pageNo: 'P4.6', label: '协议与隐私', active: ['policy', 'privacy-policy-detail'].includes(pageStack.at(-1)), hint: '查看用户协议与隐私政策' },
+        { key: 'about', pageNo: 'P4.7', label: '关于我们', active: pageStack.at(-1) === 'about', hint: '关于我们标题占位页' }
+      ];
+      const aboutUpdateResultOptions = [
+        { key: 'no-update', label: '暂无更新', active: !aboutHasUpdate, hint: '双击版本号提示当前暂无更新版本' },
+        { key: 'has-update', label: '有新版本', active: aboutHasUpdate, hint: '双击版本号展示升级提示框' }
+      ];
       const loginStateOptions = [
         { key: 'logged-in', label: '已登录', active: isLoggedIn, hint: '进入 APP 首页' },
         { key: 'logged-out', label: '未登录', active: !isLoggedIn, hint: '展示注册与登录页' }
+      ];
+      const loginResultOptions = [
+        { key: 'success', label: '校验成功', active: loginValidationResult === 'success', hint: '提交后登录成功并进入 APP' },
+        { key: 'failure', label: '校验失败', active: loginValidationResult === 'failure', hint: '提交后提示手机号或验证码错误' }
       ];
       const pointOptions = [
         { key: 'positive', label: '体验课点数 > 0', active: !!trialPkg && trialPkg.remaining > 0, hint: trialPkg ? `当前 ${trialPkg.remaining} 点` : '未找到点数包' },
@@ -5002,7 +5431,7 @@
         { key: 'classroom', pageNo: 'P7.4', label: '进入教室', active: pageStack.at(-1) === 'schedule-classroom', hint: '重置老师入课状态并打开等待老师页面' },
         { key: 'edit-textbook', pageNo: 'P7.5', label: '修改教材', active: pageStack.at(-1) === 'schedule-textbook', hint: '从 P7.3 课程详情进入；依次选择教材、年级和课程' },
         { key: 'self-textbook', pageNo: 'P7.6', label: '上传教材', active: pageStack.at(-1) === 'schedule-self-textbook', hint: '选择图片或 PDF 上传，并发送给本节课老师' },
-        { key: 'course-report', pageNo: 'P7.7', label: '查看报告', active: false, hint: '本期体验课入口；用户课程报告链接待提供' }
+        { key: 'course-evaluation', pageNo: 'P7.7', label: '评价', active: pageStack.at(-1) === 'course-evaluation', hint: '课后 72 小时内可评价；已评价课程可查看' }
       ];
       const visibleFaheemFindOptions = faheemFindOptions;
       const faheemFindCourseStateOptions = [
@@ -5040,7 +5469,11 @@
           <span>${item.pageNo ? `${item.pageNo} · ` : ''}${item.label}</span><small>${item.hint}</small>
         </button>
       `;
+      demoGroups.myPageEntrances.innerHTML = myPageEntranceOptions.map(item => renderOption(item, 'myPageEntrances')).join('');
+      demoGroups.aboutUpdateResult.innerHTML = aboutUpdateResultOptions.map(item => renderOption(item, 'aboutUpdateResult')).join('');
+      document.getElementById('aboutVersionDemoControls').hidden = pageStack.at(-1) !== 'about';
       demoGroups.loginState.innerHTML = loginStateOptions.map(item => renderOption(item, 'loginState')).join('');
+      demoGroups.loginResult.innerHTML = loginResultOptions.map(item => renderOption(item, 'loginResult')).join('');
       demoGroups.bookingMode.innerHTML = bookingModeOptions.map(item => renderOption(item, 'bookingMode')).join('');
       demoGroups.faheemFind.innerHTML = visibleFaheemFindOptions.map(item => renderOption(item, 'faheemFind')).join('');
       demoGroups.schedulePageFlow.innerHTML = schedulePageFlowOptions.map(item => renderOption(item, 'schedulePageFlow')).join('');
@@ -5058,9 +5491,19 @@
         'schedule-textbook': ['P7.5', '修改教材'],
         'schedule-self-textbook': ['P7.6', '自己提供教材']
       }[pageStack.at(-1)];
+      const myPageMeta = {
+        'account-name': ['P4.4', '修改用户信息'],
+        permission: ['P4.5', '应用权限'],
+        'permission-detail': ['P4.5', '权限详情'],
+        policy: ['P4.6', '协议与隐私'],
+        'privacy-policy-detail': ['P4.6', '隐私政策详情'],
+        about: ['P4.7', '关于我们'],
+        'delete-account': ['P4.2', '删除账户']
+      }[pageStack.at(-1)] || (!isLoggedIn ? ['P4.1', '登录'] : null);
       demoStateMeta.innerHTML = `
         <strong>当前状态</strong><br>
         登录状态：${isLoggedIn ? '已登录' : '未登录'}<br>
+        我的页面入口：${myPageMeta ? `${myPageMeta[0]} · ${myPageMeta[1]}` : logoutModal.classList.contains('open') ? 'P4.1 · 退出登录确认' : !pageStack.length ? 'P4.3 · 我的页面' : '未打开页面'}<br>
         付费状态：${bookingMode === 'paid' ? '已付费' : '未付费'}<br>
         体验课点数：${trialPkg ? trialPkg.remaining : 0}<br>
         体验课点数累计自动发放：${trialPointGrantCount}/3 次<br>
@@ -5078,20 +5521,33 @@
 
     document.getElementById('loginBackButton').addEventListener('click', () => showToast('返回上一页（原型演示）'));
     document.getElementById('loginPolicyButton').addEventListener('click', () => { loginPolicyAccepted = !loginPolicyAccepted; renderLoginPage(); });
-    document.getElementById('sendCodeButton').addEventListener('click', () => showToast('验证码已发送（原型演示）'));
+    document.getElementById('sendCodeButton').addEventListener('click', sendLoginCode);
+    ['loginPhoneInput', 'loginCodeInput', 'loginPasswordInput'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderLoginPage);
+    });
     document.getElementById('loginSubmitButton').addEventListener('click', submitLogin);
     document.getElementById('myNav').addEventListener('click', () => { pageStack = []; syncPages(); });
     document.getElementById('closeCoursePageButton').addEventListener('click', () => closeCoursePage());
     document.getElementById('closeUsagePageButton').addEventListener('click', () => closeUsagePage());
     document.getElementById('closePermissionPageButton').addEventListener('click', () => closePermissionPage());
+    document.getElementById('closePermissionDetailPageButton').addEventListener('click', closePermissionDetail);
     document.getElementById('closeAccountNamePageButton').addEventListener('click', closeAccountNamePage);
     document.getElementById('closePolicyPageButton').addEventListener('click', closePolicyPage);
+    document.getElementById('closePrivacyPolicyDetailPageButton').addEventListener('click', closePrivacyPolicyDetail);
+    document.getElementById('closeAboutPageButton').addEventListener('click', closeAboutPage);
+    document.getElementById('aboutVersionButton').addEventListener('click', checkAboutUpdateByVersionTap);
+    document.getElementById('dismissAboutUpdateButton').addEventListener('click', () => { document.getElementById('aboutUpdatePrompt').hidden = true; });
+    document.getElementById('confirmAboutUpdateButton').addEventListener('click', () => {
+      document.getElementById('aboutUpdatePrompt').hidden = true;
+      showToast('升级流程待接入');
+    });
     document.getElementById('closeRatingPageButton').addEventListener('click', closeRatingPage);
     document.getElementById('closeDeleteAccountPageButton').addEventListener('click', closeDeleteAccountPage);
-    document.getElementById('ratingEntryButton').addEventListener('click', openRatingPage);
     document.getElementById('editAccountNameButton').addEventListener('click', openAccountNamePage);
+    document.getElementById('applicationPermissionsEntryButton').addEventListener('click', openPermissionPage);
     document.getElementById('saveAccountNameButton').addEventListener('click', saveAccountName);
     document.getElementById('policyEntryButton').addEventListener('click', openPolicyPage);
+    document.getElementById('aboutEntryButton').addEventListener('click', openAboutPage);
     document.getElementById('deleteAccountEntryButton').addEventListener('click', openDeleteAccountPage);
     document.getElementById('submitAcademyRatingButton').addEventListener('click', () => {
       if (!academyProfileRating) return;
@@ -5099,16 +5555,10 @@
       closeRatingPage();
     });
     document.getElementById('confirmDeleteAccountButton').addEventListener('click', () => {
-      if (document.getElementById('deleteAccountConfirmInput').value.trim() !== '删除') return;
-      isLoggedIn = false;
-      pageStack = [];
-      persistLogin();
-      renderLoginPage();
-      syncPages();
-      renderDemoControls();
-      showToast('账户删除流程已完成（原型演示）');
+      if (!document.getElementById('deleteAccountRiskAcknowledgement').checked) return;
+      showToast('注销后续流程待确认');
     });
-    document.getElementById('closeReportPageButton').addEventListener('click', () => closeReportPage());
+    document.getElementById('closeCourseEvaluationPageButton').addEventListener('click', closeCourseEvaluationPage);
     document.getElementById('closeCourseDetailPageButton').addEventListener('click', () => closeCourseDetailPage());
     document.getElementById('closeScheduleTextbookPageButton').addEventListener('click', closeScheduleTextbookPage);
     document.getElementById('closeScheduleSelfTextbookPageButton').addEventListener('click', closeScheduleSelfTextbookPage);
@@ -5181,6 +5631,12 @@
         const submitButton = document.getElementById('teacherFeedbackSubmitButton');
         if (submitButton) submitButton.disabled = value.length === 0;
       }
+      if (event.target.id === 'courseEvaluationText') {
+        courseEvaluationDraftComment = event.target.value.slice(0, 200);
+        event.target.value = courseEvaluationDraftComment;
+        const counter = document.getElementById('courseEvaluationTextCount');
+        if (counter) counter.textContent = `${courseEvaluationDraftComment.length}/200`;
+      }
       if (event.target.id === 'trialTeacherNote') {
         faheemFindTeacherNote = event.target.value.slice(0, 200);
         event.target.value = faheemFindTeacherNote;
@@ -5191,6 +5647,12 @@
     materialImageInput.addEventListener('change', event => handleMaterialFiles('images', event.target.files));
     materialPdfInput.addEventListener('change', event => handleMaterialFiles('pdf', event.target.files));
     document.addEventListener('click', event => {
+      const permissionDetail = event.target.closest('[data-permission-detail]');
+      if (permissionDetail) { openPermissionDetail(permissionDetail.dataset.permissionDetail); return; }
+      if (event.target.closest('[data-permission-settings]')) { showToast('请前往手机系统设置调整权限'); return; }
+      if (event.target.closest('[data-open-privacy-policy-detail]')) { openPrivacyPolicyDetail(); return; }
+      const policyLink = event.target.closest('[data-open-policy-link]');
+      if (policyLink) { openPolicyLink(policyLink.dataset.openPolicyLink); return; }
       const courseCancelAction = event.target.closest('[data-course-cancel-action]');
       if (courseCancelAction) {
         if (courseCancelAction.dataset.courseCancelAction === 'confirm') confirmCourseCancellation();
@@ -5232,7 +5694,7 @@
             notificationStatus: 'pending_group_configuration'
           });
           localStorage.setItem('academy-faheem-feedback-records-v1', JSON.stringify(teacherFeedbackRecords));
-          showToast('反馈已提交');
+          showToast('收到您的反馈，我们会认真查看并处理，请耐心等待。');
           openFaheemRequestSubpage(teacherFeedbackReturnMode || 'detail', activeFaheemRequestId);
           renderDemoControls();
         }
@@ -5275,6 +5737,17 @@
       }
       const reportButton = event.target.closest('[data-open-report]');
       if (reportButton) openReportPage(reportButton.dataset.openReport);
+      const evaluationButton = event.target.closest('[data-open-course-evaluation]');
+      if (evaluationButton) openCourseEvaluationPage(evaluationButton.dataset.openCourseEvaluation);
+      const evaluationPreviewButton = event.target.closest('[data-open-course-evaluation-preview]');
+      if (evaluationPreviewButton) openCourseEvaluationPage(evaluationPreviewButton.dataset.openCourseEvaluationPreview, true);
+      const evaluationStar = event.target.closest('[data-course-evaluation-score]');
+      if (evaluationStar && pageStack.at(-1) === 'course-evaluation') {
+        courseEvaluationDraftComment = document.getElementById('courseEvaluationText')?.value || courseEvaluationDraftComment;
+        courseEvaluationDraftScore = Number(evaluationStar.dataset.courseEvaluationScore);
+        renderCourseEvaluationPage();
+      }
+      if (event.target.closest('#courseEvaluationSubmitButton') && pageStack.at(-1) === 'course-evaluation') submitCourseEvaluation();
       const courseAction = event.target.closest('[data-course-action]');
       if (courseAction) {
         if (courseAction.dataset.courseAction === 'enter') openScheduleClassroomPage(courseAction.dataset.courseId);
@@ -5293,7 +5766,10 @@
       const demoActionButton = event.target.closest('[data-demo-action]');
       if (demoActionButton) {
         const { demoAction, demoValue } = demoActionButton.dataset;
+        if (demoAction === 'myPageEntrances') openMyPageDemo(demoValue);
+        if (demoAction === 'aboutUpdateResult') setAboutUpdateResult(demoValue === 'has-update');
         if (demoAction === 'loginState') setLoginState(demoValue === 'logged-in');
+        if (demoAction === 'loginResult') setLoginValidationResult(demoValue);
         if (demoAction === 'trialPoints') setTrialPointsState(demoValue === 'positive');
         if (demoAction === 'bookingMode') setBookingMode(demoValue);
         if (demoAction === 'faheemFindCourseState') setFaheemFindCourseState(demoValue);
@@ -5692,9 +6168,7 @@
           return;
         }
         if (action === 'view-courses') {
-          teacherCoursesReturnMode = 'detail';
-          openFaheemRequestSubpage('teacher-courses', activeFaheemRequestId);
-          renderDemoControls();
+          openTeacherHistoryFromRequest(activeFaheemRequest());
           return;
         }
         if (action === 'continue-booking-teacher') {
@@ -5710,8 +6184,7 @@
           return;
         }
         if (action === 'teacher-courses') {
-          teacherCoursesReturnMode = 'detail';
-          openFaheemRequestSubpage('teacher-courses', activeFaheemRequestId);
+          openTeacherHistoryFromRequest(activeFaheemRequest());
           return;
         }
         if (action === 'teacher-feedback') {
@@ -5801,8 +6274,7 @@
         if (action === 'chat-image') { showToast('图片选择（原型演示）'); return; }
         if (action === 'chat-file') { showToast('文件选择（原型演示）'); return; }
       }
-      if (event.target.closest('.settings-row[data-toast="已打开应用权限"]')) { pageStack = ['permission']; syncPages(); }
-      if (event.target.closest('#logoutButton')) openModal(logoutModal);
+      if (event.target.closest('#logoutButton')) { openModal(logoutModal); renderDemoControls(); }
       const academyRatingButton = event.target.closest('[data-academy-rating]');
       if (academyRatingButton) {
         academyProfileRating = Number(academyRatingButton.dataset.academyRating);
@@ -5826,8 +6298,8 @@
         if (counter) counter.textContent = String(faheemRequestCancelReason.length);
         if (submit) submit.disabled = faheemRequestCancelReason.length === 0;
       }
-      if (event.target.id === 'deleteAccountConfirmInput') {
-        document.getElementById('confirmDeleteAccountButton').disabled = event.target.value.trim() !== '删除';
+      if (event.target.id === 'deleteAccountRiskAcknowledgement') {
+        document.getElementById('confirmDeleteAccountButton').disabled = !event.target.checked;
       }
       if (event.target.id === 'accountNameInput') {
         document.getElementById('saveAccountNameButton').disabled = !event.target.value.trim();
