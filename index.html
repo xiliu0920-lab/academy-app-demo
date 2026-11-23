@@ -638,6 +638,7 @@
     .find-time-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
     .trial-booking-flow { min-height: calc(100% - 52px); display: flex; flex-direction: column; }
     .trial-confirm-flow { min-height: calc(100% - 52px); display: flex; flex-direction: column; }
+    .trial-confirm-flow .find-summary-list { flex: 0 0 auto; }
     .trial-booking-flow .find-flow-head { margin: 5px 0 12px; }
     .trial-booking-flow .find-step-bars { margin-top: 9px; }
     .trial-booking-question { margin: 12px 0 8px; color: #172027; font-size: 23px; line-height: 1.3; font-weight: 900; }
@@ -1130,24 +1131,11 @@
     .teacher-profile-page { padding: 18px 0 30px; }
     .teacher-feedback-teacher-head { min-height: 68px; margin: -18px -18px 18px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; border-block: 1px solid #edf1f4; background: #fff; direction: rtl; }
     .teacher-feedback-teacher-head .request-cancel-teacher-copy { text-align: right; }
-    .teacher-profile-hero { padding: 8px 0 20px; text-align: center; }
-    .teacher-profile-avatar { width: 78px; height: 78px; margin: 0 auto 12px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #2f80ed; font-size: 30px; font-weight: 900; }
-    .teacher-profile-hero h3 { margin: 0; color: #172027; font-size: 23px; line-height: 1.3; }
-    .teacher-profile-hero p { margin: 5px 0 0; color: #8c96a0; font-size: 13px; }
     .teacher-feedback-form { padding: 18px 0 30px; }
     .teacher-feedback-label { display: block; margin: 0 0 8px; color: #172027; font-size: 15px; font-weight: 800; text-align: right; }
     #teacherFeedbackInput { width: 100%; min-height: 132px; padding: 13px 14px; border: 1px solid #dfe4ea; border-radius: 14px; color: #20252b; background: #fff; font: inherit; line-height: 1.6; resize: vertical; }
     .teacher-feedback-counter { margin: 6px 0 16px; color: #8c96a0; font-size: 12px; text-align: left; }
     .teacher-course-list { display: grid; gap: 10px; }
-    .teacher-course-card { padding: 14px; border: 1px solid #e4e9ee; border-radius: 16px; background: #fff; box-shadow: 0 3px 12px rgba(15,23,42,.04); }
-    .teacher-course-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .teacher-course-card-head strong { color: #172027; font-size: 14px; }
-    .teacher-course-status { min-height: 25px; padding: 0 9px; display: inline-flex; align-items: center; border-radius: 999px; color: #667085; background: #f1f3f5; font-size: 11px; font-weight: 800; white-space: nowrap; }
-    .teacher-course-status.completed { color: #126b4f; background: #ddf3e9; }
-    .teacher-course-status.ongoing { color: #1d63b9; background: #dcecff; }
-    .teacher-course-status.upcoming { color: #9b7500; background: #fff0bd; }
-    .teacher-course-card p { margin: 8px 0 0; color: #667085; font-size: 12px; line-height: 1.55; }
-    .teacher-course-card .request-secondary { min-height: 36px; margin-top: 10px; font-size: 12px; }
     .teacher-chat-mode .request-subpage-header { display: none; }
     .teacher-chat-mode .request-subpage-inner { height: 100%; min-height: 0; padding-top: 0; padding-bottom: 0; overflow: hidden; }
     .teacher-chat-mode #faheemRequestSubpageBody { height: 100%; min-height: 0; display: flex; flex-direction: column; }
@@ -1347,6 +1335,13 @@
     .backdrop { position: fixed; inset: 0; z-index: 10; display: none; align-items: flex-end; justify-content: center; background: rgba(9, 44, 36, .5); }
     .backdrop.open { display: flex; }
     #logoutModal { z-index: 40; }
+    #teacherRebookChoiceModal { position: absolute; inset: 0; z-index: 42; align-items: center; justify-content: center; padding: 18px; }
+    #teacherRebookChoiceModal .sheet { width: min(100%, 340px); max-height: none; padding: 20px 18px 18px; border-radius: 18px; }
+    .teacher-rebook-choice-copy { margin: 4px 0 0; color: #344054; font-size: 14px; line-height: 1.6; }
+    .teacher-rebook-choice-actions { display: grid; gap: 9px; margin-top: 18px; }
+    .teacher-rebook-choice-actions button { min-height: 44px; border-radius: 10px; font-size: 14px; font-weight: 750; }
+    .teacher-rebook-choice-actions [data-teacher-rebook-choice="new"] { border: 0; color: #fff; background: #2f80ed; }
+    .teacher-rebook-choice-actions [data-teacher-rebook-choice="same"] { border: 1px solid var(--line); color: var(--green-700); background: #fff; }
     .request-cancel-confirm-backdrop { position: absolute; inset: 0; z-index: 30; align-items: center; padding: 18px; background: rgba(20, 27, 37, .48); }
     .course-cancel-confirm-backdrop { z-index: 32; }
     .teacher-feedback-backdrop { z-index: 31; }
@@ -1397,31 +1392,38 @@
     .trial-support-page-back { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; color: var(--green-700); background: var(--white); font-size: 20px; line-height: 1; }
     .trial-support-main { min-height: 0; flex: 1 1 auto; overflow: auto; padding: 0 0 14px; scrollbar-width: none; }
     .trial-support-main::-webkit-scrollbar, .trial-package-rail::-webkit-scrollbar { display: none; }
-    .trial-support-sparkle { width: 48px; height: 48px; margin: 5px auto 12px; display: grid; place-items: center; color: var(--blue); font-size: 43px; line-height: 1; }
-    .trial-support-success-title { margin: 0 0 6px; color: #111827; font-size: 24px; line-height: 1.25; text-align: center; font-weight: 850; }
-    .trial-support-subtitle { margin: 0 0 18px; color: #7a7d82; font-size: 14px; text-align: center; }
-    .trial-package-rail { margin: 0 -16px 16px; padding: 0 16px 4px; display: flex; gap: 9px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-    .trial-package-card { width: 172px; min-width: 172px; min-height: 164px; padding: 14px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 1px solid #e8eaed; border-radius: 18px; color: #53565b; background: #f7f8f9; text-align: center; scroll-snap-align: center; }
+    .trial-support-sparkle { width: 40px; height: 40px; margin: 0 auto 7px; display: grid; place-items: center; color: var(--blue); font-size: 36px; line-height: 1; }
+    .trial-support-success-title { margin: 0 0 6px; color: #111827; font-size: 22px; line-height: 1.25; text-align: center; font-weight: 850; }
+    .trial-support-subtitle { margin: 0 0 16px; color: #7a7d82; font-size: 13px; line-height: 1.55; text-align: center; }
+    .trial-package-rail { margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .trial-package-card { width: auto; min-width: 0; min-height: 132px; padding: 10px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 1px solid #e8eaed; border-radius: 14px; color: #53565b; background: #f7f8f9; text-align: center; }
     .trial-package-card.active { border: 2px solid #202124; color: #15171a; background: #fff; }
-    .trial-package-card strong { font-size: 15px; line-height: 1.25; }
-    .trial-package-card span { color: #777b80; font-size: 11px; line-height: 1.35; }
-    .trial-package-card .trial-package-price { color: inherit; font-size: 18px; font-weight: 800; white-space: nowrap; }
-    .trial-package-description { margin-top: 5px; color: #85898f !important; font-size: 10px !important; line-height: 1.45 !important; }
+    .trial-package-card strong { font-size: 11px; line-height: 1.25; }
+    .trial-package-card span { color: #777b80; font-size: 10px; line-height: 1.35; }
+    .trial-package-card .trial-package-price { color: inherit; font-size: 15px; font-weight: 800; white-space: nowrap; }
+    .trial-selected-plan-summary { margin: 0 0 12px; padding: 11px 12px; border: 1px solid #e7e7e7; border-radius: 14px; background: #f8fafc; }
+    .trial-selected-plan-schedule { margin: 0 0 5px; color: #202124; font-size: 12px; line-height: 1.45; font-weight: 750; }
+    .trial-selected-plan-description { margin: 0; color: #707780; font-size: 11px; line-height: 1.55; }
     .trial-support-success { padding: 15px 14px; border: 1px solid #e7e7e7; border-radius: 18px; background: #fff; }
     .trial-support-list-intro { margin: 0 0 10px; color: #666; font-size: 13px; }
     .trial-support-status-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
-    .trial-support-status { min-height: 43px; display: grid; grid-template-columns: 20px minmax(0,1fr) auto; align-items: center; gap: 8px; border-bottom: 1px solid #f0f1f2; }
+    .trial-support-status { min-height: 54px; padding: 9px 0; display: grid; grid-template-columns: 20px minmax(0,1fr); align-items: start; gap: 8px; border-bottom: 1px solid #f0f1f2; }
     .trial-support-status:last-child { border-bottom: 0; }
     .trial-support-status-icon { color: var(--blue); font-size: 17px; font-weight: 800; text-align: center; }
-    .trial-support-status-copy { color: #202124; font-size: 12px; line-height: 1.4; }
+    .trial-support-status-copy { display: grid; gap: 3px; color: #202124; font-size: 12px; line-height: 1.4; }
     .trial-support-status-copy strong { font-weight: 650; }
-    .trial-support-status-value { color: #777b80; font-size: 11px; white-space: nowrap; }
+    .trial-support-status-copy > span { color: #707780; font-size: 11px; line-height: 1.55; }
     .trial-support-status.inactive .trial-support-status-icon,
     .trial-support-status.inactive .trial-support-status-copy,
-    .trial-support-status.inactive .trial-support-status-value { color: #b9bdc2; }
+    .trial-support-status.inactive .trial-support-status-copy span { color: #b9bdc2; }
     .trial-support-page-footer { flex: 0 0 auto; margin: 0 -16px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); background: #fff; }
-    .trial-support-buy-button { width: 100%; min-height: 50px; border: 0; border-radius: 14px; color: #fff; background: #111; font-size: 15px; font-weight: 750; cursor: default; }
-    @media (max-height: 720px) { .trial-support-sparkle { margin-top: 0; margin-bottom: 6px; } .trial-support-success-title { font-size: 21px; } .trial-package-card { min-height: 150px; } }
+    .trial-support-buy-button { width: 100%; min-height: 50px; border: 0; border-radius: 14px; color: #fff; background: #111; font-size: 15px; font-weight: 750; cursor: pointer; }
+    .trial-purchase-overlay { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; padding: 24px; background: rgba(20, 28, 36, .42); }
+    .trial-purchase-overlay[hidden] { display: none; }
+    .trial-purchase-dialog { position: relative; width: min(100%, 330px); padding: 30px 24px 26px; border-radius: 20px; background: #fff; box-shadow: 0 18px 48px rgba(0,0,0,.2); text-align: center; }
+    .trial-purchase-close { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 50%; color: #77818a; background: #f3f5f7; font-size: 22px; }
+    .trial-purchase-dialog p { margin: 12px 0 0; color: #28323b; font-size: 16px; line-height: 1.7; font-weight: 650; }
+    @media (max-height: 720px) { .trial-support-sparkle { margin-top: 0; margin-bottom: 4px; } .trial-support-success-title { font-size: 20px; } .trial-package-card { min-height: 120px; } }
   </style>
 </head>
 <body>
@@ -1966,35 +1968,48 @@
         </div>
         <div class="trial-support-main">
           <div class="trial-support-sparkle" aria-hidden="true">✦</div>
-          <h2 class="trial-support-success-title" id="trialSupportPageTitle">根据你的需求，选择适合套餐</h2>
+          <h2 class="trial-support-success-title" id="trialSupportPageTitle">为孩子选择合适的学习计划</h2>
+          <p class="trial-support-subtitle">从短期补弱到长期提升，让每一节课都更有针对性。</p>
           <div class="trial-package-rail" id="trialPackageRail" aria-label="选择课程套餐">
-            <button class="trial-package-card" type="button" data-support-package="quick" aria-pressed="false">
-              <strong>快速</strong><span class="trial-package-price">25 小时</span><span>1,650 SAR</span><span class="trial-package-description">约 1 个月<br>高频学习<br>适合考试准备或短期薄弱点提升</span>
+            <button class="trial-package-card active" type="button" data-support-package="quick" aria-pressed="true">
+              <strong>🌱 Term Plan | 25H</strong><span class="trial-package-price">25 小时</span><span>1,650 SAR</span>
             </button>
-            <button class="trial-package-card active" type="button" data-support-package="standard" aria-pressed="true">
-              <strong>标准</strong><span class="trial-package-price">50 小时</span><span>3000 SAR</span><span class="trial-package-description">约 3-4 个月<br>建议每周 2-3 节<br>适合稳定学期学习</span>
+            <button class="trial-package-card" type="button" data-support-package="standard" aria-pressed="false">
+              <strong>⭐ Progress Plan | 50H</strong><span class="trial-package-price">50 小时</span><span>3,000 SAR</span>
             </button>
             <button class="trial-package-card" type="button" data-support-package="intensive" aria-pressed="false">
-              <strong>强化</strong><span class="trial-package-price">100 小时</span><span>5842 SAR</span><span class="trial-package-description">约 12 个月<br>建议每周约 4 节<br>长期学习支持</span>
+              <strong>🚀 Annual Plan | 100H</strong><span class="trial-package-price">100 小时</span><span>5,842 SAR</span>
             </button>
           </div>
+          <section class="trial-selected-plan-summary" aria-live="polite" aria-label="所选套餐说明">
+            <p class="trial-selected-plan-schedule" id="trialSelectedPlanSchedule">约 1 个月 · 高频学习</p>
+            <p class="trial-selected-plan-description" id="trialSelectedPlanDescription">适合需要集中解决某一学科难点、巩固基础或准备近期考试的学生。</p>
+          </section>
           <div class="trial-support-success" id="trialSupportSuccessState">
-            <p class="trial-support-list-intro">套餐内容包括：</p>
+            <p class="trial-support-list-intro">所有套餐均可享受</p>
             <ul class="trial-support-status-list">
-              <li class="trial-support-status" data-package-feature="1"><span class="trial-support-status-icon" aria-hidden="true">✓</span><span class="trial-support-status-copy"><strong>全面诊断评估</strong></span><span class="trial-support-status-value">价值 100 SAR</span></li>
-              <li class="trial-support-status" data-package-feature="2"><span class="trial-support-status-icon" aria-hidden="true">✓</span><span class="trial-support-status-copy"><strong>XX 次 1V1 专属老师课程</strong></span><span class="trial-support-status-value">价值 5000 SAR</span></li>
-              <li class="trial-support-status" data-package-feature="3"><span class="trial-support-status-icon" aria-hidden="true">✓</span><span class="trial-support-status-copy"><strong>规划完整的学习路径</strong></span><span class="trial-support-status-value">价值 700 SAR</span></li>
-              <li class="trial-support-status inactive" data-package-feature="4"><span class="trial-support-status-icon" aria-hidden="true">✓</span><span class="trial-support-status-copy"><strong>全天候私人教师支持</strong></span><span class="trial-support-status-value">价值 2000 SAR</span></li>
-              <li class="trial-support-status inactive" data-package-feature="5"><span class="trial-support-status-icon" aria-hidden="true">✓</span><span class="trial-support-status-copy"><strong>XX 次单元测试并批改讲解</strong></span><span class="trial-support-status-value">价值 2000 SAR</span></li>
-              <li class="trial-support-status inactive" data-package-feature="6"><span class="trial-support-status-icon" aria-hidden="true">✓</span><span class="trial-support-status-copy"><strong>XX 次能力测试</strong></span><span class="trial-support-status-value">价值 2000 SAR</span></li>
+              <li class="trial-support-status" data-package-feature="1"><span class="trial-support-status-icon" aria-hidden="true">✓</span><span class="trial-support-status-copy"><strong>个性化全面诊断评估</strong><span>根据孩子的实际学习水平和需求，提供针对性教学。</span></span></li>
+              <li class="trial-support-status" data-package-feature="2"><span class="trial-support-status-icon" aria-hidden="true">✓</span><span class="trial-support-status-copy"><strong><span data-support-lesson-count>50</span> 节 1对1专属教师辅导</strong><span>根据孩子的学习目标与实际基础开展一对一教学，聚焦重点知识和薄弱环节，帮助孩子逐步解决学习难点，建立更扎实的学科基础。</span></span></li>
+              <li class="trial-support-status" data-package-feature="3"><span class="trial-support-status-icon" aria-hidden="true">✓</span><span class="trial-support-status-copy"><strong>1个课包，多种学科灵活选择</strong><span>英语、数学、阿拉伯语等学科，可根据学习需求自由安排。</span></span></li>
+              <li class="trial-support-status" data-package-feature="4"><span class="trial-support-status-icon" aria-hidden="true">✓</span><span class="trial-support-status-copy"><strong>家庭多孩共享</strong><span>一个套餐可供多个孩子使用，课时灵活分配，无需分别购买。</span></span></li>
+              <li class="trial-support-status inactive" data-package-feature="5"><span class="trial-support-status-icon" aria-hidden="true">✓</span><span class="trial-support-status-copy"><strong>无限次教师调整支持</strong><span>根据孩子的学习适应情况，协调更合适的教师。</span></span></li>
+              <li class="trial-support-status" data-package-feature="6"><span class="trial-support-status-icon" aria-hidden="true">✓</span><span class="trial-support-status-copy"><strong>学科专业教师，辅导更有针对性</strong><span>每门学科由对应学科的专业老师授课，结合学科特点开展辅导，让指导更聚焦、更贴合孩子的学习需求。</span></span></li>
+              <li class="trial-support-status" data-package-feature="7"><span class="trial-support-status-icon" aria-hidden="true">✓</span><span class="trial-support-status-copy"><strong>专属班主任，实时关注学习进展</strong><span>班主任跟进课程安排和学习反馈，协助家长及时掌握孩子的学习进展与后续安排。</span></span></li>
             </ul>
           </div>
         </div>
         <div class="trial-support-page-footer">
-          <button class="trial-support-buy-button" type="button" aria-disabled="true">我要购买</button>
+          <button class="trial-support-buy-button" type="button" id="trialSupportBuyButton">选择学习计划</button>
         </div>
       </div>
     </section>
+
+    <div class="trial-purchase-overlay" id="trialPurchaseOverlay" hidden>
+      <section class="trial-purchase-dialog" role="dialog" aria-modal="true" aria-labelledby="trialPurchaseMessage">
+        <button class="trial-purchase-close" type="button" id="closeTrialPurchaseDialogButton" aria-label="关闭">×</button>
+        <p id="trialPurchaseMessage">我们的课程顾问将会尽快联系您，请耐心等待。</p>
+      </section>
+    </div>
 
     <nav class="bottom-nav" aria-label="主导航">
       <button class="nav-item active" type="button" id="myNav" aria-current="page">
@@ -2016,6 +2031,13 @@
       </button>
     </nav>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="backdrop" id="teacherRebookChoiceModal" role="dialog" aria-modal="true" aria-labelledby="teacherRebookChoiceTitle" aria-hidden="true">
+    <section class="sheet">
+      <div class="sheet-header"><div><h2 id="teacherRebookChoiceTitle">继续约课</h2></div></div>
+      <p class="teacher-rebook-choice-copy" id="teacherRebookChoiceMessage"></p>
+      <div class="teacher-rebook-choice-actions"><button type="button" data-teacher-rebook-choice="new">重新约老师</button><button type="button" data-teacher-rebook-choice="same">仍要之前老师</button></div>
+    </section>
+  </div>
   </main>
     <aside class="demo-panel" aria-label="演示状态控制">
       <h3>演示状态</h3>
@@ -2210,8 +2232,12 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
     let faheemFindTextbook = '商务情景会话 Business English';
     let faheemFindTextbookRecommendation = '通过这节课，您将学习一般现在时语法知识，并掌握15个相关单词。';
     let faheemFindTextbookDraft = faheemFindTextbook;
-    let trialSupportSelectedPackage = 'standard';
+    let trialSupportSelectedPackage = 'quick';
+    let teacherCoursesEmptyState = false;
+    let trialPurchaseDialogTimer;
     let faheemTeacherChangeMode = false;
+    let faheemExcludedTeacher = '';
+    let pendingTeacherRebookRequestId = null;
     let paidFlowStage = localStorage.getItem('academy-paid-flow-stage-v1') || 'setup';
     let paidFlowRating = 5;
     let academyProfileRating = 0;
@@ -2386,8 +2412,8 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
       else localStorage.removeItem('academy-app-v2-trial-questionnaire-data');
     }
     function showToast(message) { clearTimeout(toastTimer); toast.textContent = message; toast.classList.add('show'); toastTimer = setTimeout(() => toast.classList.remove('show'), 2600); }
-    function openModal(modal) { modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
-    function closeModal(modal) { modal.classList.remove('open'); syncBodyLock(); }
+    function openModal(modal) { modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
+    function closeModal(modal) { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); syncBodyLock(); }
     function syncBodyLock() { document.body.style.overflow = (pageStack.length || document.querySelector('.backdrop.open')) ? 'hidden' : ''; }
     function syncPages() {
       const currentPage = pageStack[pageStack.length - 1];
@@ -2633,17 +2659,18 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
     }
     function openTeacherHistoryFromRequest(request) {
       if (!request?.teacher) return;
-      pageStack = ['schedule'];
-      scheduleView = 'history';
-      scheduleHistoryFilters = { subject: '', teacher: request.teacher, grade: '', status: '' };
-      scheduleHistoryFilterDraft = { ...scheduleHistoryFilters };
-      scheduleHistoryIncludePendingForTeacher = true;
-      scheduleDemoEmptyState = false;
-      scheduleCalendarExpanded = false;
-      scheduleSelectedDate = '2026-09-03';
-      scheduleBaseMonth = new Date(2026, 8, 1);
-      renderSchedulePage();
+      teacherCoursesReturnMode = pageStack.at(-1) === 'faheem-request-subpage' && faheemRequestSubpageMode !== 'teacher-courses'
+        ? faheemRequestSubpageMode
+        : 'detail';
+      activeFaheemRequestId = Number(request.id) || activeFaheemRequestId;
+      faheemRequestDisplay = request.status;
+      faheemRequestFilterStatus = request.status;
+      persistFaheemRequestDisplay();
+      pageStack = ['faheem-requests', 'faheem-request-subpage'];
+      faheemRequestSubpageMode = 'teacher-courses';
+      renderFaheemRequestSubpage();
       syncPages();
+      renderDemoControls();
       renderDemoControls();
     }
     function openReportPage(courseId) {
@@ -2728,15 +2755,20 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
     }
     function openCourseDetailPage(courseId) {
       activeCourseDetailId = Number(courseId);
-      pageStack = ['schedule', 'course-detail'];
+      const fromTeacherCourses = pageStack.at(-1) === 'faheem-request-subpage' && faheemRequestSubpageMode === 'teacher-courses';
+      pageStack = fromTeacherCourses
+        ? ['faheem-requests', 'faheem-request-subpage', 'course-detail']
+        : ['schedule', 'course-detail'];
       renderCourseDetailPage();
       syncPages();
       renderDemoControls();
     }
     function closeCourseDetailPage() {
       if (pageStack[pageStack.length - 1] === 'course-detail') pageStack.pop();
-      renderSchedulePage();
+      if (pageStack.at(-1) === 'faheem-request-subpage' && faheemRequestSubpageMode === 'teacher-courses') renderFaheemRequestSubpage();
+      else renderSchedulePage();
       syncPages();
+      renderDemoControls();
     }
     function isScheduleTeacherEntered(courseId = scheduleClassroomCourseId) {
       scheduleTeacherEntered = JSON.parse(localStorage.getItem('academy-schedule-teacher-entered-v1') || '{}');
@@ -3110,6 +3142,8 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
       if (view === 'student') view = 'home';
       if (view === 'success') view = 'home';
       if (view === 'home') {
+        faheemExcludedTeacher = '';
+        faheemTeacherChangeMode = false;
         const currentPage = pageStack[pageStack.length - 1];
         const findIsOpen = faheemFindPage.classList.contains('open');
         if (faheemFindHomeForceRoot) { faheemFindHomeBack = null; faheemFindHomeForceRoot = false; faheemFindSubject = ''; }
@@ -3438,7 +3472,7 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
         const selectionSummary = faheemFindV2Selections.length
           ? `<button class="booking-v2-sticky-summary" type="button" data-find-action="v2-toggle-summary"><strong>已选择${faheemFindV2Selections.length}个时间</strong><span>${faheemFindV2SummaryOpen ? '收起 ↑' : '查看已选 ↓'}</span></button>`
           : `<div class="booking-v2-sticky-summary"><strong>已选择0个时间</strong></div>`;
-        return `<div class="booking-v2-page booking-v2-date-page"><div class="find-flow-head"><div class="find-flow-kicker">预约课程 · 第 1 步，共 3 步</div>${bookingV2StepBars()}</div><h3 class="trial-booking-question">你什么时候需要老师？</h3>${faheemTeacherChangeMode ? `<div class="find-current-course-note"><strong>沿用当前课程信息</strong><span>${escapeHtml(faheemFindCurriculum)} · ${escapeHtml(faheemFindGrade)} · ${escapeHtml(faheemFindSubject)}</span></div>` : ''}<div class="find-form-panel booking-v2-date-panel"><span class="find-field-label">请选择上课日期</span><div class="trial-date-strip">${faheemBookingV2Dates.map(item => { const dateParts = item.key.split('-'); const active = item.key === selectedDate.key; return `<button class="trial-date-chip ${active ? 'active' : ''}" type="button" data-find-action="v2-date" data-find-value="${item.key}"><span>${item.isToday ? '今天' : item.weekday}</span><strong>${Number(dateParts[1])}/${Number(dateParts[2])}</strong></button>`; }).join('')}</div><span class="find-field-label">请选择上课时间（可选择多个）</span>${renderPaidBookingV2SlotGroups(selectedDate, selectedKeys)}</div><div class="booking-v2-sticky-footer">${selectionSummary}${faheemFindV2SummaryOpen && faheemFindV2Selections.length ? `<div class="booking-v2-selection-preview">${selectedRows}</div>` : ''}<button class="find-primary" type="button" data-find-action="v2-next" ${faheemFindV2Selections.length ? '' : 'disabled'}>下一步</button></div></div>`;
+        return `<div class="booking-v2-page booking-v2-date-page"><div class="find-flow-head"><div class="find-flow-kicker">预约课程 · 第 1 步，共 3 步</div>${bookingV2StepBars()}</div><h3 class="trial-booking-question">你什么时候需要老师？</h3>${faheemTeacherChangeMode ? `<div class="find-current-course-note"><strong>沿用当前课程信息</strong><span>${escapeHtml(faheemFindCurriculum)} · ${escapeHtml(faheemFindGrade)} · ${escapeHtml(faheemFindSubject)} · 重新匹配时排除原老师：${escapeHtml(faheemExcludedTeacher)}</span></div>` : ''}<div class="find-form-panel booking-v2-date-panel"><span class="find-field-label">请选择上课日期</span><div class="trial-date-strip">${faheemBookingV2Dates.map(item => { const dateParts = item.key.split('-'); const active = item.key === selectedDate.key; return `<button class="trial-date-chip ${active ? 'active' : ''}" type="button" data-find-action="v2-date" data-find-value="${item.key}"><span>${item.isToday ? '今天' : item.weekday}</span><strong>${Number(dateParts[1])}/${Number(dateParts[2])}</strong></button>`; }).join('')}</div><span class="find-field-label">请选择上课时间（可选择多个）</span>${renderPaidBookingV2SlotGroups(selectedDate, selectedKeys)}</div><div class="booking-v2-sticky-footer">${selectionSummary}${faheemFindV2SummaryOpen && faheemFindV2Selections.length ? `<div class="booking-v2-selection-preview">${selectedRows}</div>` : ''}<button class="find-primary" type="button" data-find-action="v2-next" ${faheemFindV2Selections.length ? '' : 'disabled'}>下一步</button></div></div>`;
       }
       if (faheemFindStep === 2) {
         const patterns = bookingV2Patterns();
@@ -3461,7 +3495,7 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
     function renderFaheemFindBooking() {
       const isPaid = bookingMode === 'paid';
       if (faheemFindStep === 1 && !isPaid) return `<div class="trial-booking-flow"><div class="find-flow-head"><div class="find-flow-kicker">预约体验课程。第1步/共2步</div>${findStepBars()}</div><h3 class="trial-booking-question">你什么时候需要老师？</h3>${renderTrialDateTime()}<div class="trial-booking-footer"><button class="find-primary" type="button" data-find-action="next" ${faheemFindTime ? '' : 'disabled'}>下一步</button></div></div>`;
-      if (faheemFindStep === 1) return `<div class="find-flow-head"><div class="find-flow-kicker">预约课程 · 第 1 步，共 2 步</div>${findStepBars()}<h3 class="find-flow-title">选择上课日期和时间</h3></div>${faheemTeacherChangeMode ? `<div class="find-current-course-note"><strong>沿用当前课程信息</strong><span>${escapeHtml(faheemFindCurriculum)} · ${escapeHtml(faheemFindGrade)} · ${escapeHtml(faheemFindSubject)}</span></div>` : ''}<div class="find-form-panel">${renderFaheemFindDateTime()}<span class="find-field-label">老师性别</span><div class="find-chip-grid">${['男老师','女老师','不限制'].map(item => `<button class="find-chip ${item === faheemFindGender ? 'active' : ''}" type="button" data-find-action="gender" data-find-value="${item}">${item}</button>`).join('')}</div><span class="find-field-label">上课方式</span><div class="find-chip-grid two"><button class="find-chip ${!faheemFindRecurring ? 'active' : ''}" type="button" data-find-action="recurring" data-find-value="no">单次课程</button><button class="find-chip ${faheemFindRecurring ? 'active' : ''}" type="button" data-find-action="recurring" data-find-value="yes">每周固定</button></div>${faheemFindRecurring ? `<span class="find-field-label">固定周期</span><div class="find-chip-grid two"><button class="find-chip ${faheemFindWeeks === '1周' ? 'active' : ''}" type="button" data-find-action="weeks" data-find-value="1周">1 周</button><button class="find-chip ${faheemFindWeeks === '4周' ? 'active' : ''}" type="button" data-find-action="weeks" data-find-value="4周">4 周</button></div><div class="find-summary-note">每周二 · ${faheemFindWeeks === '4周' ? '4' : '1'} 节课</div>` : ''}<div class="find-flow-note">付费课在本页选择日期、具体时间、老师性别及单次或每周固定。</div></div><button class="find-primary" type="button" data-find-action="next">确认上课信息</button>`;
+      if (faheemFindStep === 1) return `<div class="find-flow-head"><div class="find-flow-kicker">预约课程 · 第 1 步，共 2 步</div>${findStepBars()}<h3 class="find-flow-title">选择上课日期和时间</h3></div>${faheemTeacherChangeMode ? `<div class="find-current-course-note"><strong>沿用当前课程信息</strong><span>${escapeHtml(faheemFindCurriculum)} · ${escapeHtml(faheemFindGrade)} · ${escapeHtml(faheemFindSubject)} · 重新匹配时排除原老师：${escapeHtml(faheemExcludedTeacher)}</span></div>` : ''}<div class="find-form-panel">${renderFaheemFindDateTime()}<span class="find-field-label">老师性别</span><div class="find-chip-grid">${['男老师','女老师','不限制'].map(item => `<button class="find-chip ${item === faheemFindGender ? 'active' : ''}" type="button" data-find-action="gender" data-find-value="${item}">${item}</button>`).join('')}</div><span class="find-field-label">上课方式</span><div class="find-chip-grid two"><button class="find-chip ${!faheemFindRecurring ? 'active' : ''}" type="button" data-find-action="recurring" data-find-value="no">单次课程</button><button class="find-chip ${faheemFindRecurring ? 'active' : ''}" type="button" data-find-action="recurring" data-find-value="yes">每周固定</button></div>${faheemFindRecurring ? `<span class="find-field-label">固定周期</span><div class="find-chip-grid two"><button class="find-chip ${faheemFindWeeks === '1周' ? 'active' : ''}" type="button" data-find-action="weeks" data-find-value="1周">1 周</button><button class="find-chip ${faheemFindWeeks === '4周' ? 'active' : ''}" type="button" data-find-action="weeks" data-find-value="4周">4 周</button></div><div class="find-summary-note">每周二 · ${faheemFindWeeks === '4周' ? '4' : '1'} 节课</div>` : ''}<div class="find-flow-note">付费课在本页选择日期、具体时间、老师性别及单次或每周固定。</div></div><button class="find-primary" type="button" data-find-action="next">确认上课信息</button>`;
       if (!isPaid) {
         const dateTime = trialBookingDateTimeLabel();
         ensurePreferredNameForCurrentContext();
@@ -3559,33 +3593,72 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
       const student = students.find(candidate => candidate.name === item?.student) || currentStudent();
       if (student) {
         selectedStudentId = student.id;
-        faheemFindCurriculum = student.schoolType || faheemFindCurriculum;
+        faheemFindCurriculum = item?.schoolType || student.schoolType || faheemFindCurriculum;
         faheemFindGrade = item?.stage || student.grade || faheemFindGrade;
       } else if (item?.stage) faheemFindGrade = item.stage;
       faheemFindSubject = item?.subject || faheemFindSubject;
+      faheemExcludedTeacher = item?.teacher || '';
       bookingMode = 'paid';
       persistBookingMode();
       faheemTeacherChangeMode = true;
       faheemFindType = 'scheduled';
       faheemFindStep = 1;
       faheemFindRecurring = false;
-      openFaheemFind('booking');
+      faheemFindGender = '不限制';
+      faheemFindTutorialSelectedThisBooking = false;
+      faheemFindTutorialDraft = faheemFindTutorialType || 'basic';
+      resetBookingV2Selections();
+      openFaheemFind('booking-v2');
     }
-    function startContinueBooking(item) {
+    function startContinueBooking(item, excludedTeacher = '') {
       const student = students.find(candidate => candidate.name === item?.student) || currentStudent();
       if (student) {
         selectedStudentId = student.id;
-        faheemFindCurriculum = student.schoolType || faheemFindCurriculum;
+        faheemFindCurriculum = item?.schoolType || student.schoolType || faheemFindCurriculum;
         faheemFindGrade = item?.stage || student.grade || faheemFindGrade;
       } else if (item?.stage) faheemFindGrade = item.stage;
       faheemFindSubject = item?.subject || faheemFindSubject;
+      faheemExcludedTeacher = excludedTeacher;
       bookingMode = 'paid';
       persistBookingMode();
-      faheemTeacherChangeMode = false;
+      faheemTeacherChangeMode = Boolean(excludedTeacher);
       faheemFindType = 'scheduled';
       faheemFindStep = 1;
       faheemFindRecurring = false;
-      openFaheemFind('booking');
+      faheemFindGender = '不限制';
+      faheemFindTutorialSelectedThisBooking = false;
+      faheemFindTutorialDraft = faheemFindTutorialType || 'basic';
+      resetBookingV2Selections();
+      openFaheemFind('booking-v2');
+    }
+    function activeTeacherRelationshipFor(item) {
+      if (!item) return null;
+      const studentName = item.student || currentStudent()?.name;
+      const grade = item.stage || item.grade;
+      return faheemRequests.find(candidate => candidate.status === 'accepted'
+        && candidate.teacher
+        && candidate.student === studentName
+        && (candidate.stage || candidate.grade) === grade
+        && candidate.subject === item.subject) || null;
+    }
+    function openContinueBookingChoice(item) {
+      const relationship = activeTeacherRelationshipFor(item);
+      if (!relationship) {
+        startContinueBooking(item);
+        return;
+      }
+      pendingTeacherRebookRequestId = item?.id || activeFaheemRequestId;
+      const grade = relationship.stage || relationship.grade || item.stage || item.grade || '';
+      document.getElementById('teacherRebookChoiceMessage').textContent = `当前${relationship.subject} ${grade}已经有老师，你要重新约老师吗？`;
+      openModal(document.getElementById('teacherRebookChoiceModal'));
+    }
+    function chooseContinueBookingTeacher(choice) {
+      const item = faheemRequests.find(candidate => candidate.id === pendingTeacherRebookRequestId) || activeFaheemRequest();
+      const relationship = activeTeacherRelationshipFor(item);
+      closeModal(document.getElementById('teacherRebookChoiceModal'));
+      pendingTeacherRebookRequestId = null;
+      if (choice === 'same' && relationship) startTeacherBooking(relationship);
+      else startContinueBooking(item, relationship?.teacher || item?.teacher || '');
     }
     function startTeacherBooking(item = activeFaheemRequest()) {
       if (bookingMode !== 'paid') {
@@ -3781,6 +3854,7 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
         : [item.start];
       item.courseCount = item.lessonTimes.length;
       item.teacherPreference = faheemFindGender;
+      item.excludedTeacher = faheemExcludedTeacher;
       item.recurring = faheemFindRecurring;
       item.recurringWeeks = faheemFindRecurring ? faheemFindWeeks : '';
       item.recurringDay = faheemFindRecurring ? [...new Set(bookingV2Patterns().map(pattern => pattern.weekday))].join('、') : '';
@@ -3941,15 +4015,13 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
         cancel: { requestId: 2, mode: 'cancel' },
         feedback: { requestId: 2, mode: 'teacher-feedback', returnMode: 'detail' },
         'course-records': { requestId: 2, mode: 'teacher-courses' },
+        'course-records-empty': { requestId: 2, mode: 'teacher-courses' },
       };
       const target = pages[pageKey];
       if (!target) return;
       activeFaheemRequestId = target.requestId;
+      teacherCoursesEmptyState = pageKey === 'course-records-empty';
       const request = faheemRequests.find(item => item.id === target.requestId);
-      if (pageKey === 'course-records' && request) {
-        openTeacherHistoryFromRequest(request);
-        return;
-      }
       if (request) {
         faheemRequestDisplay = request.status;
         faheemRequestFilterStatus = request.status;
@@ -4353,16 +4425,64 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
     function teacherCourseRecords(item) {
       const teacher = item?.teacher || '老师';
       const subject = item?.subject || '课程';
-      return [
-        { status: 'completed', label: '已结束', time: '2026-10-19 · 17:00', textbook: `${subject} · 第一章：基础概念`, recording: true },
-        { status: 'closed', label: '已取消', time: '2026-10-20 · 19:00', textbook: `${subject} · 第二章：重点练习`, recording: false },
-        { status: 'ongoing', label: '进行中', time: '2026-10-22 · 19:00', textbook: `${subject} · 第三章：课堂讨论`, recording: false },
-        { status: 'upcoming', label: '待开始', time: '2026-10-24 · 19:00', textbook: `${subject} · 第四章：拓展内容`, recording: false, teacher }
-      ];
+      const records = [
+        { status: '已完成', time: '2026-11-12 17:54', title: '第一课 基础概念' },
+        { status: '已取消', time: '2026-11-10 13:30', title: '第二课 重点练习' },
+        { status: '学生缺席', time: '2026-11-09 13:30', title: '第三课 课堂讨论' },
+        { status: '老师缺席', time: '2026-11-08 17:00', title: '第四课 应用练习' },
+        { status: '待上课', time: '2026-11-14 19:00', title: '第五课 拓展内容' }
+      ].map((record, index) => {
+        const course = {
+          id: 6900 + Number(item?.id || 0) * 10 + index,
+          list: 'teacher-courses',
+          student: item?.student || '学生',
+          courseType: item?.courseType || '付费课',
+          subject,
+          stage: item?.stage || item?.grade || '',
+          grade: item?.stage || item?.grade || '',
+          teacher,
+          title: record.title,
+          textbookLevel1: item?.textbook || '',
+          textbookLevel2: '',
+          textbookLevel3: record.title,
+          time: record.time,
+          status: record.status
+        };
+        const existing = scheduleCourses.find(courseItem => courseItem.id === course.id);
+        if (existing) Object.assign(existing, course);
+        else scheduleCourses.push(course);
+        return course;
+      });
+      return records.sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
     }
     function renderTeacherCourses(item) {
+      if (teacherCoursesEmptyState) return `<div class="teacher-profile-page"><div class="schedule-empty schedule-empty-guided"><span class="schedule-empty-guided-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"></rect><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9h17M12 12.5v5M9.5 15h5"></path></svg></span><p>当前暂无课程</p></div></div>`;
       const records = teacherCourseRecords(item);
-      return `<div class="teacher-profile-page"><div class="teacher-profile-hero"><div class="teacher-profile-avatar">${escapeHtml((item?.teacher || '师').slice(0, 1))}</div><h3>${escapeHtml(item?.teacher || '老师')}的课程记录</h3><p>${escapeHtml(item?.subject || 'Academy 课程')} · 全部课程</p></div><div class="teacher-course-list">${records.map(record => `<article class="teacher-course-card"><div class="teacher-course-card-head"><strong>${escapeHtml(record.time)}</strong><span class="teacher-course-status ${record.status}">${record.label}</span></div><p>${escapeHtml(record.textbook)}</p>${record.recording ? '<button class="request-secondary" type="button" data-request-action="recordings">查看课程录像</button>' : ''}</article>`).join('')}</div></div>`;
+      return `<div class="teacher-profile-page teacher-course-list">${records.map(renderCourseCard).join('')}</div>`;
+    }
+    function closeTrialPurchaseDialog() {
+      clearTimeout(trialPurchaseDialogTimer);
+      document.getElementById('trialPurchaseOverlay').hidden = true;
+    }
+    function submitTrialPurchaseLead() {
+      const student = currentStudent();
+      const packageLabels = { quick: '快速（25小时）', standard: '标准（50小时）', intensive: '强化（100小时）' };
+      const lead = {
+        userId: student?.crmUserId || student?.userId || null,
+        selectedPackage: packageLabels[trialSupportSelectedPackage] || packageLabels.standard,
+        requestedAt: new Date().toISOString(),
+        courseType: faheemFindNoBalanceType === 'paid' ? '付费课程咨询' : '体验课点数不足购买咨询',
+        subject: trialSelectedSubject || faheemFindSubject || '',
+        grade: student?.grade || '',
+        crmNotePending: true,
+        dingTalkNoticePending: true
+      };
+      const leads = JSON.parse(localStorage.getItem('academy-demo-purchase-leads-v1') || '[]');
+      leads.push(lead);
+      localStorage.setItem('academy-demo-purchase-leads-v1', JSON.stringify(leads));
+      document.getElementById('trialPurchaseOverlay').hidden = false;
+      clearTimeout(trialPurchaseDialogTimer);
+      trialPurchaseDialogTimer = setTimeout(closeTrialPurchaseDialog, 5000);
     }
     function renderTeacherFeedback(item) {
       const teacherName = item?.teacher || '待分配老师';
@@ -4783,11 +4903,11 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
     }
     function renderCourseCard(course) {
       const dateInfo = formatCourseDate(course.time);
-      const showStatus = course.list === 'history';
+      const showStatus = course.list === 'history' || course.list === 'teacher-courses';
       const teacherLine = course.teacher
         ? `<div class="teacher-line"><span class="teacher-avatar">${initials(course.teacher)}</span><span>${course.teacher}</span>${showStatus ? `<span class="course-status">${course.status}</span>` : ''}</div>`
         : `<div class="teacher-line"><span>老师待分配</span>${showStatus ? `<span class="course-status">${course.status}</span>` : ''}</div>`;
-      const cardAction = scheduleCourseCanEnterClassroom(course)
+      const cardAction = course.list === 'teacher-courses' ? '' : scheduleCourseCanEnterClassroom(course)
         ? `<button class="primary" type="button" data-course-action="enter" data-course-id="${course.id}">进入教室</button>`
         : scheduleCourseCanUploadMaterial(course)
           ? `<button class="secondary" type="button" data-course-action="upload-textbook" data-course-id="${course.id}">上传教材</button>`
@@ -5268,16 +5388,33 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
       pageStack = [returnPage, 'trial-support'];
       syncPages();
       const rail = document.getElementById('trialPackageRail');
-      const standardCard = rail?.querySelector('[data-support-package="standard"]');
-      if (rail && standardCard) rail.scrollLeft = standardCard.offsetLeft - (rail.clientWidth - standardCard.clientWidth) / 2;
+      if (rail) rail.scrollLeft = 0;
     }
     function selectTrialSupportPackage(packageKey) {
       trialSupportSelectedPackage = ['quick', 'standard', 'intensive'].includes(packageKey) ? packageKey : 'standard';
       const included = {
-        quick: ['1', '2', '3'],
-        standard: ['1', '2', '3', '4', '5'],
-        intensive: ['1', '2', '3', '4', '5', '6']
+        quick: ['1', '2', '3', '4', '6', '7'],
+        standard: ['1', '2', '3', '4', '5', '6', '7'],
+        intensive: ['1', '2', '3', '4', '5', '6', '7']
       }[trialSupportSelectedPackage];
+      const lessonCount = { quick: '50', standard: '100', intensive: '200' }[trialSupportSelectedPackage];
+      document.querySelectorAll('[data-support-lesson-count]').forEach(label => { label.textContent = lessonCount; });
+      const selectedPlanCopy = {
+        quick: {
+          schedule: '约 1 个月 · 高频学习',
+          description: '适合需要集中解决某一学科难点、巩固基础或准备近期考试的学生。'
+        },
+        standard: {
+          schedule: '约 3–4 个月 · 建议每周 2–3 节',
+          description: '适合需要规律辅导、持续巩固学校知识的学生。通过 1 对 1 个性化教学，逐步解决学习难点，建立更扎实的学科基础。'
+        },
+        intensive: {
+          schedule: '约 12 个月 · 建议每周约 4 节',
+          description: '适合希望长期提升学习表现，或有多个孩子、多个学科辅导需求的家庭。课时可在不同孩子和学科之间灵活分配，让全家的学习安排更省心。'
+        }
+      }[trialSupportSelectedPackage];
+      document.getElementById('trialSelectedPlanSchedule').textContent = selectedPlanCopy.schedule;
+      document.getElementById('trialSelectedPlanDescription').textContent = selectedPlanCopy.description;
       document.querySelectorAll('[data-support-package]').forEach(card => {
         const active = card.dataset.supportPackage === trialSupportSelectedPackage;
         card.classList.toggle('active', active);
@@ -5417,7 +5554,7 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
         { key: 'paid-booking-mode', pageNo: 'P5.8', label: '付费课 · 老师偏好和上课方式', active: pageStack.at(-1) === 'faheem-find' && faheemFindView === 'booking-v2' && faheemFindStep === 2, hint: '单次或每周固定；固定设置在本页展开' },
         { key: 'paid-tutorial', pageNo: 'P5.9', label: '付费课 · 选择教材类型', active: pageStack.at(-1) === 'faheem-find' && faheemFindView === 'booking-v2' && faheemFindStep === 3, hint: '当前年级和学科无记录时进入' },
         { key: 'paid-confirm', pageNo: 'P5.10', label: '付费课 · 确认上课信息', active: pageStack.at(-1) === 'faheem-find' && faheemFindView === 'booking-v2' && faheemFindStep === 4, hint: '确认请求后进入寻找老师' },
-        { key: 'insufficient', pageNo: 'P5.11', label: '购买课程提示页（共用）', active: pageStack.at(-1) === 'trial-support', hint: '体验课点数／付费课时不足时进入' },
+        { key: 'insufficient', pageNo: 'P5.11', label: '购买课程提示页（共用）', active: pageStack.at(-1) === 'trial-support', hint: '体验课无点数进入购买咨询；完整交易属于 V2' },
         { key: 'teacher-booking', pageNo: 'P5.12', label: '老师入口 · 选择日期和时间', active: pageStack.at(-1) === 'faheem-find' && faheemFindView === 'teacher-booking', hint: '近 7 天；仅展示当前老师已开放 slots，可跨天多选' },
         { key: 'teacher-booking-mode', pageNo: 'P5.13', label: '老师入口 · 选择上课方式', active: pageStack.at(-1) === 'faheem-find' && faheemFindView === 'teacher-booking-mode', hint: '选择一周或四周，查看已选安排' },
         { key: 'teacher-booking-confirm', pageNo: 'P5.14', label: '老师入口 · 确认上课信息', active: pageStack.at(-1) === 'faheem-find' && faheemFindView === 'teacher-booking-confirm', hint: '确认当前老师和上课时间' }
@@ -5453,7 +5590,8 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
         { key: 'closed-chat', pageNo: 'P6.6', label: '已关闭聊天', active: requestDemoPageActive(5, 'closed-chat'), hint: 'IM 已关闭，只能查看聊天记录' },
         { key: 'cancel', pageNo: 'P6.7', label: '取消请求', active: requestDemoPageActive(2, 'cancel'), hint: '进入取消请求流程' },
         { key: 'feedback', pageNo: 'P6.8', label: '反馈问题', active: requestDemoPageActive(2, 'teacher-feedback'), hint: '填写必填反馈内容，最多200字' },
-        { key: 'course-records', pageNo: 'P6.9', label: '课程记录', active: requestDemoPageActive(2, 'teacher-courses'), hint: '查看与当前老师相关的课程记录' },
+        { key: 'course-records', pageNo: 'P6.9', label: '课程记录', active: requestDemoPageActive(2, 'teacher-courses') && !teacherCoursesEmptyState, hint: '全部状态，按上课时间从新到旧' },
+        { key: 'course-records-empty', pageNo: 'P6.9', label: '课程记录 · 无课程', active: requestDemoPageActive(2, 'teacher-courses') && teacherCoursesEmptyState, hint: '空状态设计：当前暂无课程' },
       ];
       const notIncludedRequestPageOptions = [
         { key: 'accepted', pageNo: 'P6.3', label: '已接受状态 · 部分匹配', active: requestDemoPageActive(2, 'detail') && faheemAcceptedResultState === 'partial', hint: '部分预约成功，部分失败' },
@@ -5567,6 +5705,9 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
       if (event.key === 'academy-schedule-teacher-entered-v1' && pageStack.at(-1) === 'schedule-classroom') renderScheduleClassroomState();
     });
     document.getElementById('closeTrialSupportPageButton').addEventListener('click', () => closeTrialSupportPage());
+    document.getElementById('trialSupportBuyButton').addEventListener('click', submitTrialPurchaseLead);
+    document.getElementById('closeTrialPurchaseDialogButton').addEventListener('click', closeTrialPurchaseDialog);
+    document.getElementById('trialPurchaseOverlay').addEventListener('click', event => { if (event.target.id === 'trialPurchaseOverlay') closeTrialPurchaseDialog(); });
     document.getElementById('trialPackageRail').addEventListener('click', event => {
       const packageCard = event.target.closest('[data-support-package]');
       if (packageCard) selectTrialSupportPackage(packageCard.dataset.supportPackage);
@@ -6133,6 +6274,8 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
       }
       const ratingButton = event.target.closest('[data-rating-score]');
       if (ratingButton) { paidFlowRating = Number(ratingButton.dataset.ratingScore); renderFaheemRequestSubpage(); }
+      const rebookChoice = event.target.closest('[data-teacher-rebook-choice]');
+      if (rebookChoice) { chooseContinueBookingTeacher(rebookChoice.dataset.teacherRebookChoice); return; }
       const requestAction = event.target.closest('[data-request-action]');
       if (requestAction) {
         const action = requestAction.dataset.requestAction;
@@ -6160,7 +6303,7 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
           return;
         }
         if (action === 'continue-booking') {
-          startContinueBooking(activeFaheemRequest());
+          openContinueBookingChoice(activeFaheemRequest());
           return;
         }
         if (action === 'teacher-booking') {
@@ -6172,10 +6315,7 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
           return;
         }
         if (action === 'continue-booking-teacher') {
-          bookingMode = 'paid';
-          persistBookingMode();
-          startTeacherBooking(activeFaheemRequest());
-          renderDemoControls();
+          openContinueBookingChoice(activeFaheemRequest());
           return;
         }
         if (action === 'cancel-partnership') {
