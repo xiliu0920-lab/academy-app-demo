@@ -907,6 +907,10 @@
     .request-chevron { color: #a5adb5; font-size: 22px; }
     .request-list-head { min-height: 42px; margin: 0 2px 12px; display: flex; align-items: center; justify-content: space-between; }
     .request-list-head strong { font-size: 19px; }
+    .class-mentor-entry { width: 100%; min-height: 66px; margin: 0 0 12px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border: 1px solid #e7ebf0; border-radius: 16px; color: #172027; background: #fff; text-align: right; box-shadow: 0 5px 15px rgba(15,23,42,.04); }
+    .class-mentor-entry-avatar { width: 42px; height: 42px; display: grid; place-items: center; flex: 0 0 42px; border-radius: 50%; color: #fff; background: #2f80ed; font-size: 13px; font-weight: 800; }
+    .class-mentor-entry-copy { min-width: 0; flex: 1; font-size: 14px; font-weight: 800; }
+    .class-mentor-entry-chevron { color: #a5adb5; font-size: 22px; }
     .request-count { min-width: 0; height: auto; display: inline; border-radius: 0; color: inherit; background: transparent; font-size: inherit; font-weight: inherit; }
     .request-list { display: grid; gap: 11px; }
     .request-card { position: relative; width: 100%; overflow: hidden; padding: 15px 16px 15px 14px; display: flex; align-items: center; gap: 12px; border: 1px solid #e7ebf0; border-radius: 18px; color: #172027; background: #fff; text-align: left; box-shadow: 0 5px 15px rgba(15,23,42,.04); }
@@ -1808,6 +1812,11 @@
 
     <section class="faheem-request-page" id="faheemRequestPage" aria-label="请求" aria-hidden="true">
       <div class="request-page-inner">
+        <button class="class-mentor-entry" type="button" data-request-action="class-mentor-chat">
+          <span class="class-mentor-entry-avatar" aria-hidden="true">SS</span>
+          <span class="class-mentor-entry-copy">联系class mentor</span>
+          <span class="class-mentor-entry-chevron" aria-hidden="true">›</span>
+        </button>
         <div class="request-list-head">
           <strong>请求（<span class="request-count" id="faheemRequestCount">0</span>）</strong>
           <button class="request-icon-button" type="button" id="faheemRequestFilterButton" aria-label="筛选请求">☷</button>
@@ -4006,6 +4015,7 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
       if (Object.hasOwn(acceptedScenarioState, pageKey)) faheemAcceptedResultState = acceptedScenarioState[pageKey];
       const pages = {
         searching: { requestId: 1, mode: 'detail' },
+        'class-mentor-chat': { requestId: 1, mode: 'class-mentor-chat' },
         'accepted-all': { requestId: 2, mode: 'detail' },
         accepted: { requestId: 2, mode: 'detail' },
         'accepted-chat': { requestId: 2, mode: 'chat', returnMode: 'chat' },
@@ -4213,6 +4223,9 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
       const requestContext = [item.stage || item.grade, item.subject].filter(Boolean).join(' · ');
       return `<div class="chat-teacher-head"><button class="chat-head-back" type="button" data-request-action="detail" aria-label="返回请求详情">‹</button><div class="chat-teacher-profile" aria-label="${escapeHtml(item.teacher || '老师')}，${escapeHtml(requestContext)}"><span class="chat-teacher-avatar">${escapeHtml((item.teacher || '师').slice(0,1))}</span><span class="chat-teacher-copy"><strong>${escapeHtml(item.teacher || '老师')}</strong><span>${escapeHtml(requestContext)}</span></span></div></div>`;
     }
+    function renderClassMentorChatHead() {
+      return `<div class="chat-teacher-head"><button class="chat-head-back" type="button" data-request-action="back-class-mentor" aria-label="返回我的请求">‹</button><div class="chat-teacher-profile" aria-label="Class Mentor，SS"><span class="chat-teacher-avatar">SS</span><span class="chat-teacher-copy"><strong>Class Mentor</strong><span>SS</span></span></div></div>`;
+    }
     function renderFaheemRequestChatIntro(item) {
       return `${renderTeacherChatHead(item)}<div class="issue-page chat-intro-page">
         <div class="request-hero"><div class="request-hero-icon">A</div><h3>进入老师会话</h3><p>进入后仅保留与老师聊天的功能。</p></div>
@@ -4250,17 +4263,7 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
             </div>
           </div>
         </div>
-        <div class="chat-composer" aria-label="老师会话输入区">
-          <button class="chat-composer-icon" type="button" data-request-action="toggle-chat-input-mode" aria-label="切换到语音输入">◉</button>
-          <input class="chat-composer-input" type="text" placeholder="发消息" aria-label="输入消息">
-          <button class="chat-hold-to-talk" type="button" data-request-action="hold-to-talk" hidden>按住说话</button>
-          <button class="chat-composer-icon" type="button" data-request-action="emoji" aria-label="表情">☺</button>
-          <button class="chat-composer-icon" type="button" data-request-action="toggle-chat-tools" aria-label="更多输入功能" aria-expanded="false">＋</button>
-        </div>
-        <div class="chat-tools" id="faheemChatTools" aria-label="聊天扩展功能">
-          <button class="chat-tools-button" type="button" data-request-action="chat-image"><span class="chat-tools-icon">▧</span><span>图片</span></button>
-          <button class="chat-tools-button" type="button" data-request-action="chat-file"><span class="chat-tools-icon">▤</span><span>文件</span></button>
-        </div>`;
+        ${renderFaheemChatComposer('老师会话输入区')}`;
     }
     function renderClosedChatHead(item) {
       const requestContext = [item.stage || item.grade, item.subject].filter(Boolean).join(' · ');
@@ -4289,6 +4292,41 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
         <div class="request-panel"><div class="request-detail-row"><span>老师</span><strong>${escapeHtml(item.teacher)}</strong></div><div class="request-detail-row"><span>课程</span><strong>${escapeHtml(item.subject)}</strong></div><div class="request-detail-row"><span>上课时间</span><strong>${escapeHtml(item.start)}</strong></div></div>
         <button class="request-primary" type="button" data-request-action="view-assigned">前往我的请求</button>
       </div>`;
+    }
+    function renderClassMentorChat(item) {
+      const student = item.student || 'student';
+      return `${renderClassMentorChatHead()}
+        <div class="chat-thread">
+          <span class="chat-date">今天</span>
+          <span class="chat-date">15:43</span>
+          <div class="chat-message-row teacher">
+            <span class="chat-message-avatar teacher" aria-label="Class Mentor 头像">SS</span>
+            <div class="chat-message-content"><span class="chat-message-name">Class Mentor</span><div class="chat-bubble teacher">你好，我是你的 Class Mentor。</div></div>
+          </div>
+          <span class="chat-date">15:55</span>
+          <div class="chat-message-row user">
+            <span class="chat-message-avatar user" aria-label="${escapeHtml(student)}头像">${escapeHtml(chatStudentInitial(item))}</span>
+            <div class="chat-message-content"><span class="chat-message-time">已读</span><div class="chat-bubble user">你好，我想了解我的课程安排。</div></div>
+          </div>
+          <div class="chat-message-row teacher">
+            <span class="chat-message-avatar teacher" aria-label="Class Mentor 头像">SS</span>
+            <div class="chat-message-content"><span class="chat-message-name">Class Mentor</span><div class="chat-bubble teacher">好的，我会在这里协助你。</div></div>
+          </div>
+        </div>
+        ${renderFaheemChatComposer('会话输入区')}`;
+    }
+    function renderFaheemChatComposer(label) {
+      return `<div class="chat-composer" aria-label="${escapeHtml(label)}">
+          <button class="chat-composer-icon" type="button" data-request-action="toggle-chat-input-mode" aria-label="切换到语音输入">◉</button>
+          <input class="chat-composer-input" type="text" placeholder="发消息" aria-label="输入消息">
+          <button class="chat-hold-to-talk" type="button" data-request-action="hold-to-talk" hidden>按住说话</button>
+          <button class="chat-composer-icon" type="button" data-request-action="emoji" aria-label="表情">☺</button>
+          <button class="chat-composer-icon" type="button" data-request-action="toggle-chat-tools" aria-label="更多输入功能" aria-expanded="false">＋</button>
+        </div>
+        <div class="chat-tools" id="faheemChatTools" aria-label="聊天扩展功能">
+          <button class="chat-tools-button" type="button" data-request-action="chat-image"><span class="chat-tools-icon">▧</span><span>图片</span></button>
+          <button class="chat-tools-button" type="button" data-request-action="chat-file"><span class="chat-tools-icon">▤</span><span>文件</span></button>
+        </div>`;
     }
     function renderPaidPreclass(item) {
       return `<div class="paid-flow-waiting">
@@ -4494,17 +4532,18 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
       const item = activeFaheemRequest();
       document.querySelector('.bottom-nav').classList.remove('trial-booking-hidden', 'trial-confirm-hidden', 'paid-booking-date-hidden', 'paid-booking-mode-hidden');
       const detailTitle = item.status === 'searching' ? '寻找老师' : item.subject;
-      const titles = { detail: detailTitle, filter: '筛选请求', 'chat-intro': item.teacher || '老师会话', chat: item.teacher || '老师会话', 'closed-chat': '历史聊天记录', actions: '请求操作', cancel: '取消请求', report: '反馈课程问题', recordings: '课程录制记录', 'recording-empty': '课程录制', 'match-success': '老师匹配成功', preclass: '进入在线课堂', classroom: '在线课堂', reward: '课程完成', rating: '评价课程', 'course-complete': '课后结果', 'course-report': '课程报告', 'course-recording': '课程录制', 'teacher-courses': '课程记录', 'teacher-feedback': '反馈问题' };
+      const titles = { detail: detailTitle, filter: '筛选请求', 'chat-intro': item.teacher || '老师会话', chat: item.teacher || '老师会话', 'class-mentor-chat': 'Class Mentor', 'closed-chat': '历史聊天记录', actions: '请求操作', cancel: '取消请求', report: '反馈课程问题', recordings: '课程录制记录', 'recording-empty': '课程录制', 'match-success': '老师匹配成功', preclass: '进入在线课堂', classroom: '在线课堂', reward: '课程完成', rating: '评价课程', 'course-complete': '课后结果', 'course-report': '课程报告', 'course-recording': '课程录制', 'teacher-courses': '课程记录', 'teacher-feedback': '反馈问题' };
       document.getElementById('faheemRequestSubpageTitle').textContent = titles[faheemRequestSubpageMode] || '我的请求';
       faheemRequestSubpage.classList.toggle('accepted-request-detail-mode', faheemRequestSubpageMode === 'detail' && item.status === 'accepted');
       faheemRequestSubpage.classList.toggle('action-sheet-mode', faheemRequestSubpageMode === 'actions');
-      faheemRequestSubpage.classList.toggle('teacher-chat-mode', ['chat-intro', 'chat', 'closed-chat'].includes(faheemRequestSubpageMode));
+      faheemRequestSubpage.classList.toggle('teacher-chat-mode', ['chat-intro', 'chat', 'class-mentor-chat', 'closed-chat'].includes(faheemRequestSubpageMode));
       faheemRequestSubpage.classList.toggle('flow-immersive-mode', faheemRequestSubpageMode === 'classroom');
       const renderers = {
         detail: () => renderFaheemRequestDetail(item),
         filter: () => renderFaheemRequestFilter(),
         'chat-intro': () => renderFaheemRequestChatIntro(item),
         chat: () => renderFaheemRequestChat(item),
+        'class-mentor-chat': () => renderClassMentorChat(item),
         'closed-chat': () => renderFaheemClosedChat(item),
         actions: () => renderFaheemRequestActions(item),
         cancel: () => renderFaheemCancelFlow(item),
@@ -5583,6 +5622,7 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
       const requestDemoPageActive = (requestId, mode) => pageStack.at(-1) === 'faheem-request-subpage' && activeFaheemRequestId === requestId && faheemRequestSubpageMode === mode;
       const faheemRequestPageOptions = [
         { key: 'searching', pageNo: 'P6.2', label: '寻找老师', active: requestDemoPageActive(1, 'detail'), hint: '约课请求已提交，等待匹配老师' },
+        { key: 'class-mentor-chat', pageNo: 'P6.1', label: '联系class mentor', active: requestDemoPageActive(1, 'class-mentor-chat'), hint: '从 P6.1 顶部入口打开 SS 会话' },
         { key: 'accepted-all', pageNo: 'P6.3', label: '已接受状态 · 全部匹配', active: requestDemoPageActive(2, 'detail') && faheemAcceptedResultState === 'all', hint: '所有预约课程均匹配成功' },
         { key: 'accepted-chat', pageNo: 'P6.4', label: '已接受聊天', active: requestDemoPageActive(2, 'chat'), hint: '与当前老师正常聊天' },
         { key: 'closed', pageNo: 'P6.5', label: '已关闭状态', active: requestDemoPageActive(5, 'detail'), hint: '请求已关闭，老师未完成课程已取消' },
@@ -6299,6 +6339,19 @@ const courseEvaluationStorageKey = 'academy-course-evaluations-v3';
           request.unread = 0;
           persistFaheemChatIntroSeen();
           openFaheemRequestSubpage('chat', request.id);
+          renderDemoControls();
+          return;
+        }
+        if (action === 'class-mentor-chat') {
+          activeFaheemRequestId = faheemRequests[0]?.id || activeFaheemRequestId;
+          openFaheemRequestSubpage('class-mentor-chat', activeFaheemRequestId);
+          renderDemoControls();
+          return;
+        }
+        if (action === 'back-class-mentor') {
+          pageStack = ['faheem-requests'];
+          renderFaheemRequestPage();
+          syncPages();
           renderDemoControls();
           return;
         }
