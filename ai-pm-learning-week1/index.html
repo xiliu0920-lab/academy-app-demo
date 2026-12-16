@@ -20,7 +20,9 @@
     @keyframes fadeIn{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
     @media(max-width:760px){.shell{padding:18px 15px 42px}.hero{padding:26px 22px}.hero h1{font-size:28px}.section-head{display:block}.grid,.week-grid{grid-template-columns:1fr}.lesson-card{min-height:0}.lesson-layout{grid-template-columns:1fr}.sidebar{position:static;display:grid;grid-template-columns:1fr 1fr;gap:10px}.side-card{margin:0}.lesson-header{padding:22px}.lesson-header h1{font-size:25px}.block{padding:18px}.progress{width:82px}.topline{margin-bottom:16px}.learning-roadmap{grid-template-columns:repeat(3,1fr)}.concept-map{grid-template-columns:1fr}.capability-track{border-left:0;border-top:1px solid #dbe3f0;padding:14px 0 0}.concept-detail{grid-column:1}.process-flow{display:grid;grid-template-columns:1fr}.process-arrow{transform:rotate(90deg);justify-self:center}.phase-top{display:block}.phase-output{border-left:0;border-top:1px solid #d8e3f7;padding:10px 0 0;margin-top:12px}.rhythm-grid{grid-template-columns:repeat(2,1fr)}.roadmap-summary{grid-template-columns:repeat(3,1fr)}.target-panel ul{grid-template-columns:1fr}}
     @media(max-width:420px){.sidebar{grid-template-columns:1fr}.lesson-top{align-items:flex-start;flex-direction:column}.progress-wrap{align-self:flex-end}}
-  </style>
+      .week-assignment{margin-top:18px;border:1px solid #cbd9f5;border-radius:14px;background:#fff;padding:18px}.assignment-heading h3{font-size:19px;margin:6px 0}.assignment-kicker{font-size:12px;font-weight:750;letter-spacing:.03em;color:var(--blue)}.assignment-heading p{font-size:14px;color:#5b6b82;margin:0}.assignment-context{margin:13px 0;padding:12px 14px;border-radius:10px;background:#f2f6ff;color:#3c4e67;font-size:13px;line-height:1.6}.assignment-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.assignment-field{display:flex;flex-direction:column;gap:5px;color:#334761;font-size:13px;font-weight:700}.assignment-field small{font-size:12px;font-weight:400;color:#6b7b92;line-height:1.5}.assignment-field textarea{width:100%;min-height:68px;resize:vertical;border:1px solid #cbd5e1;border-radius:9px;padding:9px 11px;font:inherit;font-size:13px;line-height:1.55;color:var(--ink);background:#fff}.assignment-field textarea:focus{outline:3px solid #dce7ff;border-color:#7f9de5}.assignment-rubric{display:grid;gap:4px;margin-top:13px;padding:12px 14px;border:1px solid #e3eaf5;border-radius:10px;background:#fafbfd;color:#40516a;font-size:13px;line-height:1.6}.assignment-rubric strong{color:#29436d}.assignment-privacy{font-size:12px;color:#74839a;margin:11px 0}.assignment-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.assignment-status{margin-top:10px;padding:10px 12px;border-radius:9px;background:#f2f6ff;color:#40516a;font-size:13px;line-height:1.55}.assignment-status.saved{background:#edf8f1;color:#176640}.assignment-status.warn{background:#fff7e4;color:#72560a}
+    @media(max-width:760px){.assignment-fields{grid-template-columns:1fr}.week-assignment{padding:14px}.assignment-actions>*{flex:1 1 100%}}
+</style>
 </head>
 <body>
 <main class="shell">
@@ -43,7 +45,23 @@
     <section class="phase">
       <div class="phase-top"><div><div class="phase-kicker">模块 1 · 第 1–2 周</div><h2>LLM 基础与能力边界</h2><p class="phase-desc">建立大语言模型的工作原理直觉，认识它适合处理什么、为什么会出错。</p></div><div class="phase-output"><b>阶段产出</b>一张自己的 AI 概念图；能解释模型能做什么、何时需要核验。</div></div>
       <div class="week-grid">
-        <article class="week-card"><div class="week-head"><span class="week-no">第 1 周</span><div><h3>认识 LLM，理解它如何生成回答</h3><span class="ready-pill">本周课程已开放</span></div></div><ul><li>区分 AI、机器学习、生成式 AI 和大语言模型。</li><li>了解模型生成回答的基本方式，以及训练和推理的区别。</li><li>识别常见错误，并初步判断规则与模型的边界。</li></ul><div class="class-list"><div class="class-item"><span>第 1 节 · AI、机器学习与大语言模型</span><button data-open="0">进入课程 →</button></div><div class="class-item"><span>第 2 节 · LLM 如何生成回答</span><button data-open="1">进入课程 →</button></div><div class="class-item"><span>第 3 节 · 模型为什么会答错</span><button data-open="2">进入课程 →</button></div><div class="class-item"><span>第 4 节 · 产品经理怎样判断 AI 边界</span><button data-open="3">进入课程 →</button></div></div></article>
+        <article class="week-card"><div class="week-head"><span class="week-no">第 1 周</span><div><h3>认识 LLM，理解它如何生成回答</h3><span class="ready-pill">本周课程已开放</span></div></div><ul><li>区分 AI、机器学习、生成式 AI 和大语言模型。</li><li>了解模型生成回答的基本方式，以及训练和推理的区别。</li><li>识别常见错误，并初步判断规则与模型的边界。</li></ul><div class="class-list"><div class="class-item"><span>第 1 节 · AI、机器学习与大语言模型</span><button data-open="0">进入课程 →</button></div><div class="class-item"><span>第 2 节 · LLM 如何生成回答</span><button data-open="1">进入课程 →</button></div><div class="class-item"><span>第 3 节 · 模型为什么会答错</span><button data-open="2">进入课程 →</button></div><div class="class-item"><span>第 4 节 · 产品经理怎样判断 AI 边界</span><button data-open="3">进入课程 →</button></div></div>
+        <section class="week-assignment" id="week1-assignment" aria-labelledby="week1-assignment-title">
+          <div class="assignment-heading"><span class="assignment-kicker">第一周课后作业 · 约 30–40 分钟</span><h3 id="week1-assignment-title">Academy IM 助手任务判断卡</h3><p>把四节课的知识用在一个具体场景里。完成后复制答案并发到当前 AI 老师对话，我会按掌握标准点评并记录学习情况。</p></div>
+          <div class="assignment-context"><strong>练习场景</strong>选择学员在 IM 中咨询或请求约课。机器人功能属于学习设计练习，不代表 Academy 已上线该功能。当前 PRD 描述的付费课预约由 SS 在后台完成，直接预约能力请标记为待确认。</div>
+          <div class="assignment-fields">
+            <label class="assignment-field"><span>1. 用户目标</span><small>学员想完成什么？用一句话写清楚。</small><textarea id="hw-goal" rows="2" placeholder="例如：学员想了解如何安排下一节课程"></textarea></label>
+            <label class="assignment-field"><span>2. 助手要做的任务</span><small>它需要理解问题、分类、整理信息、提供答案，还是查询状态？可以写多个步骤。</small><textarea id="hw-tasks" rows="3" placeholder="按顺序写出助手需要完成的任务"></textarea></label>
+            <label class="assignment-field"><span>3. 方案分工</span><small>每项任务由规则、LLM、业务系统或 Class Mentor 负责，并简要说明理由。</small><textarea id="hw-roles" rows="3" placeholder="任务 → 负责方式 → 选择理由"></textarea></label>
+            <label class="assignment-field"><span>4. 所需信息与依据</span><small>助手需要哪些业务资料或系统信息？资料没说明的内容请写“待确认”。</small><textarea id="hw-context" rows="3" placeholder="列出所需资料、系统状态和待确认项"></textarea></label>
+            <label class="assignment-field"><span>5. 失败处理</span><small>举一个可能出错的情况，并说明助手应如何回应或转交处理。</small><textarea id="hw-failure" rows="3" placeholder="发生什么情况 → 助手怎么处理"></textarea></label>
+            <label class="assignment-field"><span>6. 测试案例</span><small>写三个用户问题，覆盖常见问题、信息不足和需要核实的情况，并说明期望处理方式。</small><textarea id="hw-tests" rows="4" placeholder="案例一：问题与期望处理方式&#10;案例二：问题与期望处理方式&#10;案例三：问题与期望处理方式"></textarea></label>
+          </div>
+          <div class="assignment-rubric"><strong>我会按这六项给你反馈</strong><span>用户目标是否清楚 · 任务是否拆开 · 方案分工是否合理 · 信息依据是否明确 · 失败处理是否安全 · 测试案例是否覆盖关键情况</span></div>
+          <p class="assignment-privacy">请勿填写学员真实姓名、联系方式、账号或未经脱敏的聊天内容。</p>
+          <div class="assignment-actions"><button type="button" class="nav-button" id="save-homework">保存草稿</button><button type="button" class="nav-button primary" id="copy-homework">复制并提交给 AI 老师</button><button type="button" class="text-button" id="download-homework">下载作业备份</button></div>
+          <div class="assignment-status" id="homework-status" role="status" aria-live="polite">草稿会尝试保存在当前浏览器。点击“复制并提交给 AI 老师”后，请把内容粘贴到当前对话。页面不会自动把答案发送给 AI。</div>
+        </section></article>
         <article class="week-card"><div class="week-head"><span class="week-no">第 2 周</span><div><h3>理解 Prompt、上下文与 Token</h3><span class="coming-pill">课程内容 · 敬请期待</span></div></div><ul><li>理解 Token、上下文窗口和对话历史的基本作用。</li><li>练习补充任务目标、背景和输出格式，比较输入变化带来的结果差异。</li><li>认识信息缺失、问题含糊和知识过时等回答风险。</li></ul><p><strong>本周产出：</strong>一份自己的提示词改写与回答核验练习。</p></article>
       </div>
     </section>
@@ -185,38 +203,114 @@
 </template>
 
 <template id="content-2">
-  <div class="quiz-score" id="quiz-score">答题进度：0 / 6</div>
-<nav class="learning-roadmap" aria-label="本节学习路径"><a class="roadmap-step" data-jump="l3-start" href="#l3-start"><span class="roadmap-index">01 · 现象</span><strong>识别错误</strong><span>别被流畅误导</span></a><a class="roadmap-step" data-jump="l3-causes" href="#l3-causes"><span class="roadmap-index">02 · 成因</span><strong>拆解原因</strong><span>找到要检查的环节</span></a><a class="roadmap-step" data-jump="l3-risk" href="#l3-risk"><span class="roadmap-index">03 · 风险</span><strong>设计核验</strong><span>按后果安排控制</span></a><a class="roadmap-step" data-jump="l3-eval" href="#l3-eval"><span class="roadmap-index">04 · 评估</span><strong>准备测试案例</strong><span>重复检查变化</span></a><a class="roadmap-step" data-jump="l3-check" href="#l3-check"><span class="roadmap-index">05 · 应用</span><strong>复测并订正</strong><span>把结果变成迭代</span></a></nav>
-<section class="block" id="l3-start"><h2>开始前：“这次挺好用”够不够？ <span class="minutes">约 4 分钟</span></h2><p>模型把十条客服反馈总结得很顺，却把一名用户的抱怨写成“多数用户都遇到的问题”。句子读起来合理，结论却扩大了证据范围。如果只问“写得好不好”，这个错误很容易漏掉。</p><p>本节把“模型答错了”变成可处理的工作：归类错误、按后果设定核验、用代表性案例评估，再用同一组案例验证改动。</p><div class="callout">“幻觉”通常指生成了缺少依据或不准确的信息，但它只是错误的一类。遗漏、混淆状态、资料过时和格式错误也会让结果不可用。</div></section>
-<section class="block" id="l3-causes"><h2>1. 不同错误，要找不同原因 <span class="minutes">约 10 分钟</span></h2><div class="example"><strong>凭空补细节：</strong>原文没写负责人，摘要却写了一个名字。<br><strong>遗漏关键信息：</strong>原文说“方案待讨论”，摘要丢掉状态。<br><strong>放大证据：</strong>一位用户提到问题，输出写成“用户普遍反馈”。<br><strong>资料过时或冲突：</strong>同时提供新旧规则，输出引用旧版。<br><strong>不适合模型自由决定：</strong>金额、日期或权限由模型生成而未通过规则核验。</div><p>先回看错误具体发生在哪：来源材料不足、提示词没说清边界、模型整理失真、系统取错资料，还是产品没有复核环节？把问题一律归为“模型不聪明”，就不知道该补材料、改提示、加规则还是安排人工确认。</p><div class="process-flow"><div class="process-node"><b>发现异常</b><span>具体哪句话不对？</span></div><span class="process-arrow">→</span><div class="process-node"><b>回看依据</b><span>原文能找到吗？</span></div><span class="process-arrow">→</span><div class="process-node"><b>归类原因</b><span>编造、遗漏、冲突、过时或计算</span></div><span class="process-arrow">→</span><div class="process-node"><b>选改进环节</b><span>资料、提示、规则或人工复核</span></div></div><div id="lesson3-diagnosis"><div class="process-tabs" role="tablist" aria-label="查看错误诊断视角"><button class="process-tab active" type="button" data-process="symptom">先看输出症状</button><button class="process-tab" type="button" data-process="cause">再找产品原因</button></div><div id="process-symptom" class="process-panel active"><span class="stage-tag">案例 · 负责人被编造</span><p>原文：“行动项负责人下周确认。”输出：“负责人：王敏。”这个名字在原文里找不到，所以不能只把它当成格式问题。</p></div><div id="process-cause" class="process-panel"><span class="stage-tag">诊断 · 检查缺失处理</span><p>检查提示词是否要求“每项都填负责人”、输入字段是否缺失、输出是否有“待确认”状态，以及产品是否要求对照来源。修复点应针对实际原因，而不是笼统要求模型更准确。</p></div></div></section>
-<section class="block" id="l3-risk"><h2>2. 核验力度要看错了会怎样 <span class="minutes">约 7 分钟</span></h2><p>没有一种核验适合所有输出。先想四件事：错误影响谁？会不会影响钱、权限或正式承诺？用户能不能发现并撤回？出错后是否还有补救机会？</p><div class="example"><strong>低影响草稿：</strong>内部头脑风暴的标题不够好，用户可以直接删除，轻量抽查或许足够。<br><strong>中等影响整理：</strong>纪要漏掉待确认问题，可能造成返工，应回看原文并请相关人确认。<br><strong>高影响决定：</strong>退款金额、权限和正式承诺出错，应由规则计算或核验，并设置人工确认或拦截，不能只依赖模型判断。</div><p>把“多检查一下”落实成产品行为：显示来源、核对必填字段、缺信息时标记待确认、限制直接提交，或让有责任的人最终确认。模型语气肯定不代表事实可靠；核验要对照来源和业务规则。</p></section>
-<section class="block" id="l3-eval"><h2>3. 建一组能重复使用的测试案例 <span class="minutes">约 10 分钟</span></h2><p><strong>测试集</strong>是一组事先准备、以后可以重复使用的输入，用来检查功能在常见和困难场景下的表现。初期不必很大，但不能只挑最容易成功的案例。</p><div class="example"><strong>评审摘要小测试集可以覆盖：</strong><br>① 普通情况：结论、负责人和日期都写清楚。<br>② 信息缺失：没有负责人，检查是否猜测。<br>③ 状态含糊：结论仍在讨论，检查是否被写成已确认。<br>④ 来源冲突：新旧说法并存，检查是否提示冲突。<br>⑤ 边界情况：记录很长或很零散，检查关键内容是否遗漏。<br>⑥ 高影响内容：涉及发布日期或正式承诺，检查来源和人工确认。</div><p>记录每个案例的输入、期望行为、实际输出、问题类型和是否通过。期望行为不一定是唯一长答案，可能是“不能编造”“冲突要提示”“缺字段要待确认”。</p><p>准备好这组案例后，改了提示词或流程就可以复测，不必每次只展示一个新成功样例。</p></section>
-<section class="block" id="l3-metrics"><h2>4. 指标要回答用户任务完成得怎样 <span class="minutes">约 7 分钟</span></h2><p>评估不是一个分数包办所有问题。摘要任务可以检查：</p><ul><li><strong>事实依据：</strong>结论能否在来源材料里找到？</li><li><strong>完整性：</strong>关键结论、风险和待确认问题是否遗漏？</li><li><strong>状态准确：</strong>讨论中、已确认、已完成是否混淆？</li><li><strong>可用性：</strong>格式能否进入下一步工作？</li><li><strong>工作量与风险：</strong>核验、返工是否减少？无依据内容是否增加？</li></ul><p>把新方案和当前做法比较，观察是否减少整理时间，同时没有增加错误或复核负担。只看语言流畅不能说明事实正确或工作有效。</p></section>
-<section class="block" id="l3-iterate"><h2>5. 一次针对一个主要原因迭代 <span class="minutes">约 6 分钟</span></h2><p>把问题写成能验证的改动假设：“模型编出了行动负责人，是因为缺字段时仍要求输出完整表格。我们改成缺失时显示‘待确认’，并按原文核验。”</p><div class="process-flow"><div class="process-node"><b>保存失败样例</b><span>记录输入和错误输出</span></div><span class="process-arrow">→</span><div class="process-node"><b>提出改动假设</b><span>写清改什么、为什么</span></div><span class="process-arrow">→</span><div class="process-node"><b>同一测试集复测</b><span>检查目标错误是否减少</span></div><span class="process-arrow">→</span><div class="process-node"><b>查看副作用</b><span>其他案例是否变差？</span></div></div><p>如果同时改提示词、测试案例和输出格式，只看最终结果就难知道哪个改动起作用。一次先改一个主要因素，复盘更清楚。</p></section>
-<section class="block quiz" id="l3-check" data-quiz="q0"><h2>检测 1 · 找出没有依据的信息 <span class="minutes">约 2 分钟</span></h2><p class="quiz-question">原记录说“下周再确定负责人”，摘要却写“负责人：王敏”。最直接的问题是什么？</p><button class="option" data-correct="true" data-right="正确：来源明确说负责人尚未确定，具体人名没有依据，应归为编造并改成待确认。">补出了来源中没有的负责人</button><button class="option" data-correct="false" data-right="核心问题不是排版，而是添加了原文不存在的事实。">只是格式不规范</button><button class="option" data-correct="false" data-right="摘要添加具体人名，与内容长短无关。">只是总结得太短</button><div class="feedback"></div></section>
-<section class="block quiz" data-quiz="q0"><h2>检测 2 · 状态被改写 <span class="minutes">约 2 分钟</span></h2><p class="quiz-question">原文说“是否上线仍待讨论”，摘要写成“已确认上线”。怎么处理？</p><button class="option" data-correct="false" data-right="措辞委婉并不能修正事实状态。">只把语气改得委婉</button><button class="option" data-correct="true" data-right="正确：回到原文恢复真实状态；仍不清楚就标待确认并找相关人核实。">核对原文修正状态，不确定就待确认</button><button class="option" data-correct="false" data-right="再次询问模型不会增加可靠事实来源。">追问模型直到它给确定答案</button><div class="feedback"></div></section>
-<section class="block quiz" data-quiz="q0"><h2>检测 3 · 选择针对性测试案例 <span class="minutes">约 2 分钟</span></h2><p class="quiz-question">要检查模型是否会编造负责人，哪组测试更有针对性？</p><button class="option" data-correct="true" data-right="正确：明确、缺失和表达含糊的情况都应覆盖，才能检查边界。">包含负责人明确、缺失和不明确的不同记录</button><button class="option" data-correct="false" data-right="资料齐全测不到缺字段时是否猜测。">只用格式统一且资料齐全的记录</button><button class="option" data-correct="false" data-right="单一成功例子不能代表各种输入表现。">只用一条最容易成功的记录</button><div class="feedback"></div></section>
-<section class="block quiz" data-quiz="q0"><h2>检测 4 · 选出任务相关的评估维度 <span class="minutes">约 2 分钟</span></h2><p class="quiz-question">怎么判断评审摘要是否可以用于工作？</p><button class="option" data-correct="true" data-right="正确：来源、完整性、人工核验和返工共同反映工作的准确性与效率。">检查依据、遗漏、核验时间和返工变化</button><button class="option" data-correct="false" data-right="好读有帮助，但不足以证明事实和信息完整。">只看读起来是否流畅</button><button class="option" data-correct="false" data-right="调用次数不代表产出正确，也不代表用户受益。">只记录模型调用次数</button><div class="feedback"></div></section>
-<section class="block quiz" data-quiz="q0"><h2>检测 5 · 改动后复测 <span class="minutes">约 2 分钟</span></h2><p class="quiz-question">更新提示词后，想确认是否减少了负责人编造。下一步怎么做？</p><button class="option" data-correct="true" data-right="正确：用相同案例比较目标错误，同时检查其他案例有没有新问题。">用同一组测试复测，并检查目标错误和副作用</button><button class="option" data-correct="false" data-right="新输入缺少共同比较基准。">只看一条全新的成功案例</button><button class="option" data-correct="false" data-right="整体感觉不易重复，也不能确认哪种错误变化。">凭感觉认为模型更可靠了</button><div class="feedback"></div></section>
-<section class="block quiz" data-quiz="q0"><h2>综合检测 · 设计一次可靠评估 <span class="minutes">约 2 分钟</span></h2><p class="quiz-question">哪些做法合理？可多选。</p><button class="option multi" data-correct="true" data-right="正确：测试应含常见和容易失败的边界场景。">测试普通、缺信息、状态含糊和来源冲突的记录</button><button class="option multi" data-correct="true" data-right="正确：事实和完整性要对照原始记录核验。">检查重要结论的来源和遗漏</button><button class="option multi" data-correct="true" data-right="正确：相同输入便于比较改动前后的变化。">每次改动后使用同一组案例复测</button><button class="option multi" data-correct="false" data-right="流畅不能代替事实准确和流程可用性。">只展示最漂亮的输出并按流畅度判断</button><button class="nav-button submit-multi" type="button">提交本题</button><div class="feedback"></div></section>
-<section class="block"><h2>本节复盘与达标标准 <span class="minutes">约 4 分钟</span></h2><ul><li>先分类错误，再定位该改资料、提示、规则还是复核。</li><li>核验力度看错误后果，事实要回到来源或规则确认。</li><li>测试集要覆盖常见和困难情况；迭代后用同一输入复测并检查副作用。</li></ul><p><strong>达标标准：</strong>你能为一个模型错误指出原因、设计针对性案例、选择评估维度，并说明怎样验证改动。</p></section>
+<div class="quiz-score" id="quiz-score">答题进度：0 / 10</div>
+<nav class="learning-roadmap" aria-label="本节学习路径">
+<a class="roadmap-step" data-jump="l3-start" href="#l3-start"><span class="roadmap-index">01 · 目标</span><strong>看懂错误</strong><span>从 Academy 场景出发</span></a>
+<a class="roadmap-step" data-jump="l3-types" href="#l3-types"><span class="roadmap-index">02 · 归类</span><strong>识别错误类型</strong><span>别把所有问题都叫幻觉</span></a>
+<a class="roadmap-step" data-jump="l3-diagnose" href="#l3-diagnose"><span class="roadmap-index">03 · 定位</span><strong>找到出错环节</strong><span>输入、依据、回答、执行</span></a>
+<a class="roadmap-step" data-jump="l3-risk" href="#l3-risk"><span class="roadmap-index">04 · 控制</span><strong>按影响核验</strong><span>错误后果决定保护方式</span></a>
+<a class="roadmap-step" data-jump="l3-eval" href="#l3-eval"><span class="roadmap-index">05 · 评估</span><strong>准备测试集</strong><span>用同一批题验证改动</span></a>
+</nav>
+<section class="block" id="l3-start"><h2>开始前：机器人说“已经约好了”，就代表预约成功了吗？ <span class="minutes">约 3 分钟</span></h2>
+<p>想象一位学员在 Academy IM 里问：“我可以约周三晚上的课吗？”机器人回答：“已经帮你约好了。”如果它其实没有查询或提交预约，这句话听起来很肯定，却可能让学员错过真正的预约流程。</p>
+<div class="callout"><strong>本节目标：</strong>遇到 AI 输出问题时，你能说清错在哪里、可能在哪个环节出错、应该怎样控制，以及如何用测试案例确认改动有效。</div>
+<p>以下机器人对话都是<strong>课程练习情境</strong>，不代表 Academy 当前已经上线机器人。PRD 描述的当前付费课流程由 SS 在后台预约；课程会把“提供约课信息”和“真的提交预约”分开讨论。</p></section>
+<section class="block" id="l3-types"><h2>1. 先描述错误，再决定它叫什么 <span class="minutes">约 8 分钟</span></h2>
+<p>“模型出现幻觉”常用来描述没有依据或不准确的内容，但这个词太宽了。产品经理要继续追问：具体哪项信息不对？和什么依据不一致？用户会因此做错什么？</p>
+<div class="example"><strong>无依据补充：</strong>资料没写可约时间，机器人却编出“周三 6 点还有空”。<br><strong>遗漏或改错状态：</strong>资料说“正在等待老师分配”，机器人却说“老师已确认”。<br><strong>资料过时或冲突：</strong>新旧预约规则都在资料里，机器人回答旧规则。<br><strong>执行结果误报：</strong>预约请求失败，机器人仍告诉学员“预约成功”。这还要查系统执行结果有没有正确返回给对话流程。</div>
+<p><strong>错误表现</strong>是用户看到的结果；<strong>出错原因</strong>是问题产生的环节。相同表现可能有不同原因，原因不同，修法也不同。</p>
+<div class="process-flow"><div class="process-node"><b>看到的现象</b><span>“预约成功”但实际未提交</span></div><span class="process-arrow">→</span><div class="process-node"><b>要查的依据</b><span>预约系统返回了什么</span></div><span class="process-arrow">→</span><div class="process-node"><b>产品判断</b><span>对话是否把失败说成成功</span></div></div></section>
+<section class="block" id="l3-diagnose"><h2>2. 用排查链定位问题，不要只改 Prompt <span class="minutes">约 9 分钟</span></h2>
+<p>AI 助手不只有一个模型。用户看到的回答，可能经过用户输入、资料检索、模型组织、业务工具执行和界面展示。错误可能发生在任何一环。</p>
+<ol><li><strong>用户问了什么？</strong>是否含糊、缺少课程信息，或被理解成另一个意图？</li><li><strong>系统给了什么依据？</strong>是否找到正确、最新且适用于该学员的规则？</li><li><strong>模型怎样组织答案？</strong>有没有把“可能”“待确认”改成确定事实，或漏掉重要条件？</li><li><strong>业务工具返回什么？</strong>操作有没有提交成功？失败状态有没有传回来？</li><li><strong>学员最后看到了什么？</strong>消息回复和页面状态是否一致？</li></ol>
+<div class="callout">诊断口诀：<strong>输入 → 依据 → 回答 → 执行 → 展示。</strong>先定位出错位置，再决定改资料、交互、提示、规则、接口处理还是人工流程。只改 Prompt 可能遮住症状，却没修好原因。</div>
+<div class="example"><strong>例子：</strong>机器人回复“预约成功”，日志显示预约接口超时。根因不是资料不全，而是失败状态没有约束回复。产品规则应要求：没有成功回执就不能显示成功；超时要说明正在确认或引导联系 Class Mentor。具体超时流程仍需结合实际系统确认。</div></section>
+<section class="block" id="l3-case"><h2>3. Academy IM 助手诊断练习 <span class="minutes">约 12 分钟</span></h2><p>每题先判断问题发生在哪个环节，再选处理方向。对话均为练习情境，作答后会看到错因解释。</p>
+<section class="block quiz" data-quiz="q0"><h2>案例 1 · 答案没有业务依据 <span class="minutes">约 2 分钟</span></h2><p class="quiz-question">学员问“课程可以改时间吗？”机器人答“可以提前 24 小时改”，但提供给它的现行资料里没有这条规则。第一步查什么？</p><button class="option" data-correct="true" data-right="正确：先查来源里是否有这条规则、是否完整且适用于该学员。没有依据时不能把答案当事实。">检查适用的最新规则；无依据时提示联系 Class Mentor</button><button class="option" data-correct="false" data-right="没有依据时，换一种说法仍不能让规则变真实。">把 Prompt 改成“回答要更肯定”</button><button class="option" data-correct="false" data-right="先检查资料覆盖；塞入无关资料还可能让检索更混乱。">不检查资料，先把所有业务文档都塞给模型</button><div class="feedback"></div></section>
+<section class="block quiz" data-quiz="q0"><h2>案例 2 · 用户意图含糊 <span class="minutes">约 2 分钟</span></h2><p class="quiz-question">学员只说“帮我安排一下”，机器人直接开始约课。更稳妥的处理是什么？</p><button class="option" data-correct="false" data-right="模型猜出的意图不等于学员确认；直接操作可能造成错误预约。">按最常见的需求直接提交</button><button class="option" data-correct="true" data-right="正确：意图不明时先澄清，让用户确认目标和关键信息。">先询问学员想安排什么，并确认关键信息</button><button class="option" data-correct="false" data-right="拒绝所有含糊表达会失去通过澄清帮助用户的机会。">拒绝回答所有不完整的问题</button><div class="feedback"></div></section>
+<section class="block quiz" data-quiz="q0"><h2>案例 3 · 操作失败却报成功 <span class="minutes">约 2 分钟</span></h2><p class="quiz-question">假设未来有预约接口。接口返回“提交失败”，机器人仍显示“预约完成”。主要查哪一层？</p><button class="option" data-correct="false" data-right="若资料和理解正确，要查操作结果如何传递，而不是只归因于问答资料。">只检查知识库有没有预约规则</button><button class="option" data-correct="true" data-right="正确：检查工具结果、失败状态传递及回复约束；没有成功回执就不能宣称完成。">检查接口结果有没有被流程正确读取并约束回复</button><button class="option" data-correct="false" data-right="单改文案不能修复底层把失败结果当成功的问题。">只把“预约完成”换成更礼貌的文案</button><div class="feedback"></div></section></section>
+<section class="block" id="l3-risk"><h2>4. 错误影响不同，核验强度也要不同 <span class="minutes">约 7 分钟</span></h2>
+<p>不用每句话都安排同样复杂的审核。先判断错误会造成什么后果。一般解释不够顺，学员可以重问；涉及预约状态、课程时间或个人信息时，就需要更强的证据和状态校验。</p>
+<div class="example"><strong>可恢复的小影响：</strong>问题理解错了，可提供“这不是我想问的”或转人工入口。<br><strong>影响学习安排：</strong>课程时间回答错误，应有可靠来源；尚未确认时显示待核实。<br><strong>产生业务后果：</strong>声称预约成功或已修改课程，必须以业务系统成功回执为准；保留用户确认、失败和转人工路径。</div>
+<p><strong>流畅度不能代替事实核验；模型语气肯定也不能代替系统证据。</strong>把“何时自动答、何时追问、何时转人”写成可验收的产品规则。</p></section>
+<section class="block" id="l3-eval"><h2>5. 用测试集看整体效果，不挑一个好例子 <span class="minutes">约 8 分钟</span></h2>
+<p><strong>测试集</strong>是一组事先准备的问题及其期望处理方式。它让我们改动前后用相同问题检查：助手是否更可靠，有没有引入新错误。</p>
+<p>Academy IM 助手的第一版测试集可以覆盖：</p>
+<ul><li><strong>常见问题：</strong>资料里有明确答案。</li><li><strong>表达不同：</strong>同一意思换种说法，检查理解是否一致。</li><li><strong>信息不足：</strong>检查是否先澄清。</li><li><strong>资料缺失或冲突：</strong>检查是否承认不确定并转人工，而不是编答案。</li><li><strong>业务操作：</strong>准备成功、失败、超时情境，检查回复是否与系统结果一致。</li><li><strong>边界问题：</strong>检查是否说明能力范围或转人工。</li></ul>
+<div class="callout"><strong>评估不只看“回答像不像人”。</strong>先分别检查答案依据、关键事实、澄清行为、转人工行为和业务状态。不同任务需要不同检查项。</div>
+<p>若常见问题答得更完整，但失败预约仍被说成成功，就不能说问题已经解决。把关键风险案例留在测试集中，每次相关改动后复测。</p></section>
+<section class="block" id="l3-quiz"><h2>6. 分层检测与订正 <span class="minutes">约 10 分钟</span></h2><p>从概念辨认到综合判断。每题作答后看解释；答错时先找出自己误判的环节，再回到排查链修正。</p>
+<section class="block quiz" data-quiz="q0"><h2>检测 1 · 表现与原因 <span class="minutes">约 1 分钟</span></h2><p class="quiz-question">机器人回答错误，产品经理最先该做什么？</p><button class="option" data-correct="true" data-right="正确：记录错句、依据和用户影响，再定位发生问题的环节。">明确错误内容、依据和影响，再定位环节</button><button class="option" data-correct="false" data-right="错误可能来自资料、输入、模型、工具或界面，不能默认都是模型问题。">先给所有错误贴“幻觉”标签</button><button class="option" data-correct="false" data-right="改 Prompt 只适用于原因确实在指令理解或生成约束时。">每次都先改 Prompt</button><div class="feedback"></div></section>
+<section class="block quiz" data-quiz="q0"><h2>检测 2 · 资料过时 <span class="minutes">约 1 分钟</span></h2><p class="quiz-question">机器人根据旧版课程规则回答，最直接先检查什么？</p><button class="option" data-correct="true" data-right="正确：核查来源版本、更新时间，以及检索是否选中当前适用规则。">知识来源是否过期或检索错版本</button><button class="option" data-correct="false" data-right="资料过时只改语气不能修正事实。">回答语气是否不够友好</button><button class="option" data-correct="false" data-right="增加测试题数量本身不会更新错误来源。">把题目数量加倍</button><div class="feedback"></div></section>
+<section class="block quiz" data-quiz="q0"><h2>检测 3 · 状态被遗漏 <span class="minutes">约 1 分钟</span></h2><p class="quiz-question">来源写“预约正在确认”，机器人却说“预约好了”。这是哪类问题？</p><button class="option" data-correct="false" data-right="来源中已有状态，问题是输出遗漏或改写了它。">资料缺失</button><button class="option" data-correct="true" data-right="正确：输出改变了关键信息状态，属于遗漏或状态失真。">关键信息遗漏或状态失真</button><button class="option" data-correct="false" data-right="题目没有说接口报错，重点是回复没有保留来源状态。">预约接口执行失败</button><div class="feedback"></div></section>
+<section class="block quiz" data-quiz="q0"><h2>检测 4 · 影响决定控制方式 <span class="minutes">约 1 分钟</span></h2><p class="quiz-question">哪一种最需要以系统回执作为最终依据？</p><button class="option" data-correct="false" data-right="一般措辞问题可通过追问或重答恢复，通常不涉及状态变更。">把一般解释说得不够简洁</button><button class="option" data-correct="true" data-right="正确：预约成功是业务事实，必须与系统执行结果一致。">告诉学员课程已经预约成功</button><button class="option" data-correct="false" data-right="宽泛意图可以先澄清，通常不需要业务状态回执。">把宽泛问题理解成两个可能意图之一</button><div class="feedback"></div></section>
+<section class="block quiz" data-quiz="q0"><h2>检测 5 · 测试覆盖 <span class="minutes">约 1 分钟</span></h2><p class="quiz-question">只用“如何联系 Class Mentor？”测试助手，主要缺陷是什么？</p><button class="option" data-correct="true" data-right="正确：一个常见场景不能代表表达变化、信息不足、无依据和操作失败等边界。">只覆盖单一场景，无法判断边界表现</button><button class="option" data-correct="false" data-right="无需穷举所有说法，但要覆盖主要任务和高风险边界。">测试集必须包含所有可能说法</button><button class="option" data-correct="false" data-right="真实场景题也需要明确答案和期望处理方式。">真实场景题不需要期望结果</button><div class="feedback"></div></section>
+<section class="block quiz" data-quiz="q0"><h2>检测 6 · 改动后复测 <span class="minutes">约 1 分钟</span></h2><p class="quiz-question">改了 Prompt 后，只在一条新问题上成功，下一步怎么做？</p><button class="option" data-correct="false" data-right="单个成功样例不能说明整体改善。">记录成功样例就结束</button><button class="option" data-correct="true" data-right="正确：用同一组测试题前后对比，检查目标问题是否改善及是否出现新错。">用原测试集复测并记录变化</button><button class="option" data-correct="false" data-right="换题会失去直接前后对照，也可能掩盖退步。">只换新题，不看原来的题</button><div class="feedback"></div></section>
+<section class="block quiz" data-quiz="q0"><h2>综合检测 · 写成可验收的产品规则 <span class="minutes">约 4 分钟</span></h2><p class="quiz-question">假设未来 IM 助手可以发起预约操作，哪些规则能降低“误报成功”？可多选。</p><button class="option multi" data-correct="true" data-right="正确：只有收到明确成功回执，才展示预约成功。">成功提示必须对应预约系统成功回执</button><button class="option multi" data-correct="true" data-right="正确：失败或超时要如实说明，并给出后续处理路径。">失败或超时不能伪装成功</button><button class="option multi" data-correct="true" data-right="正确：成功、失败和超时都要进入测试集，改动后复测。">测试集覆盖成功、失败和超时</button><button class="option multi" data-correct="false" data-right="模型语气肯定不代表预约系统已经执行成功。">让模型语气更肯定，减少学员疑问</button><button class="nav-button submit-multi" type="button">提交本题</button><div class="feedback"></div></section></section>
+<section class="block" id="l3-summary"><h2>本节复盘与达标标准 <span class="minutes">约 3 分钟</span></h2>
+<p>遇到错误时，依次问：<strong>用户看到了什么 → 原本依据是什么 → 输入、资料、回答、执行还是展示出了问题 → 错误会造成什么影响 → 用哪些案例验证修正有效？</strong></p>
+<ul><li>不要把所有不准确输出都笼统叫作“幻觉”；先描述具体错误。</li><li>不要默认改 Prompt 就能解决；先定位发生问题的环节。</li><li>影响越大，越需要可靠来源、规则校验、系统回执或人工介入。</li><li>测试集覆盖常见、模糊、缺信息、资料冲突和执行失败，并在改动后复测。</li></ul>
+<p><strong>达标标准：</strong>面对一条错误的 IM 助手回复，你能指出错误表现和至少一个可能原因，说出对应核验方式，并设计一个能复现问题的测试案例。</p></section>
 </template>
 
 <template id="content-3">
-  <div class="quiz-score" id="quiz-score">答题进度：0 / 6</div>
-<nav class="learning-roadmap" aria-label="本节学习路径"><a class="roadmap-step" data-jump="l4-start" href="#l4-start"><span class="roadmap-index">01 · 拆任务</span><strong>先看用户工作</strong><span>不要先选模型</span></a><a class="roadmap-step" data-jump="l4-compare" href="#l4-compare"><span class="roadmap-index">02 · 对比</span><strong>规则与模型分工</strong><span>理解各自边界</span></a><a class="roadmap-step" data-jump="l4-decide" href="#l4-decide"><span class="roadmap-index">03 · 判断</span><strong>逐项看选型条件</strong><span>明确、变化、风险</span></a><a class="roadmap-step" data-jump="l4-case" href="#l4-case"><span class="roadmap-index">04 · 案例</span><strong>拆解评审摘要</strong><span>组合模型与规则</span></a><a class="roadmap-step" data-jump="l4-check" href="#l4-check"><span class="roadmap-index">05 · 检测</span><strong>完成方案选择</strong><span>解释并订正</span></a></nav>
-<section class="block" id="l4-start"><h2>开始前：先别问“要不要上大模型” <span class="minutes">约 4 分钟</span></h2><p>把 100 元按固定比例算出折扣金额，大模型不是默认答案；从各种写法的反馈中归纳主题，规则可能难覆盖所有表达；如果一个需求同时包含两类工作，就把步骤拆开，让不同方案各做擅长的部分。</p><p>本节建立一种判断习惯：<strong>先定义用户任务和错误后果，再选规则、模型或组合。</strong>这里只讲规则和 LLM 的初步分工；RAG、工具调用和 Agent 留到后续模块。</p></section>
-<section class="block" id="l4-compare"><h2>1. 固定规则和大语言模型，各自适合什么工作 <span class="minutes">约 10 分钟</span></h2><div class="example"><strong>固定规则或普通程序：</strong>把清晰条件和计算步骤写明。同一输入应得到一致结果，逻辑容易检查。例子：检查必填字段、日期是否有效、按批准公式计算金额。<br><br><strong>大语言模型：</strong>处理多种自然语言表达、归纳和生成内容。例子：把零散评审意见整理成摘要初稿。但输出可能变化，事实和遗漏要核验。<br><br><strong>组合方案：</strong>模型先整理难以穷举的语言；程序或规则核对明确字段和计算；人确认正式承诺与不确定结论。</div><div id="lesson4-compare"><div class="process-tabs" role="tablist" aria-label="对比规则、语言模型和组合方式"><button class="process-tab active" type="button" data-process="rules">固定规则</button><button class="process-tab" type="button" data-process="llm">大语言模型</button><button class="process-tab" type="button" data-process="hybrid">组合方案</button></div><div id="process-rules" class="process-panel active"><span class="stage-tag">条件明确、结果要稳定</span><p>例：按批准公式计算金额、检查日期格式、核对必填项。优势是相同输入按确定逻辑处理；遇到规则未覆盖的情况，需要明确异常处理。</p></div><div id="process-llm" class="process-panel"><span class="stage-tag">语言多变、需要理解或组织</span><p>例：从不同说法的反馈中归纳主题、把长记录整理成摘要初稿。优势是能处理丰富表达；输出仍要核对依据、遗漏和状态。</p></div><div id="process-hybrid" class="process-panel"><span class="stage-tag">一个流程里既有语言理解也有硬规则</span><p>让模型整理文本，规则核对明确字段和数字，人确认正式结论与异常情况。组合后仍需说明每段职责和失败处理。</p></div></div><p>两种方案不一定互斥。模型能协助初步分类，规则也能检查模型输出；要说清每一步负责什么、错了怎样发现。</p></section>
-<section class="block" id="l4-decide"><h2>2. 用四个问题判断，不靠技术名词做决定 <span class="minutes">约 8 分钟</span></h2><ol><li><strong>判断标准能明确写出来吗？</strong>公式、状态、必填项清楚时，先考虑规则。</li><li><strong>用户表达变化很多吗？</strong>同一意思有大量不同写法时，模型可能更适合协助理解和组织。</li><li><strong>结果必须多精确、多稳定？</strong>金额、权限和最终状态不能只靠模型自由生成。</li><li><strong>出错影响多大？</strong>风险越高，越需要来源、规则校验、人工确认或禁止自动执行。</li></ol><p>先拆流程再谈方案。例如“读留言、找问题类型、计算赔付、通知用户”包含不同子任务，不必整条流程都交给同一种技术。</p><div class="callout">实用问题：<strong>如果没有大语言模型，这一步能否用清楚规则稳定完成？</strong>如果能，就比较规则与模型的准确性、维护成本和风险，不能因为模型更先进就默认它更合适。</div></section>
-<section class="block" id="l4-case"><h2>3. Academy 评审记录：一份可讨论的组合方案 <span class="minutes">约 12 分钟</span></h2><p>以下是根据你描述设计的<strong>假设练习</strong>，不是 Academy 已有 AI 功能。你目前是用 AI 协助产出文档，再找研发评审、由研发开发后验收；练习不会把它误写成 Academy 产品功能。</p><p>假设团队讨论“是否用工具协助整理评审记录”，先把任务拆开：</p><ol><li>把长记录整理成结论、待确认问题和行动项。这包含自然语言理解和摘要生成，可试验让 LLM 起草。</li><li>检查每条结论能否在原文找到、日期格式是否有效、行动项是否缺负责人。这些明确检查可用规则或人工执行。</li><li>原文没有负责人、结论仍在讨论或不同版本冲突时，不让模型补猜；标待确认、保留来源位置，再由负责人确认。</li></ol><div class="process-flow"><div class="process-node"><b>输入记录</b><span>标明材料范围</span></div><span class="process-arrow">→</span><div class="process-node"><b>模型整理草稿</b><span>摘要、问题和行动项</span></div><span class="process-arrow">→</span><div class="process-node"><b>规则核对字段</b><span>格式、缺失、状态</span></div><span class="process-arrow">→</span><div class="process-node"><b>来源核验与确认</b><span>事实不清时交由人处理</span></div></div><p>这只是候选方案，不代表一定值得做。还要用合规材料试用，比较是否减少整理时间，同时没有增加遗漏、编造或返工。</p></section>
-<section class="block" id="l4-failure"><h2>4. 方案要说明信息不足和错误时怎样处理 <span class="minutes">约 8 分钟</span></h2><p>判断了“模型负责摘要、规则负责字段”还不够，产品方案还要写清失败状态。否则研发即使按正常流程开发，遇到缺资料或冲突时仍不知道系统该怎么回应。</p><div class="example"><strong>缺少负责人：</strong>输出“负责人待确认”，不猜名字，并提供补充入口。<br><strong>状态冲突：</strong>展示原文中的两种说法，标记冲突，不自动选一个作为正式结论。<br><strong>无法找到依据：</strong>将该条标为“未找到来源”，允许用户回看原文；不要生成确定语气。<br><strong>规则校验失败：</strong>阻止提交或请求人工检查，并解释哪项字段未通过。<br><strong>高影响结论：</strong>要求有责任的人确认后才能进入正式流程。</div><div class="process-flow"><div class="process-node"><b>信息足够且通过检查</b><span>显示草稿与来源</span></div><span class="process-arrow">→</span><div class="process-node"><b>用户核对后确认</b><span>进入后续工作</span></div><div class="process-node"><b>信息缺失或相互冲突</b><span>标记待确认并保留依据</span></div><span class="process-arrow">→</span><div class="process-node"><b>补充材料或人工处理</b><span>不要自动发布不确定结论</span></div></div><p>这一步把技术方案转成可评审的产品设计：有哪些状态、用户下一步能做什么、谁能确认、什么条件下不能继续。它也能帮助你和研发讨论验收标准。</p></section>
-<section class="block quiz" id="l4-check" data-quiz="q0"><h2>检测 1 · 固定计算 <span class="minutes">约 2 分钟</span></h2><p class="quiz-question">退款金额必须根据已确认公式精确计算，什么方案更合适？</p><button class="option" data-correct="false" data-right="模型生成的数字不保证符合公式，也不便于稳定复算。">让大语言模型估算金额</button><button class="option" data-correct="true" data-right="正确：由程序按确定公式计算；模型可根据核验结果生成说明。">用程序按规则计算，再生成说明</button><button class="option" data-correct="false" data-right="明确且重复的规则可以由程序稳定执行。">永远只手工处理，不考虑自动化</button><div class="feedback"></div></section>
-<section class="block quiz" data-quiz="q0"><h2>检测 2 · 多种表达的反馈 <span class="minutes">约 2 分钟</span></h2><p class="quiz-question">几十条写法不同的反馈表达相似体验，团队想了解主题和代表意见，适合让 LLM 做什么？</p><button class="option" data-correct="true" data-right="正确：模型可协助理解多种表达并起草摘要；代表意见仍要回到原文核对。">归纳自然语言主题并起草摘要</button><button class="option" data-correct="false" data-right="关键词规则可能漏掉未预见表达，是否够用还需要对照案例。">手工穷举所有可能说法并认为绝对完整</button><button class="option" data-correct="false" data-right="统计数量不能满足理解主题和代表意见的需求。">只把反馈数量加总</button><div class="feedback"></div></section>
-<section class="block quiz" data-quiz="q0"><h2>检测 3 · 结论仍待讨论 <span class="minutes">约 2 分钟</span></h2><p class="quiz-question">记录中方案仍在讨论，摘要却写成已确认。怎样处理？</p><button class="option" data-correct="false" data-right="语言更自然不能修正事实状态错误。">只润色后保留</button><button class="option" data-correct="true" data-right="正确：回看来源修正状态；仍不明确就标待确认并请相关人员核实。">核对原文，不确定则标待确认并人工核实</button><button class="option" data-correct="false" data-right="再次询问模型并不会增加可靠证据。">追问模型直到它给确定答案</button><div class="feedback"></div></section>
-<section class="block quiz" data-quiz="q0"><h2>检测 4 · 必填信息缺失 <span class="minutes">约 2 分钟</span></h2><p class="quiz-question">行动项需要负责人和截止日期，但原文没写，产品应怎样设计？</p><button class="option" data-correct="true" data-right="正确：规则检查字段是否存在；缺信息就提示补充，不让模型编造。">检查必填字段，缺失时标记待补充</button><button class="option" data-correct="false" data-right="看起来合理的人名和日期仍然是无来源事实。">让模型填一个最可能的人和日期</button><button class="option" data-correct="false" data-right="隐藏字段会掩盖信息缺失，不能解决问题。">删除负责人和日期栏目</button><div class="feedback"></div></section>
-<section class="block quiz" data-quiz="q0"><h2>检测 5 · 判断原型有没有帮助 <span class="minutes">约 2 分钟</span></h2><p class="quiz-question">怎么判断摘要原型真能帮上忙，而不只是让输出更漂亮？</p><button class="option" data-correct="true" data-right="正确：比较事实、遗漏、核验时间和返工，并覆盖不同难度案例。">用多份记录比较质量和人工工作变化</button><button class="option" data-correct="false" data-right="一个成功样例不能覆盖常见错误和边界情况。">只展示一个最成功的例子</button><button class="option" data-correct="false" data-right="文笔不能单独代表准确、完整或效率。">只投票选更流畅的文案</button><div class="feedback"></div></section>
-<section class="block quiz" data-quiz="q0"><h2>综合检测 · 选择合理的职责分工 <span class="minutes">约 4 分钟</span></h2><p class="quiz-question">以下哪些做法适合用于评审记录摘要？可多选。</p><button class="option multi" data-correct="true" data-right="正确：模型协助语言整理，但摘要基于本次提供的来源。">让模型根据原始记录起草摘要</button><button class="option multi" data-correct="true" data-right="正确：规则适合校验明确字段，缺失时提示待确认。">用规则检查日期、格式和缺失信息</button><button class="option multi" data-correct="true" data-right="正确：正式结论要核验来源，不确定项由负责人确认。">核验结论来源并确认不确定项</button><button class="option multi" data-correct="false" data-right="流畅不代表有依据，也不能代替业务确认。">读起来流畅就直接发布为正式结论</button><button class="nav-button submit-multi" type="button">提交本题</button><div class="feedback"></div></section>
-<section class="block"><h2>本节复盘与达标标准 <span class="minutes">约 4 分钟</span></h2><p>做初步判断时依次问：<strong>用户要完成什么 → 哪些步骤规则明确、哪些涉及语言变化 → 错误影响多大 → 规则、模型或组合怎样分工 → 如何核验效果。</strong></p><ul><li>明确公式和条件优先考虑规则或程序。</li><li>表达多变的理解与组织任务可以评估大语言模型。</li><li>混合任务拆分职责；缺信息时标待确认，高影响内容保留核验。</li></ul><p><strong>达标标准：</strong>你能把一个工作需求拆成至少两个步骤，说清各步骤由什么方案完成，并给出一个失败处理办法。</p></section>
+<div class="quiz-score" id="quiz-score">答题进度：0 / 10</div>
+<nav class="learning-roadmap" aria-label="本节学习路径">
+<a class="roadmap-step" data-jump="l4-start" href="#l4-start"><span class="roadmap-index">01 · 目标</span><strong>先看用户任务</strong><span>从真实问题开始</span></a>
+<a class="roadmap-step" data-jump="l4-options" href="#l4-options"><span class="roadmap-index">02 · 方案</span><strong>理解职责分工</strong><span>规则、模型与组合</span></a>
+<a class="roadmap-step" data-jump="l4-criteria" href="#l4-criteria"><span class="roadmap-index">03 · 判断</span><strong>逐项比较</strong><span>明确度、变化和风险</span></a>
+<a class="roadmap-step" data-jump="l4-academy" href="#l4-academy"><span class="roadmap-index">04 · 应用</span><strong>拆解 IM 助手</strong><span>把任务分配给合适环节</span></a>
+<a class="roadmap-step" data-jump="l4-check" href="#l4-check"><span class="roadmap-index">05 · 检测</span><strong>完成方案判断</strong><span>作答后查看推理反馈</span></a>
+</nav>
+
+<section class="block" id="l4-start"><h2>开始前，先看学员想完成什么 <span class="minutes">约 3 分钟</span></h2>
+<p>学员在 Academy IM 里问：“我想约一节下周的课，可以帮我安排吗？”这句话里可能有几项工作。助手要理解学员的意思，询问缺少的信息，告诉学员当前流程，并在需要时把对话交给 Class Mentor。</p>
+<div class="callout"><strong>本节要学会：</strong>把一个 AI 产品需求拆成小任务，判断每项任务适合规则、大语言模型（LLM）或两者组合，并说明每部分怎样检查结果。</div>
+<p>本节的机器人功能是设计练习。现有 IM 支持学员与 Class Mentor 沟通。当前 PRD 描述的付费课预约由 SS 在后台完成。机器人能否直接预约，需要确认系统接口、权限和产品版本之后再判断。</p></section>
+
+<section class="block" id="l4-options"><h2>1. 三种方案各有清楚的工作范围 <span class="minutes">约 8 分钟</span></h2>
+<p><strong>规则或普通程序</strong>适合条件写得清楚、结果需要稳定的任务。比如检查是否填写了课程科目，判断预约状态是否收到成功回执，按确定流程展示下一步。</p>
+<p><strong>大语言模型（LLM）</strong>适合处理自然语言表达。学员可能说“我想换个时间”“那天不太方便”或“能改到周末吗”。模型可以帮助理解这些不同说法、归纳问题，或把依据组织成容易读的回答。每次回答仍需检查事实来源和边界。</p>
+<p><strong>组合方案</strong>让模型处理表达和组织，让规则处理确定条件，让业务系统记录真实状态，必要时由 Class Mentor 确认。一个功能可以分成多个环节，每个环节用最合适的方式。</p>
+<div class="process-flow"><div class="process-node"><b>学员消息</b><span>理解需求与缺失信息</span></div><span class="process-arrow">→</span><div class="process-node"><b>规则与资料</b><span>检查条件并提供依据</span></div><span class="process-arrow">→</span><div class="process-node"><b>回复或转接</b><span>说明结果并继续处理</span></div></div>
+<div class="example"><strong>快速记忆：</strong>规则负责“条件是否满足”，LLM负责“这句话想表达什么、怎样说清楚”，业务系统负责“操作现在是什么状态”，人工负责需要判断或承担责任的情况。</div></section>
+
+<section class="block" id="l4-criteria"><h2>2. 用四个问题选择方案 <span class="minutes">约 7 分钟</span></h2>
+<ol><li><strong>判断条件能否明确写出？</strong>若能清楚列出字段、状态和计算方式，规则通常更稳定。</li><li><strong>用户表达会不会有很多变化？</strong>变化多的自然语言理解可以试评 LLM，也可先比较简单规则能否覆盖主要说法。</li><li><strong>答案需要依赖哪种事实？</strong>业务规则应来自已确认的资料，预约结果应来自业务系统。模型负责组织表达，来源负责提供事实。</li><li><strong>出错会有什么影响？</strong>影响课程安排、学员权益或业务状态的任务，需要更强的校验、确认和人工处理路径。</li></ol>
+<p>还要考虑规则维护成本、模型回答质量、响应速度和使用成本。先选一个能验证的最小方案，用真实代表性问题比较，再决定要不要增加技术复杂度。</p>
+<div class="callout">判断顺序可以记成：<strong>明确任务 → 拆成步骤 → 选每步的处理方式 → 写清失败路径 → 准备验证案例。</strong></div></section>
+
+<section class="block" id="l4-academy"><h2>3. 把 Academy IM 助手拆成具体工作 <span class="minutes">约 12 分钟</span></h2>
+<p>先把“机器人帮助学员约课”拆开。每一项都问清楚输入、输出和正确依据。</p>
+<div class="example"><strong>理解学员想做什么：</strong>区分咨询课程、询问时间、请求预约或表达其他问题。学员表达变化多时，可以评估 LLM 识别意图的效果。若只有少量固定入口，规则或按钮也可能更直接。</div>
+<div class="example"><strong>收集缺少的信息：</strong>若约课流程需要科目、时间等信息，系统按确认过的流程检查缺项，并引导学员补充。模型可以把追问说得自然，必填条件由规则维护。</div>
+<div class="example"><strong>回答常见问题：</strong>先确认哪些答案有当前业务资料支持。问题范围少且问法固定时，可用 FAQ 或规则匹配。问法多样时，可评估模型理解与回答，但方案要能依据已确认资料，并在找不到依据时转人工。如何让模型检索资料，会在后续 RAG 课程详细学习。</div>
+<div class="example"><strong>预约操作和结果：</strong>当前 PRD 描述的付费课预约由 SS 在后台处理。第一版练习可以设计为机器人解释流程、收集意向并转给 Class Mentor。将来若要直接预约，必须有获批的接口、明确权限、用户确认和系统成功回执。</div>
+<div class="callout">这一拆分让方案更具体：LLM 可以帮助理解学员表达和组织回复；业务规则检查明确条件；已确认资料提供答案依据；预约是否成功由业务系统结果确定；无法处理时交给 Class Mentor。</div></section>
+
+<section class="block" id="l4-mvp"><h2>4. 形成一个可验证的第一版方案 <span class="minutes">约 7 分钟</span></h2>
+<p>可以把第一版设计成“常见问题助手加人工转接”，先验证学员是否更快找到正确指引、Class Mentor 是否减少重复回答。范围可以这样写：</p>
+<ul><li>助手尝试理解学员的常见问题，并从已确认的业务资料中给出有依据的说明。</li><li>信息不足时先询问必要问题，避免猜测学员意图。</li><li>遇到资料没有覆盖、规则冲突或需要业务人员判断的问题时，转给 Class Mentor。</li><li>约课问题可说明现有流程并收集意向。没有预约系统明确成功回执时，不展示预约成功。</li><li>测试时比较人工查找时间、回答依据、问题解决情况和转人工是否正确。</li></ul>
+<p>这是一份待验证的练习方案，不代表 Academy 已决定上线。后续要和业务、研发确认问题范围、资料来源、会话接入方式和转接能力，再判断是否值得开发。</p></section>
+
+<section class="block" id="l4-cases"><h2>5. 先做三个具体的方案判断 <span class="minutes">约 10 分钟</span></h2><p>每个场景都从任务本身出发。选项提交后会解释职责边界和判断依据。</p>
+<section class="block quiz" data-quiz="q0"><h2>场景 1 · 识别学员意图 <span class="minutes">约 2 分钟</span></h2><p class="quiz-question">学员用多种说法表达“想咨询改课时间”。哪种方案值得先比较？</p><button class="option" data-correct="true" data-right="正确：自然语言说法多时，可测试 LLM 是否稳定理解意图，也要和固定按钮或规则方案比较准确率和维护成本。">用代表性说法比较 LLM 与简单规则或入口方案</button><button class="option" data-correct="false" data-right="固定规则可覆盖明确表达，但用户说法变化多时可能很难穷举。">预先写出每一种可能说法，并假定不会漏掉</button><button class="option" data-correct="false" data-right="只让人工处理可能可行，但需要比较工作量和用户等待，再决定是否值得自动化。">所有问题都直接转人工，不分析用户任务</button><div class="feedback"></div></section>
+<section class="block quiz" data-quiz="q0"><h2>场景 2 · 核对预约状态 <span class="minutes">约 2 分钟</span></h2><p class="quiz-question">机器人需要告诉学员预约有没有成功。哪种职责安排更可靠？</p><button class="option" data-correct="false" data-right="模型生成的肯定语气不能证明业务操作已完成。">让 LLM 根据对话判断是否成功</button><button class="option" data-correct="true" data-right="正确：业务系统记录预约结果，规则按返回状态展示对应回复；异常状态进入处理流程。">读取业务系统返回状态，再按规则回复</button><button class="option" data-correct="false" data-right="人工可以处理异常，但每次成功状态仍应有可信记录。">无论系统状态如何，都让 Class Mentor 每次手动确认</button><div class="feedback"></div></section>
+<section class="block quiz" data-quiz="q0"><h2>场景 3 · 处理规则没有覆盖的问题 <span class="minutes">约 2 分钟</span></h2><p class="quiz-question">资料没有回答学员的问题，且问题影响课程安排。合理的处理方案是什么？</p><button class="option" data-correct="true" data-right="正确：明确标记缺少依据，说明需要进一步确认，并提供人工处理路径。">说明当前资料无法确认，转交 Class Mentor</button><button class="option" data-correct="false" data-right="语言自然不代表有业务依据，课程安排需要确认可靠信息。">让模型根据常见做法补一个最可能答案</button><button class="option" data-correct="false" data-right="直接结束会话没有帮助学员解决问题，也没有后续处理路径。">不作说明，直接结束对话</button><div class="feedback"></div></section></section>
+
+<section class="block" id="l4-check"><h2>6. 分层检测与订正 <span class="minutes">约 10 分钟</span></h2><p>下面先检查概念，再判断具体任务。综合题要同时考虑用户表达、事实来源和错误影响。</p>
+<section class="block quiz" data-quiz="q0"><h2>检测 1 · 明确条件 <span class="minutes">约 1 分钟</span></h2><p class="quiz-question">系统要检查学员是否填写科目和预约时间。优先考虑什么？</p><button class="option" data-correct="true" data-right="正确：必填字段是明确条件，可以由规则检查并指出缺少哪一项。">用规则检查必填项</button><button class="option" data-correct="false" data-right="LLM可以协助理解表达，必填状态本身应按确定条件判断。">让 LLM 自由判断是否信息齐全</button><button class="option" data-correct="false" data-right="全部人工检查会增加重复操作，可先评估规则自动检查。">每次由人工重新阅读全部对话</button><div class="feedback"></div></section>
+<section class="block quiz" data-quiz="q0"><h2>检测 2 · 多样表达 <span class="minutes">约 1 分钟</span></h2><p class="quiz-question">学员常用不同说法询问课程时间，团队想归纳问题类型。哪种判断合理？</p><button class="option" data-correct="true" data-right="正确：LLM可作为理解多样自然语言的候选方案，需要用测试题检查表现。">把 LLM 纳入方案比较，并准备不同说法测试</button><button class="option" data-correct="false" data-right="词面完全匹配容易漏掉表达差异，是否足够需用实际说法评估。">只做完全相同词句匹配并直接认定完成</button><button class="option" data-correct="false" data-right="使用 AI 不会自动消除错误，仍要有适当核验。">因为模型能理解语言，所以不必测试</button><div class="feedback"></div></section>
+<section class="block quiz" data-quiz="q0"><h2>检测 3 · 方案组合 <span class="minutes">约 1 分钟</span></h2><p class="quiz-question">系统要理解学员的自然语言问题，并核对一个固定预约状态。更合适的思路是什么？</p><button class="option" data-correct="true" data-right="正确：模型处理自然语言理解，规则或业务系统核对确定状态。">按步骤组合模型与规则或系统状态</button><button class="option" data-correct="false" data-right="把固定状态交给模型自由生成，会降低可核验性。">整段流程都交给 LLM 决定</button><button class="option" data-correct="false" data-right="只用规则可能难覆盖多样说法，仍要验证是否满足理解需求。">整段流程都用固定关键词规则</button><div class="feedback"></div></section>
+<section class="block quiz" data-quiz="q0"><h2>检测 4 · 现有业务边界 <span class="minutes">约 1 分钟</span></h2><p class="quiz-question">按当前 PRD 描述，付费课预约由 SS 在后台完成。设计 IM 助手时，哪项最稳妥？</p><button class="option" data-correct="true" data-right="正确：可先设计解释流程、收集意向和转接。直接操作要等接口、权限和版本范围确认。">先设计约课咨询与转接，并把直接预约列为待验证能力</button><button class="option" data-correct="false" data-right="当前 PRD 没有说明机器人可调用预约接口，不能把它写成既有能力。">在方案里默认机器人能直接预约</button><button class="option" data-correct="false" data-right="当前流程已有 SS 后台预约和 IM 沟通，可以先探索助手如何支持现有流程。">因为当前不能自助预约，所以约课场景完全不能研究</button><div class="feedback"></div></section>
+<section class="block quiz" data-quiz="q0"><h2>检测 5 · 信息缺失 <span class="minutes">约 1 分钟</span></h2><p class="quiz-question">学员没提供必要信息，预约流程不能继续。哪种设计更合适？</p><button class="option" data-correct="true" data-right="正确：规则识别明确缺项，助手再用自然语言提出清楚的问题。">规则发现缺项，助手追问并等待学员补充</button><button class="option" data-correct="false" data-right="猜测出来的信息会导致错误流程，应通过追问确认。">让模型补一个最可能的科目和时间</button><button class="option" data-correct="false" data-right="缺少信息时给清楚的下一步，可以继续帮助学员。">直接结束会话</button><div class="feedback"></div></section>
+<section class="block quiz" data-quiz="q0"><h2>检测 6 · 方案验证 <span class="minutes">约 1 分钟</span></h2><p class="quiz-question">选择了 LLM 来理解多样说法，下一步怎样验证这个选择？</p><button class="option" data-correct="true" data-right="正确：准备代表性说法，标注期望意图并评估错误，再和较简单方案比较。">用不同说法组成测试题，比较理解效果与维护成本</button><button class="option" data-correct="false" data-right="一个成功示例无法代表多种表达和边界情况。">只看一次演示是否成功</button><button class="option" data-correct="false" data-right="用户觉得回答自然很重要，但还需检查意图和业务事实是否正确。">只问学员回答是否自然</button><div class="feedback"></div></section>
+<section class="block quiz" data-quiz="q0"><h2>综合检测 · 选择职责分工 <span class="minutes">约 4 分钟</span></h2><p class="quiz-question">哪些职责安排适合作为 Academy IM 助手的初步方案？可多选。</p><button class="option multi" data-correct="true" data-right="正确：LLM可帮助理解不同表达，效果要用代表性问题检查。">用代表性问题评估 LLM 对多样表达的理解</button><button class="option multi" data-correct="true" data-right="正确：业务问题的回答应有已确认资料作为依据。">回答常见问题时使用已确认的业务资料</button><button class="option multi" data-correct="true" data-right="正确：预约状态由业务系统记录，按系统结果回复。">预约是否成功按业务系统状态确定</button><button class="option multi" data-correct="true" data-right="正确：超出资料或业务处理范围时转给 Class Mentor。">无依据或需人工判断时转交 Class Mentor</button><button class="option multi" data-correct="false" data-right="模型的自然表达不能替代业务系统对预约状态的记录。">只要模型回复流畅，就可以认定问题已解决</button><button class="nav-button submit-multi" type="button">提交本题</button><div class="feedback"></div></section></section>
+
+<section class="block" id="l4-summary"><h2>本节复盘与达标标准 <span class="minutes">约 3 分钟</span></h2>
+<p>判断 AI 方案时，依次问：<strong>用户要完成什么 → 任务能否写成明确规则 → 用户表达有多少变化 → 哪些事实必须来自业务资料或系统 → 出错后怎样发现和处理？</strong></p>
+<ul><li>规则适合检查明确条件和业务状态。</li><li>LLM可以帮助理解多样表达、归纳信息和组织回答。</li><li>组合方案要写清每一环的职责、依据和失败处理。</li><li>Academy 约课助手的直接预约能力需要先核对接口、权限和版本范围。</li></ul>
+<p><strong>达标标准：</strong>你能把一个 IM 助手需求拆成至少三个环节，为每个环节选择规则、LLM、业务系统或人工，并给出一个验证办法和失败处理路径。</p></section>
 </template>
 
 
@@ -224,8 +318,8 @@
   const lessons = [
     {title:'AI、机器学习与大语言模型是什么',module:'模块一 · 建立概念地图',desc:'理清 AI、机器学习、生成式 AI 和大语言模型之间的关系，并区分训练与推理。',goals:['分清四个概念','区分训练与推理','建立模型任务意识'],schedule:['课前回忆与目标 · 2 分钟','概念地图 · 10 分钟','任务分类练习 · 8 分钟','训练与推理 · 7 分钟','6 道题与反馈 · 20 分钟','提交复述 · 6 分钟','工作迁移练习 · 5 分钟','回看与达标检查 · 2 分钟']},
     {title:'模型怎样读上下文并生成内容',module:'模块二 · 理解输入与生成',desc:'理解 Token、上下文与逐步生成的关系，练习判断模型能否从当前信息得出答案。',goals:['区分 Token 与字符','判断信息是否进入上下文','解释生成与检索的不同'],schedule:['问题导入与目标 · 4 分钟','Token 概念与产品影响 · 10 分钟','上下文组成与容量 · 12 分钟','逐步生成和检索边界 · 10 分钟','产品场景拆解 · 6 分钟','7 道情境题与订正 · 14 分钟','复盘与达标检查 · 4 分钟']},
-    {title:'模型为什么会答错，怎样检查',module:'模块三 · 可靠性与评估',desc:'练习归类模型错误、按后果设计核验，并用测试集评估和验证迭代。',goals:['从输出中定位错误原因','按错误后果设计核验','建立测试案例并复测改动'],schedule:['问题导入与目标 · 4 分钟','错误类型与原因定位 · 10 分钟','风险和核验方式 · 7 分钟','设计覆盖边界的测试集 · 10 分钟','选择任务相关的评估维度 · 7 分钟','提出改动并复测 · 6 分钟','6 道检测题与订正 · 12 分钟','复盘与达标检查 · 4 分钟']},
-    {title:'产品问题该用规则、AI，还是组合方案',module:'模块四 · 产品方案判断',desc:'从任务、表达差异和错误后果出发，判断规则、LLM 与人工怎样分工。',goals:['按任务特征比较方案','拆分组合方案的职责','为 AI 应用设计核验'],schedule:['问题导入与目标 · 4 分钟','规则与大语言模型的分工 · 10 分钟','四个选型问题 · 8 分钟','Academy 假设场景拆解 · 12 分钟','流程与失败处理 · 8 分钟','6 道方案判断题与订正 · 14 分钟','复盘与达标检查 · 4 分钟']}
+    {title:'模型为什么会答错，怎样检查',module:'模块三 · 可靠性与评估',desc:'以 Academy IM 助手练习定位错误环节、按影响设计核验，并用测试集验证改动。',goals:['区分错误表现和可能原因','按用户影响设计核验','为 IM 助手准备测试案例并复测'],schedule:['问题导入与学习目标 · 3 分钟','识别错误类型 · 8 分钟','按输入到展示的链路定位原因 · 9 分钟','Academy IM 助手诊断练习 · 12 分钟','按错误影响选择核验强度 · 7 分钟','设计测试集与评估方法 · 8 分钟','7 道检测题与订正 · 10 分钟','总结与达标检查 · 3 分钟']},
+    {title:'产品问题该用规则、AI，还是组合方案',module:'模块四 · 产品方案判断',desc:'以 Academy IM 助手为例，把用户问题拆成步骤，判断规则、LLM、业务系统和人工的职责。',goals:['判断规则与 LLM 的适用任务','拆解 IM 助手并明确职责','写出验证方式和失败处理'],schedule:['问题导入与学习目标 · 3 分钟','规则、LLM 与组合方案 · 8 分钟','四个选型问题 · 7 分钟','拆解 Academy IM 助手任务 · 12 分钟','形成初步 MVP 方案 · 7 分钟','三个场景判断练习 · 10 分钟','7 道检测题与订正 · 10 分钟','复盘与达标检查 · 3 分钟']}
   ];
   const outline = document.getElementById('outline');
   const lessonView = document.getElementById('lesson');
@@ -355,6 +449,81 @@
     const progress=document.getElementById('case-progress');
     if(progress)progress.textContent='已完成 '+answered+' / '+cards.length+' 个案例'+(answered?' · 两项都判断正确 '+correct:'');
   }
+</script>
+<script>
+(function(){
+  var storageKey='academy-ai-pm-week1-assignment-v1';
+  var fields=[
+    ['hw-goal','1. 用户目标'],
+    ['hw-tasks','2. 助手要做的任务'],
+    ['hw-roles','3. 方案分工'],
+    ['hw-context','4. 所需信息与依据'],
+    ['hw-failure','5. 失败处理'],
+    ['hw-tests','6. 测试案例']
+  ];
+  var status=document.getElementById('homework-status');
+  if(!status)return;
+  function setStatus(message,kind){
+    status.textContent=message;
+    status.className='assignment-status'+(kind?' '+kind:'');
+  }
+  function readDraft(){
+    try{return JSON.parse(localStorage.getItem(storageKey)||'{}');}
+    catch(error){return {};}
+  }
+  function saveDraft(showMessage){
+    var draft={updatedAt:new Date().toISOString(),answers:{}};
+    fields.forEach(function(item){var el=document.getElementById(item[0]);draft.answers[item[0]]=el.value;});
+    try{
+      localStorage.setItem(storageKey,JSON.stringify(draft));
+      if(showMessage)setStatus('草稿已保存在当前浏览器。在线页面通常会在同一浏览器和网址下保留答案。','saved');
+      return true;
+    }catch(error){
+      if(showMessage)setStatus('浏览器暂不允许页面保存草稿。你可以使用“下载作业备份”保存答案。','warn');
+      return false;
+    }
+  }
+  var saved=readDraft();
+  fields.forEach(function(item){
+    var el=document.getElementById(item[0]);
+    if(el&&saved.answers&&typeof saved.answers[item[0]]==='string')el.value=saved.answers[item[0]];
+    if(el)el.addEventListener('input',function(){saveDraft(false);});
+  });
+  document.getElementById('save-homework').addEventListener('click',function(){saveDraft(true);});
+  function assignmentText(){
+    var lines=['第一周课后作业｜Academy IM 助手任务判断卡',''];
+    fields.forEach(function(item){
+      var value=document.getElementById(item[0]).value.trim();
+      lines.push(item[1]);
+      lines.push(value||'（尚未填写）');
+      lines.push('');
+    });
+    return lines.join('\n');
+  }
+  document.getElementById('copy-homework').addEventListener('click',async function(){
+    saveDraft(false);
+    var text=assignmentText();
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(text);
+      else{
+        var temp=document.createElement('textarea');temp.value=text;temp.style.position='fixed';temp.style.opacity='0';
+        document.body.appendChild(temp);temp.select();
+        var copied=document.execCommand('copy');temp.remove();
+        if(!copied)throw new Error('copy unavailable');
+      }
+      setStatus('作业已复制。请切回当前 AI 老师对话并粘贴发送，我会批改并更新你的学习记录。','saved');
+    }catch(error){
+      setStatus('自动复制未成功。你可以下载作业备份，再把答案粘贴到当前 AI 老师对话。','warn');
+    }
+  });
+  document.getElementById('download-homework').addEventListener('click',function(){
+    var blob=new Blob([assignmentText()],{type:'text/plain;charset=utf-8'});
+    var url=URL.createObjectURL(blob);var link=document.createElement('a');
+    link.href=url;link.download='第一周作业-Academy-IM助手任务判断卡.txt';
+    document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+    setStatus('作业备份已下载。完成后请把答案粘贴到当前 AI 老师对话，我会批改并更新学习记录。','saved');
+  });
+})();
 </script>
 </body>
 </html>
